@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسماء الله الحسنى — ترتيلا</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/read/static/style.css">
+</head>
+<body class="standalone">
+
+
+<header class="reader-header">
+  <a class="reader-logo" href="/" aria-label="ترتيلا — tarteela.com"><img src="/assets/icon.png" alt="" width="28" height="28"><span>ترتيلا</span></a>
+  <span class="reader-nav">
+    
+    
+    <a class="reader-act" href="/read/" aria-label="المصحف" title="المصحف">📖</a>
+    <a class="reader-home" href="/">
+      <span aria-hidden="true">⌂</span> الرئيسية
+    </a>
+  </span>
+</header>
+
+<main>
+  
+
+<div id="asma" data-reader-base="/read/">
+  <h1 class="asma-title">أسماء الله الحسنى في القرآن الكريم</h1>
+  <div class="asma-tabs">
+    <button class="asma-tab is-active" data-view="names">الأسماء المفردة</button>
+    <button class="asma-tab" data-view="pairs">الأسماء المقترنة</button>
+    <button class="asma-tab" data-view="map">الخريطة</button>
+  </div>
+  <div id="asma-list" class="asma-list"><div class="dict-loading">…</div></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var box = document.getElementById("asma"), RB = box.dataset.readerBase || "/";
+  var list = document.getElementById("asma-list"), data = null, view = "names";
+  function esc(s) {
+    return (s || "").replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function occHtml(occ) {
+    return '<div class="dict-ayahs">' + occ.map(function (o) {
+      return '<a class="dict-ayah" href="' + RB + "#p=" + o.p + "&hl=" + o.s + ":" + o.a + '">'
+        + '<span class="dict-ayah-ref">' + esc(o.name) + " " + o.a + "</span> "
+        + '<span class="dict-ayah-text">' + esc(o.t) + "</span></a>";
+    }).join("") + "</div>";
+  }
+  function render() {
+    if (!data) return;
+    if (view === "map") { renderMap(); return; }
+    var items = view === "names" ? data.names : data.pairs;
+    list.innerHTML = items.map(function (n) {
+      var title = view === "names"
+        ? '<span class="asma-name">' + esc(n.ar) + "</span>"
+          + '<span class="asma-tr">' + esc(n.tr) + "</span>"
+          + '<span class="asma-en">' + esc(n.en) + "</span>"
+        : '<span class="asma-name">' + esc(n.a) + " &nbsp; " + esc(n.b) + "</span>";
+      return '<details class="asma-card"><summary>' + title
+        + '<span class="asma-count">' + n.count + "</span></summary>"
+        + occHtml(n.occ) + "</details>";
+    }).join("") || '<div class="dict-empty">—</div>';
+  }
+
+  // ---- Pairs map (co-occurrence constellation) --------------------------
+  function bareName(s) {            // strip tashkeel/dagger-alef for compact labels
+    return (s || "").replace(/[ـً-ٰٟۖ-ۜ۟-ۤۧ-ۨ]/g, "");
+  }
+  function renderMap() {
+    var g = data.graph;
+    if (!g || !g.nodes.length) { list.innerHTML = '<div class="dict-empty">—</div>'; return; }
+    var W = 1000, H = 1000, by = {};
+    g.nodes.forEach(function (n) { by[n.n] = n; });
+    var maxC = Math.max.apply(null, g.edges.map(function (e) { return e.c; }));
+    var maxD = Math.max.apply(null, g.nodes.map(function (n) { return n.deg; }));
+    var edges = g.edges.map(function (e) {
+      var a = by[e.a], b = by[e.b], w = 1 + (e.c / maxC) * 5;
+      return '<line class="map-edge" data-a="' + esc(e.a) + '" data-b="' + esc(e.b) + '" x1="'
+        + (a.x * W).toFixed(1) + '" y1="' + (a.y * H).toFixed(1) + '" x2="' + (b.x * W).toFixed(1)
+        + '" y2="' + (b.y * H).toFixed(1) + '" stroke-width="' + w.toFixed(1) + '"/>';
+    }).join("");
+    var nodes = g.nodes.map(function (n) {
+      var r = 7 + (n.deg / maxD) * 22, fs = 22 + (n.deg / maxD) * 26, minor = n.deg < 3;
+      return '<g class="map-node' + (minor ? " minor" : "") + '" data-name="' + esc(n.n)
+        + '" transform="translate(' + (n.x * W).toFixed(1) + "," + (n.y * H).toFixed(1) + ')">'
+        + '<circle r="' + r.toFixed(1) + '"></circle>'
+        + '<text class="map-label" y="' + (-r - 7).toFixed(1) + '" font-size="' + fs.toFixed(0)
+        + '">' + esc(bareName(n.n)) + "</text></g>";
+    }).join("");
+    var sorted = g.nodes.slice().sort(function (a, b) {
+      return sortKey(a.n).localeCompare(sortKey(b.n), "ar");
+    });
+    var picker = '<div class="map-picker">' + sorted.map(function (nd) {
+      return '<button class="map-pick" data-name="' + esc(nd.n) + '">' + esc(bareName(nd.n)) + "</button>";
+    }).join("") + "</div>";
+    list.innerHTML = '<div class="map-hint">اختر اسماً لإبراز اقتراناته على الخريطة</div>'
+      + picker
+      + '<div class="map-wrap"><svg class="map-svg" viewBox="0 0 ' + W + " " + H
+      + '" preserveAspectRatio="xMidYMid meet"><g class="map-edges">' + edges
+      + '</g><g class="map-nodes">' + nodes + "</g></svg></div>"
+      + '<div id="map-info" class="map-info"></div>';
+    var svg = list.querySelector(".map-svg");
+    svg.addEventListener("click", function (e) {
+      var nd = e.target.closest(".map-node");
+      if (nd) { focusName(nd.getAttribute("data-name")); e.stopPropagation(); }
+      else clearFocus();
+    });
+    list.querySelectorAll(".map-pick").forEach(function (b) {
+      b.addEventListener("click", function () { focusName(b.getAttribute("data-name")); });
+    });
+  }
+  function sortKey(n) { return bareName(n).replace(/^ال/, ""); }
+  function clearFocus() {
+    var svg = list.querySelector(".map-svg"); if (!svg) return;
+    svg.classList.remove("has-focus");
+    svg.querySelectorAll(".is-on").forEach(function (x) { x.classList.remove("is-on"); });
+    list.querySelectorAll(".map-pick.is-active").forEach(function (b) { b.classList.remove("is-active"); });
+    var info = document.getElementById("map-info"); if (info) info.innerHTML = "";
+  }
+  function focusName(name) {
+    var svg = list.querySelector(".map-svg"); if (!svg) return;
+    clearFocus(); svg.classList.add("has-focus");
+    var partners = [];
+    g_edges_for(name).forEach(function (e) {
+      var other = e.a === name ? e.b : e.a;
+      partners.push([other, e.c]);
+      var ln = svg.querySelector('.map-edge[data-a="' + e.a + '"][data-b="' + e.b + '"]');
+      if (ln) ln.classList.add("is-on");
+    });
+    var on = {}; on[name] = 1; partners.forEach(function (p) { on[p[0]] = 1; });
+    svg.querySelectorAll(".map-node").forEach(function (nd) {
+      if (on[nd.getAttribute("data-name")]) nd.classList.add("is-on");
+    });
+    partners.sort(function (a, b) { return b[1] - a[1]; });
+    var info = document.getElementById("map-info");
+    info.innerHTML = '<div class="map-info-head"><span class="asma-name">' + esc(name) + "</span>"
+      + '<a class="map-occ-link" href="javascript:void 0">عرض المواضع ›</a></div>'
+      + '<div class="map-chips">' + partners.map(function (p) {
+        return '<span class="map-chip" data-name="' + esc(p[0]) + '"><bdi>' + esc(bareName(p[0]))
+          + "</bdi> <em>" + p[1] + "</em></span>";
+      }).join("") + "</div>";
+    info.querySelectorAll(".map-chip").forEach(function (ch) {
+      ch.addEventListener("click", function () { focusName(ch.getAttribute("data-name")); });
+    });
+    info.querySelector(".map-occ-link").addEventListener("click", function () { openOccurrences(name); });
+    list.querySelectorAll(".map-pick").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-name") === name);
+    });
+    var wrap = list.querySelector(".map-wrap");
+    if (wrap) wrap.scrollIntoView({ block: "nearest" });
+  }
+  function g_edges_for(name) {
+    return data.graph.edges.filter(function (e) { return e.a === name || e.b === name; });
+  }
+  function openOccurrences(name) {
+    document.querySelector('.asma-tab[data-view="names"]').click();
+    setTimeout(function () {
+      list.querySelectorAll(".asma-card").forEach(function (c) {
+        var nm = (c.querySelector(".asma-name") || {}).textContent;
+        if (nm === name) { c.open = true; c.scrollIntoView({ block: "start" }); }
+      });
+    }, 60);
+  }
+  document.querySelectorAll(".asma-tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".asma-tab").forEach(function (x) { x.classList.remove("is-active"); });
+      b.classList.add("is-active");
+      view = b.dataset.view;
+      render();
+    });
+  });
+  fetch("data.json").then(function (r) { return r.json(); })
+    .then(function (j) { data = j; render(); })
+    .catch(function () { list.innerHTML = '<div class="dict-empty">تعذّر تحميل البيانات.</div>'; });
+})();
+</script>
+
+</main>
+
+</body>
+</html>

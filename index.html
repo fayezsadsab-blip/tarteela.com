@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترتيلا — قراءة وحفظ ومراجعة القرآن الكريم | Tarteela — Quran Companion</title>
+    <meta name="description" content="تطبيق ترتيلا: مصحف المدينة النبوية طبعة ١٤٤١هـ، أكثر من ثلاثين قارئًا، وضع كرّر خلف المعلِّم بتلاوة الحصري، خطط الحفظ والمراجعة، وبحث الجذور والمعاني من ستة معاجم كلاسيكية. مجاني بالكامل وبلا إعلانات.">
+    <meta name="keywords" content="ترتيلا, مصحف المدينة, تحفيظ القرآن, مراجعة القرآن, الحصري المعلم, تلاوة, معاجم القرآن, Tarteela, Quran, Madinah Mushaf, memorization, tahfeez, Husari">
+    <meta name="author" content="Fayez Almalki">
+    <meta name="theme-color" content="#091F3F">
+    <link rel="canonical" href="https://tarteela.com/">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:site_name" content="ترتيلا — Tarteela">
+    <meta property="og:title" content="ترتيلا — قراءة وحفظ ومراجعة القرآن الكريم">
+    <meta property="og:description" content="مصحف المدينة النبوية ١٤٤١هـ، أكثر من ثلاثين قارئًا، كرّر خلف المعلِّم، خطط الحفظ والمراجعة، وبحث الجذور والمعاني من ستة معاجم. بلا إعلانات ولا تتبّع.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tarteela.com/">
+    <meta property="og:image" content="https://tarteela.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ترتيلا — Tarteela">
+    <meta name="twitter:description" content="مصحف المدينة النبوية ١٤٤١هـ للقراءة والحفظ والمراجعة. مجاني بالكامل وبلا إعلانات.">
+    <meta name="twitter:image" content="https://tarteela.com/og-image.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           Tarteela Design Tokens — Mirrored directly from AppTheme / Theme.kt
+           ===================================================================== */
+        :root {
+            --paper: #FBF6E9;
+            --paper-elevated: #FFFDF8;
+            --paper-warm: #F5EEDB;
+            --paper-on-navy: #FAF4E8;
+            --ink: #2D3436;
+            --muted: #6B7280;
+            --accent: #0F3460;
+            --accent-soft: #E6ECF5;
+            --navy: #091F3F;
+            --navy-deep: #071832;
+            --gold: #B8860B;
+            --gold-soft: #F3E6C3;
+            --icon-gold: #F9CD81;
+            --success: #1A7F5A;
+            --success-soft: #E5F3EC;
+            --brown: #6B4A1A;
+            --brown-soft: #F3EAE0;
+            --border: #E3DDD0;
+            --border-strong: #D5CCB9;
+            --shadow-sm: 0 2px 10px rgba(9, 31, 63, 0.05);
+            --shadow-md: 0 10px 30px rgba(9, 31, 63, 0.08);
+            --shadow-lg: 0 18px 46px rgba(9, 31, 63, 0.14);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --max-w: 1120px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--navy);
+        }
+
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body.en {
+            font-family: 'IBM Plex Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            direction: ltr;
+            line-height: 1.7;
+        }
+
+        /* Bilingual switching */
+        [data-lang-en] { display: none; }
+        body.en [data-lang-ar] { display: none; }
+        body.en [data-lang-en] { display: block; }
+        span[data-lang-en], a[data-lang-en], em[data-lang-en] { display: none; }
+        body.en span[data-lang-en], body.en a[data-lang-en], body.en em[data-lang-en] { display: inline; }
+        body.en .inline-flex[data-lang-en] { display: inline-flex; }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .wrap {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* =====================================================================
+           Top Navigation
+           ===================================================================== */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 31, 63, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(249, 205, 129, 0.14);
+        }
+
+        .site-nav__inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--paper-on-navy);
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .brand__icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid rgba(249, 205, 129, 0.32);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(250, 244, 232, 0.82);
+            font-size: 0.93rem;
+            font-weight: 500;
+            transition: color 0.18s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--icon-gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-read-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: rgba(249, 205, 129, 0.14);
+            border: 1px solid rgba(249, 205, 129, 0.36);
+            color: var(--icon-gold);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background 0.18s ease, transform 0.18s ease;
+        }
+
+        .nav-read-btn:hover {
+            background: rgba(249, 205, 129, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .lang-toggle {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(250, 244, 232, 0.2);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--paper-on-navy);
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(249, 205, 129, 0.45);
+        }
+
+        /* =====================================================================
+           Hero — Directly inspired by LaunchScreen.kt (Navy + IconGold + 73:4)
+           ===================================================================== */
+        .hero {
+            position: relative;
+            background:
+                radial-gradient(ellipse 68% 55% at 50% 28%, rgba(249, 205, 129, 0.14) 0%, rgba(15, 52, 96, 0.35) 45%, transparent 75%),
+                linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 52%, var(--accent) 100%);
+            color: var(--paper-on-navy);
+            padding: 76px 24px 104px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Subtle Islamic geometric pattern overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F9CD81' stroke-opacity='0.06' stroke-width='0.9'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 96px 96px;
+            mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, black 20%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, black 20%, transparent 80%);
+            pointer-events: none;
+        }
+
+        /* Soft arch transition into parchment */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 44px;
+            background: var(--paper);
+            border-radius: 44px 44px 0 0;
+            box-shadow: 0 -10px 30px rgba(7, 24, 50, 0.25);
+        }
+
+        .hero__inner {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .hero__emblem {
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 24px;
+            border-radius: 26px;
+            padding: 3px;
+            background: linear-gradient(145deg, rgba(249, 205, 129, 0.72), rgba(184, 134, 11, 0.28));
+            box-shadow:
+                0 16px 40px rgba(0, 0, 0, 0.36),
+                0 0 60px rgba(249, 205, 129, 0.18);
+        }
+
+        .hero__emblem img {
+            width: 100%;
+            height: 100%;
+            border-radius: 23px;
+            object-fit: cover;
+        }
+
+        .hero__verse {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: clamp(1.9rem, 4.4vw, 2.75rem);
+            font-weight: 400;
+            line-height: 1.9;
+            color: var(--paper-on-navy);
+            letter-spacing: 0;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
+            margin-bottom: 4px;
+        }
+
+        .hero__verse-ref {
+            font-size: 0.82rem;
+            color: rgba(249, 205, 129, 0.76);
+            letter-spacing: 0.04em;
+            margin-bottom: 24px;
+        }
+
+        .hero__divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 0 auto 24px;
+            max-width: 240px;
+        }
+
+        .hero__divider::before,
+        .hero__divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to left, rgba(249, 205, 129, 0.55), transparent);
+        }
+
+        .hero__divider::after {
+            background: linear-gradient(to right, rgba(249, 205, 129, 0.55), transparent);
+        }
+
+        .hero__divider-diamond {
+            width: 7px;
+            height: 7px;
+            background: var(--icon-gold);
+            transform: rotate(45deg);
+            opacity: 0.85;
+        }
+
+        .hero__title {
+            font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+            font-weight: 800;
+            color: var(--icon-gold);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .hero__tagline {
+            font-size: clamp(1.02rem, 2.2vw, 1.2rem);
+            color: rgba(250, 244, 232, 0.88);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            font-weight: 400;
+        }
+
+        .hero__cta-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 34px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #F9CD81 0%, #D9A438 55%, #B8860B 100%);
+            color: var(--navy-deep);
+            font-size: 1.08rem;
+            font-weight: 700;
+            box-shadow:
+                0 10px 28px rgba(184, 134, 11, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero__cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 14px 34px rgba(249, 205, 129, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .hero__cta-note {
+            display: block;
+            margin-top: 12px;
+            font-size: 0.86rem;
+            color: rgba(250, 244, 232, 0.68);
+        }
+
+        /* Store Download Badges */
+        .store-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 20px;
+            min-width: 196px;
+            border-radius: 14px;
+            background: rgba(250, 244, 232, 0.08);
+            border: 1px solid rgba(249, 205, 129, 0.34);
+            color: var(--paper-on-navy);
+            text-align: start;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+
+        .store-btn:hover {
+            background: rgba(250, 244, 232, 0.15);
+            border-color: var(--icon-gold);
+            transform: translateY(-2px);
+        }
+
+        .store-btn svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            color: var(--icon-gold);
+        }
+
+        .store-btn__text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .store-btn__label {
+            font-size: 0.72rem;
+            color: rgba(250, 244, 232, 0.72);
+            font-weight: 500;
+        }
+
+        .store-btn__store {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--paper-on-navy);
+        }
+
+        /* Trust Ethos Strip */
+        .ethos-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 24px;
+            margin-top: 34px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(249, 205, 129, 0.15);
+            font-size: 0.88rem;
+            color: rgba(250, 244, 232, 0.8);
+        }
+
+        .ethos-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .ethos-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--icon-gold);
+            flex-shrink: 0;
+        }
+
+        /* =====================================================================
+           Web Companion Quick-Access Cards
+           ===================================================================== */
+        .web-suite {
+            position: relative;
+            z-index: 3;
+            margin-top: -16px;
+            padding-bottom: 24px;
+        }
+
+        .web-suite__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .suite-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--paper-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px 22px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .suite-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(184, 134, 11, 0.45);
+        }
+
+        .suite-card__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .suite-card__badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .suite-card__badge--navy {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .suite-card__badge--gold {
+            background: var(--gold-soft);
+            color: var(--brown);
+        }
+
+        .suite-card__badge--green {
+            background: var(--success-soft);
+            color: var(--success);
+        }
+
+        .suite-card__arrow {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: transform 0.2s ease;
+        }
+
+        .suite-card:hover .suite-card__arrow {
+            transform: translateX(-4px);
+        }
+
+        body.en .suite-card__arrow {
+            transform: scaleX(-1);
+        }
+
+        body.en .suite-card:hover .suite-card__arrow {
+            transform: scaleX(-1) translateX(-4px);
+        }
+
+        .suite-card h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .suite-card p {
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .suite-card__link {
+            margin-top: 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* =====================================================================
+           Mushaf Showcase + Philosophy Section
+           ===================================================================== */
+        .section {
+            padding: 56px 0;
+        }
+
+        .showcase {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.02em;
+            margin-bottom: 10px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 18px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .section-heading {
+            font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.35;
+            margin-bottom: 16px;
+        }
+
+        .showcase__copy p {
+            font-size: 1.03rem;
+            color: var(--ink);
+            margin-bottom: 18px;
+            line-height: 1.85;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .stat-box {
+            background: var(--paper-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .stat-box__num {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .stat-box__label {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Illuminated Mushaf Page Card */
+        .mushaf-preview {
+            background: var(--paper-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mushaf-preview__frame {
+            background: var(--paper);
+            border: 2px solid rgba(184, 134, 11, 0.36);
+            border-radius: 16px;
+            padding: 22px 24px 24px;
+            position: relative;
+        }
+
+        .mushaf-preview__frame::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(184, 134, 11, 0.22);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .mushaf-preview__meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--brown);
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            direction: rtl;
+        }
+
+        .mushaf-preview__banner {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            margin: 6px auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mushaf-preview__banner img {
+            width: 100%;
+            height: auto;
+        }
+
+        .mushaf-preview__banner-title {
+            position: absolute;
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            direction: rtl;
+        }
+
+        .mushaf-preview__ayahs {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            direction: rtl;
+            text-align: center;
+            font-size: 1.48rem;
+            line-height: 2.35;
+            color: var(--ink);
+            padding: 4px 6px 8px;
+        }
+
+        .mushaf-preview__ayahs .active-word {
+            background: rgba(15, 52, 96, 0.11);
+            color: var(--accent);
+            border-radius: 6px;
+            padding: 0 5px;
+        }
+
+        .mushaf-preview__ayahs .ayah-end {
+            color: var(--gold);
+            font-size: 1.15rem;
+            margin: 0 2px;
+        }
+
+        .mushaf-preview__footer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .mushaf-preview__pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        /* =====================================================================
+           Features Grid
+           ===================================================================== */
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 38px;
+        }
+
+        .section-header .eyebrow {
+            justify-content: center;
+        }
+
+        .section-header .eyebrow::after {
+            content: '';
+            width: 18px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--paper-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 26px 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(15, 52, 96, 0.24);
+        }
+
+        .feature-card__icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .feature-card__icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .tone-navy { background: var(--accent-soft); color: var(--accent); }
+        .tone-gold { background: var(--gold-soft); color: var(--brown); }
+        .tone-green { background: var(--success-soft); color: var(--success); }
+        .tone-brown { background: var(--brown-soft); color: var(--brown); }
+
+        .feature-card h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.93rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        /* =====================================================================
+           Attribution Plaque (King Fahd Complex 1441H)
+           ===================================================================== */
+        .plaque {
+            background: linear-gradient(135deg, #FFFDF7 0%, #FAF1DA 100%);
+            border: 1px solid rgba(184, 134, 11, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 36px 32px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .plaque::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(184, 134, 11, 0.18);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        .plaque__title {
+            font-family: 'Amiri', 'Cairo', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 12px;
+        }
+
+        .plaque p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+            color: var(--ink);
+            line-height: 1.85;
+        }
+
+        /* =====================================================================
+           Privacy & Download CTA Card
+           ===================================================================== */
+        .privacy-band {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .privacy-card {
+            background: var(--paper-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .privacy-card h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .privacy-card p {
+            font-size: 0.96rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .privacy-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .privacy-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--success-soft);
+            color: var(--success);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-bottom: 1.5px solid rgba(15, 52, 96, 0.25);
+            padding-bottom: 2px;
+            width: fit-content;
+            transition: border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .text-link:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .download-card {
+            background: linear-gradient(155deg, var(--navy) 0%, var(--accent) 100%);
+            color: var(--paper-on-navy);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(249, 205, 129, 0.22);
+        }
+
+        .download-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--icon-gold);
+            margin-bottom: 8px;
+        }
+
+        .download-card p {
+            font-size: 0.93rem;
+            color: rgba(250, 244, 232, 0.82);
+            margin-bottom: 20px;
+        }
+
+        .download-card__btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .download-card .store-btn {
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* =====================================================================
+           Footer
+           ===================================================================== */
+        .site-footer {
+            background: var(--navy-deep);
+            color: rgba(250, 244, 232, 0.78);
+            margin-top: 40px;
+            padding: 52px 24px 36px;
+            border-top: 1px solid rgba(249, 205, 129, 0.16);
+        }
+
+        .footer-grid {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 32px;
+            padding-bottom: 34px;
+            border-bottom: 1px solid rgba(249, 205, 129, 0.12);
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: rgba(250, 244, 232, 0.66);
+            max-width: 340px;
+            line-height: 1.75;
+        }
+
+        .footer-col h4 {
+            color: var(--icon-gold);
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-col a {
+            font-size: 0.9rem;
+            color: rgba(250, 244, 232, 0.74);
+            transition: color 0.18s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--icon-gold);
+        }
+
+        .footer-bottom {
+            max-width: var(--max-w);
+            margin: 24px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: rgba(250, 244, 232, 0.56);
+        }
+
+        .footer-bottom a {
+            color: rgba(249, 205, 129, 0.82);
+        }
+
+        .footer-bottom a:hover {
+            color: var(--icon-gold);
+            text-decoration: underline;
+        }
+
+        /* =====================================================================
+           Responsive
+           ===================================================================== */
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .web-suite__grid { grid-template-columns: 1fr; }
+            .showcase { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .privacy-band { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 54px 18px 86px; }
+            .hero__emblem { width: 88px; height: 88px; border-radius: 22px; }
+            .hero__emblem img { border-radius: 19px; }
+            .nav-read-btn { display: none; }
+            .features-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .mushaf-preview__ayahs { font-size: 1.28rem; line-height: 2.25; }
+            .store-btn { width: 100%; justify-content: center; }
+            .plaque { padding: 28px 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="site-nav" aria-label="Primary">
+        <div class="site-nav__inner">
+            <a class="brand" href="/">
+                <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="38" height="38">
+                <span data-lang-ar>ترتيلا</span>
+                <span data-lang-en>Tarteela</span>
+            </a>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="#features">
+                        <span data-lang-ar>المميزات</span>
+                        <span data-lang-en>Features</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/read/">
+                        <span data-lang-ar>المصحف</span>
+                        <span data-lang-en>Mushaf</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/read/dict/">
+                        <span data-lang-ar>المعجم</span>
+                        <span data-lang-en>Dictionary</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/read/names/">
+                        <span data-lang-ar>أسماء الله الحسنى</span>
+                        <span data-lang-en>99 Names</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/privacy-policy.html">
+                        <span data-lang-ar>الخصوصية</span>
+                        <span data-lang-en>Privacy</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <a class="nav-read-btn" href="/read/">
+                    <span data-lang-ar>اقرأ المصحف</span>
+                    <span data-lang-en>Read Mushaf</span>
+                </a>
+                <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language">
+                    <span data-lang-ar>English</span>
+                    <span data-lang-en>عربي</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero__inner">
+            <div class="hero__emblem">
+                <img src="/assets/icon.png" alt="شعار ترتيلا — Tarteela Icon" width="104" height="104">
+            </div>
+
+            <p class="hero__verse" dir="rtl" lang="ar">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
+            <p class="hero__verse-ref">
+                <span data-lang-ar>سورة المزّمّل — الآية ٤</span>
+                <span data-lang-en>Surah Al-Muzzammil — 73:4</span>
+            </p>
+
+            <div class="hero__divider" aria-hidden="true">
+                <span class="hero__divider-diamond"></span>
+            </div>
+
+            <h1 class="hero__title">
+                <span data-lang-ar>ترتيلا</span>
+                <span data-lang-en>Tarteela</span>
+            </h1>
+
+            <p class="hero__tagline">
+                <span data-lang-ar>قراءة وحفظ ومراجعة القرآن الكريم بمصحف المدينة النبوية طبعة ١٤٤١هـ</span>
+                <span data-lang-en>Read, memorize, and revise the Quran with the canonical Madinah Mushaf (1441H)</span>
+            </p>
+
+            <div>
+                <a class="hero__cta-primary" href="/read/">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5v-11Z"/>
+                        <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h7.5a2.5 2.5 0 0 0 2.5-2.5v-11Z"/>
+                    </svg>
+                    <span data-lang-ar>اقرأ المصحف الآن</span>
+                    <span data-lang-en>Read the Mushaf Now</span>
+                </a>
+                <span class="hero__cta-note">
+                    <span data-lang-ar>مصحف المدينة كاملاً مع التلاوة والمعاني — مباشرةً في متصفّحك</span>
+                    <span data-lang-en>The complete Madinah Mushaf with recitation &amp; meanings — right in your browser</span>
+                </span>
+            </div>
+
+            <!-- Store Buttons -->
+            <div class="store-badges">
+                <a class="store-btn" href="https://apps.apple.com/app/id6765689039" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/>
+                    </svg>
+                    <span class="store-btn__text">
+                        <span class="store-btn__label">
+                            <span data-lang-ar>حمّل للآيفون والآيباد</span>
+                            <span data-lang-en>Download on the</span>
+                        </span>
+                        <span class="store-btn__store">App Store</span>
+                    </span>
+                </a>
+
+                <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.tarteela.app" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M3.609 1.814 13.792 12 3.61 22.186a1.65 1.65 0 0 1-.61-1.29V3.104c0-.517.24-.978.609-1.29Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.199 2.807 1.626c.802.464.802 1.268 0 1.732l-2.807 1.626-2.531-2.492 2.531-2.492ZM5.864 2.658l10.937 6.333-2.302 2.302-8.635-8.635Z"/>
+                    </svg>
+                    <span class="store-btn__text">
+                        <span class="store-btn__label">
+                            <span data-lang-ar>حمّل لأندرويد</span>
+                            <span data-lang-en>Get it on</span>
+                        </span>
+                        <span class="store-btn__store">Google Play</span>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Ethos Strip -->
+            <div class="ethos-strip">
+                <span class="ethos-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-lang-ar>مجاني بالكامل</span>
+                    <span data-lang-en>100% Free</span>
+                </span>
+                <span class="ethos-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-lang-ar>بلا إعلانات</span>
+                    <span data-lang-en>No Ads</span>
+                </span>
+                <span class="ethos-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-lang-ar>بلا حسابات أو تسجيل</span>
+                    <span data-lang-en>No Accounts</span>
+                </span>
+                <span class="ethos-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span data-lang-ar>بلا تتبّع أو جمع بيانات</span>
+                    <span data-lang-en>Zero Data Collection</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Quick Web Tools -->
+        <section class="web-suite" aria-label="Web tools">
+            <div class="wrap">
+                <div class="web-suite__grid">
+                    <a class="suite-card" href="/read/">
+                        <div class="suite-card__head">
+                            <div class="suite-card__badge suite-card__badge--navy" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5v-11Z"/>
+                                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h7.5a2.5 2.5 0 0 0 2.5-2.5v-11Z"/>
+                                </svg>
+                            </div>
+                            <span class="suite-card__arrow" aria-hidden="true">←</span>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>قارئ المصحف على الويب</span>
+                            <span data-lang-en>Web Mushaf Reader</span>
+                        </h3>
+                        <p data-lang-ar>تصفّح صفحات مصحف المدينة النبوية ٦٠٤ صفحة بالخط العثماني الرسمي مع الاستماع ومعاني الكلمات.</p>
+                        <p data-lang-en>Browse all 604 pages of the Madinah Mushaf in official Uthmani script with audio recitation and word meanings.</p>
+                        <span class="suite-card__link">
+                            <span data-lang-ar>افتح المصحف</span>
+                            <span data-lang-en>Open Mushaf</span>
+                        </span>
+                    </a>
+
+                    <a class="suite-card" href="/read/dict/">
+                        <div class="suite-card__head">
+                            <div class="suite-card__badge suite-card__badge--gold" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="7"/>
+                                    <path d="m21 21-4.3-4.3"/>
+                                </svg>
+                            </div>
+                            <span class="suite-card__arrow" aria-hidden="true">←</span>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>المعجم العربي القرآني</span>
+                            <span data-lang-en>Classical Arabic Lexicon</span>
+                        </h3>
+                        <p data-lang-ar>ابحث عن أيّ كلمة عربية لترى جذرها ومعناها من ستة معاجم كلاسيكية ومواضعها في القرآن وشواهدها الشعرية.</p>
+                        <p data-lang-en>Look up any Arabic word to inspect its root, meanings across six classical dictionaries, Quranic occurrences, and poetry.</p>
+                        <span class="suite-card__link">
+                            <span data-lang-ar>ابحث في المعجم</span>
+                            <span data-lang-en>Search Lexicon</span>
+                        </span>
+                    </a>
+
+                    <a class="suite-card" href="/read/names/">
+                        <div class="suite-card__head">
+                            <div class="suite-card__badge suite-card__badge--green" aria-hidden="true">٩٩</div>
+                            <span class="suite-card__arrow" aria-hidden="true">←</span>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>أسماء الله الحسنى</span>
+                            <span data-lang-en>99 Names of Allah</span>
+                        </h3>
+                        <p data-lang-ar>تأمّل أسماء الله الحسنى في القرآن الكريم: الأسماء المفردة، والأسماء المقترنة، وخريطة ورودها في السور.</p>
+                        <p data-lang-en>Explore the Names of Allah in the Quran — individual names, paired names, and their interactive map across surahs.</p>
+                        <span class="suite-card__link">
+                            <span data-lang-ar>استكشف الأسماء</span>
+                            <span data-lang-en>Explore Names</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy + Authentic Mushaf Preview -->
+        <section class="section">
+            <div class="wrap">
+                <div class="showcase">
+                    <div class="showcase__copy">
+                        <span class="eyebrow">
+                            <span data-lang-ar>رسالة ترتيلا</span>
+                            <span data-lang-en>Built With Purpose</span>
+                        </span>
+                        <h2 class="section-heading">
+                            <span data-lang-ar>مصحفٌ أصيل بروحٍ هادئة وأدواتٍ دقيقة</span>
+                            <span data-lang-en>Authentic script, serene design, and focused tools</span>
+                        </h2>
+                        <p data-lang-ar>
+                            ترتيلا تطبيق ذو هدف واحد: مساعدتك على قراءة القرآن الكريم وحفظه ومراجعته بأدوات حديثة ودقيقة، مع الحفاظ التامّ على أصالة النصّ والتلاوة. صُمّم بلون ورق المصحف الدافئ المريح للعين، بلا إعلانات، ولا اشتراكات، ولا حسابات، ولا جمع لأيّ بيانات.
+                        </p>
+                        <p data-lang-en>
+                            Tarteela is built around a single goal: helping you read, memorize, and review the Book of Allah with modern, precise tools — without compromising the authenticity of the text or the recitation. Crafted on a warm, eye-friendly mushaf parchment palette with no ads, no subscriptions, no accounts, and no data collection.
+                        </p>
+
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <span class="stat-box__num">
+                                    <span data-lang-ar>٦٠٤</span>
+                                    <span data-lang-en>604</span>
+                                </span>
+                                <span class="stat-box__label">
+                                    <span data-lang-ar>صفحة ١٤٤١هـ</span>
+                                    <span data-lang-en>1441H Pages</span>
+                                </span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-box__num">
+                                    <span data-lang-ar>+٣٠</span>
+                                    <span data-lang-en>30+</span>
+                                </span>
+                                <span class="stat-box__label">
+                                    <span data-lang-ar>قارئًا بحفص</span>
+                                    <span data-lang-en>Hafs Reciters</span>
+                                </span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-box__num">
+                                    <span data-lang-ar>٦</span>
+                                    <span data-lang-en>6</span>
+                                </span>
+                                <span class="stat-box__label">
+                                    <span data-lang-ar>معاجم عربية</span>
+                                    <span data-lang-en>Lexicons</span>
+                                </span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-box__num">
+                                    <span data-lang-ar>٣</span>
+                                    <span data-lang-en>3</span>
+                                </span>
+                                <span class="stat-box__label">
+                                    <span data-lang-ar>لغات للواجهة</span>
+                                    <span data-lang-en>UI Languages</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framed Mushaf Preview using the app's authentic surah banner & parchment theme -->
+                    <div class="mushaf-preview" aria-label="Mushaf page preview">
+                        <div class="mushaf-preview__frame">
+                            <div class="mushaf-preview__meta">
+                                <span>سُورَةُ الفَاتِحَة</span>
+                                <span>الجزء ١</span>
+                            </div>
+                            <div class="mushaf-preview__banner">
+                                <img src="/assets/surah-banner.png" alt="" aria-hidden="true">
+                                <span class="mushaf-preview__banner-title">سُورَةُ الفَاتِحَة</span>
+                            </div>
+                            <div class="mushaf-preview__ayahs" lang="ar">
+                                بِسۡمِ ٱللَّهِ <span class="active-word">ٱلرَّحۡمَـٰنِ</span> ٱلرَّحِيمِ <span class="ayah-end">﴿١﴾</span>
+                                ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَـٰلَمِينَ <span class="ayah-end">﴿٢﴾</span>
+                                ٱلرَّحۡمَـٰنِ ٱلرَّحِيمِ <span class="ayah-end">﴿٣﴾</span>
+                                مَـٰلِكِ يَوۡمِ ٱلدِّينِ <span class="ayah-end">﴿٤﴾</span>
+                                إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ <span class="ayah-end">﴿٥﴾</span>
+                                ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ <span class="ayah-end">﴿٦﴾</span>
+                                صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ <span class="ayah-end">﴿٧﴾</span>
+                            </div>
+                            <div class="mushaf-preview__footer">
+                                <span class="mushaf-preview__pill">
+                                    <span data-lang-ar>تظليل الكلمة المتلوّة</span>
+                                    <span data-lang-en>Live word highlight</span>
+                                </span>
+                                <a class="text-link" href="/read/">
+                                    <span data-lang-ar>أكمل القراءة ←</span>
+                                    <span data-lang-en>Continue reading →</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="section-header">
+                    <span class="eyebrow">
+                        <span data-lang-ar>مميزات التطبيق</span>
+                        <span data-lang-en>Features</span>
+                    </span>
+                    <h2 class="section-heading">
+                        <span data-lang-ar>ماذا في ترتيلا</span>
+                        <span data-lang-en>What's in Tarteela</span>
+                    </h2>
+                    <p data-lang-ar>كل أداة صُمّمت بعناية لتخدم التلاوة والحفظ والمراجعة والتدبّر دون تشتيت.</p>
+                    <p data-lang-en>Every feature is carefully crafted to support reading, memorization, revision, and reflection without distraction.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- 1. Reciters & Listening -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-navy" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>القرّاء والاستماع</span>
+                            <span data-lang-en>Reciters &amp; Listening</span>
+                        </h3>
+                        <p data-lang-ar>أكثر من ثلاثين قارئًا برواية حفص عن عاصم، والكلمة المتلوّة تتلوّن على صفحة المصحف أثناء الاستماع مع كل القرّاء. يستمر الاستماع عبر الصفحات والسور ويعمل والشاشة مقفلة، وشغّل سورة أو جزءًا أو ربع حزب من الفهرس مباشرة وكرّرها كاملة، ونزّل القارئ للاستماع بلا إنترنت.</p>
+                        <p data-lang-en>More than thirty reciters in the Hafs 'an 'Asim reading, with live word-by-word highlighting on the mushaf page for every reciter. Playback continues seamlessly across pages and surahs with the screen locked, supports repeating a surah, juz, or hizb quarter straight from the index, and lets you download reciters for offline listening.</p>
+                    </article>
+
+                    <!-- 2. Search -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-gold" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>البحث في القرآن</span>
+                            <span data-lang-en>Search the Quran</span>
+                        </h3>
+                        <p data-lang-ar>ابحث عن أيّ كلمة أو جزء من آية وانتقل إلى موضعها مباشرة. اكتب بالعربية، أو بالحروف اللاتينية كما تنطقها: rahman أو qul huwa allahu ahad، ويقترح عليك ترتيلا الكلمات التي قد تقصدها.</p>
+                        <p data-lang-en>Find any word or part of an ayah and jump straight to its page. Type in Arabic, or phonetically in Latin letters such as rahman or qul huwa allahu ahad, and Tarteela suggests the words you may have meant.</p>
+                    </article>
+
+                    <!-- 3. Roots & Meanings -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-brown" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                                <path d="M8 7h8"/>
+                                <path d="M8 11h6"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>الجذور والمعاني</span>
+                            <span data-lang-en>Roots &amp; Meanings</span>
+                        </h3>
+                        <p data-lang-ar>اضغط على أيّ كلمة لترى جذرها الثلاثي ومشتقاتها في القرآن ومعناها من ستة معاجم عربية كلاسيكية: كتاب العين، والصحاح، ومقاييس اللغة، ولسان العرب، والقاموس المحيط، وتاج العروس، مع الشواهد الشعرية.</p>
+                        <p data-lang-en>Tap any word in the mushaf to see its triliteral root, its derivatives across the Quran, and its meaning from six classical Arabic dictionaries: Kitab al-Ayn, al-Sihah, Maqayis al-Lugha, Lisan al-Arab, al-Qamus al-Muhit, and Taj al-Arus, with poetic citations.</p>
+                    </article>
+
+                    <!-- 4. Repeat After the Teacher -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-green" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m17 2 4 4-4 4"/>
+                                <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                                <path d="m7 22-4-4 4-4"/>
+                                <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>كرّر خلف المعلِّم</span>
+                            <span data-lang-en>Repeat After the Teacher</span>
+                        </h3>
+                        <p data-lang-ar>يقرأ الشيخ محمود خليل الحصري المقطع من المصحف المعلِّم ثم يترك لك وقتًا لتكرّره على طريقة الكتاتيب، مع اختيار عدد مرات التكرار ومدة الوقفة وسرعة القراءة والإيقاف المؤقت. لا تسجيل ولا استخدام للميكروفون.</p>
+                        <p data-lang-en>Sheikh Mahmoud Khalil Al-Husari recites a phrase from his teaching mushaf, then leaves you time to recite it back at a kuttab pace — with customizable repeat counts, pause length, pace, and instant pause. Nothing is recorded and the microphone is never used.</p>
+                    </article>
+
+                    <!-- 5. Bookmarks & Prayer Lock -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-navy" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>المرجعيات وقفل الصلاة</span>
+                            <span data-lang-en>Bookmarks &amp; Prayer Lock</span>
+                        </h3>
+                        <p data-lang-ar>علّم ما شئت من الصفحات بشريط بجانب اسم السورة، وأضف لكل منها ملاحظة، وتجدها كلها في الفهرس. وللصلاة من المصحف: اضغط مطوّلًا على القفل فلا يعمل إلا تقليب الصفحات.</p>
+                        <p data-lang-en>Bookmark as many pages as you like with the ribbon beside the surah name, attach notes to each, and reach them all from the index. To pray from the mushaf, press and hold the lock so only page turns respond.</p>
+                    </article>
+
+                    <!-- 6. Planner -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-green" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                                <path d="m9 16 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>المخطّط</span>
+                            <span data-lang-en>Planner</span>
+                        </h3>
+                        <p data-lang-ar>أنشئ خطة تلاوة أو حفظ أو مراجعة، اختر نطاقها بالأجزاء أو الأحزاب أو الأرباع أو السور، ويوزّعها ترتيلا على الأسابيع. وما يفوتك في أسبوعه يُعاد توزيعه تلقائيًا. شغّل أكثر من خطة معًا وانقل المهام بين الأسابيع بالسحب والإفلات.</p>
+                        <p data-lang-en>Create a reading, memorization, or review plan scoped by juz, hizb, quarter, or surah, and Tarteela spreads it across the weeks. Missed tasks reschedule automatically. Run multiple plans side by side and drag tasks between weeks.</p>
+                    </article>
+
+                    <!-- 7. Share Ayahs -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-gold" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                <circle cx="9" cy="9" r="1.5"/>
+                                <path d="m21 15-4.5-4.5a2 2 0 0 0-2.8 0L5 19"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>مشاركة الآيات</span>
+                            <span data-lang-en>Share Ayahs</span>
+                        </h3>
+                        <p data-lang-ar>شارك آية أو عدة آيات صورةً بخط المصحف داخل إطار مزخرف، أو مقطع فيديو بصوت القارئ، أو نصًّا منسّقًا بضغطة واحدة.</p>
+                        <p data-lang-en>Share one ayah or several as an image rendered in the mushaf's own script inside an illuminated frame, as a video with the reciter's voice, or as clean text.</p>
+                    </article>
+
+                    <!-- 8. Large Text & Facing Pages -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-brown" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                <path d="M12 5v14"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>خط كبير وصفحتان متقابلتان</span>
+                            <span data-lang-en>Large Text &amp; Facing Pages</span>
+                        </h3>
+                        <p data-lang-ar>أدِر الهاتف بالعرض فتملأ الصفحة عرض الشاشة بضعة أسطر في كل مرة، وكل كلمة باقية في سطرها من المصحف، مريح لكبار السن وضعاف النظر. وتعرض الأجهزة اللوحية صفحتين متقابلتين كالمصحف المفتوح.</p>
+                        <p data-lang-en>Turn your phone sideways and the page fills the screen width a few lines at a time — with every word preserved on its exact mushaf line, gentle on tired eyes. iPads and tablets display a facing-page spread like an open mushaf.</p>
+                    </article>
+
+                    <!-- 9. Multilingual -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon tone-navy" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M2 12h20"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <h3>
+                            <span data-lang-ar>العربية والإنجليزية والإندونيسية</span>
+                            <span data-lang-en>Arabic, English &amp; Indonesian</span>
+                        </h3>
+                        <p data-lang-ar>الواجهة كلها، بأسماء السور والفهارس والقوائم، متوفّرة بالعربية والإنجليزية (والإندونيسية على أندرويد). وفي الواجهة الإنجليزية تظهر ترجمة معنى الآية مع معاني الكلمة.</p>
+                        <p data-lang-en>The entire interface — surah names, indexes, and menus — is available in Arabic and English (and Indonesian on Android). In English, each ayah's translation appears alongside the word meanings.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- King Fahd Complex 1441H Attribution -->
+        <section class="section" style="padding-top: 12px;">
+            <div class="wrap">
+                <div class="plaque">
+                    <h2 class="plaque__title">
+                        <span data-lang-ar>مصحف المدينة النبوية — طبعة ١٤٤١هـ</span>
+                        <span data-lang-en>Madinah Mushaf — 1441H Edition</span>
+                    </h2>
+                    <p data-lang-ar>
+                        يعرض ترتيلا النصّ والتخطيط وفق التنضيد القانوني الحديث الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة النبوية، مع المحافظة الكاملة على مواضع السطور والمسافات وعلامات الوقف وأرقام الآيات تمامًا كالمصحف المطبوع.
+                    </p>
+                    <p data-lang-en>
+                        Tarteela renders the text and page layout using the modern canonical typesetting published by the King Fahd Glorious Qur'an Printing Complex in Madinah, faithfully preserving every line break, spacing rule, waqf mark, and ayah numeral of the printed mushaf.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy + Download Band -->
+        <section class="section" style="padding-top: 8px;">
+            <div class="wrap">
+                <div class="privacy-band">
+                    <div class="privacy-card">
+                        <div>
+                            <span class="eyebrow">
+                                <span data-lang-ar>الخصوصية أساس التصميم</span>
+                                <span data-lang-en>Private by Design</span>
+                            </span>
+                            <h3>
+                                <span data-lang-ar>قراءتك وحفظك بينك وبين جهازك فقط</span>
+                                <span data-lang-en>Your reading and memorization stay solely on your device</span>
+                            </h3>
+                            <p data-lang-ar>
+                                لا يتطلب ترتيلا إنشاء حساب ولا يجمع أي بيانات شخصية ولا يتضمّن أي أدوات تتبّع أو إعلانات، ولا يستخدم الميكروفون إطلاقًا. جميع خططك ومرجعياتك وملاحظاتك محفوظة محليًا على جهازك، مع إمكانية القراءة والاستماع دون اتصال بالإنترنت.
+                            </p>
+                            <p data-lang-en>
+                                Tarteela requires no account, collects zero personal data, includes no analytics or advertising SDKs, and never touches your microphone. Every bookmark, note, and plan stays locally on your device, ready offline whenever you open it.
+                            </p>
+                            <div class="privacy-pills">
+                                <span class="privacy-pill">
+                                    <span data-lang-ar>لا تتبّع</span>
+                                    <span data-lang-en>No Tracking</span>
+                                </span>
+                                <span class="privacy-pill">
+                                    <span data-lang-ar>لا ميكروفون</span>
+                                    <span data-lang-en>No Microphone</span>
+                                </span>
+                                <span class="privacy-pill">
+                                    <span data-lang-ar>يعمل بلا إنترنت</span>
+                                    <span data-lang-en>Offline-First</span>
+                                </span>
+                            </div>
+                        </div>
+                        <a class="text-link" href="/privacy-policy.html">
+                            <span data-lang-ar>اقرأ سياسة الخصوصية الكاملة ←</span>
+                            <span data-lang-en>Read the full Privacy Policy →</span>
+                        </a>
+                    </div>
+
+                    <div class="download-card">
+                        <div>
+                            <h3>
+                                <span data-lang-ar>ابدأ مع ترتيلا اليوم</span>
+                                <span data-lang-en>Get Tarteela Today</span>
+                            </h3>
+                            <p data-lang-ar>متاح مجانًا على أجهزة iPhone و iPad و Android، أو ابدأ القراءة مباشرة عبر الويب.</p>
+                            <p data-lang-en>Free on iPhone, iPad, and Android — or open the web mushaf right now in your browser.</p>
+                        </div>
+
+                        <div class="download-card__btns">
+                            <a class="store-btn" href="https://apps.apple.com/app/id6765689039" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"/>
+                                </svg>
+                                <span class="store-btn__text">
+                                    <span class="store-btn__label">
+                                        <span data-lang-ar>حمّل للآيفون والآيباد</span>
+                                        <span data-lang-en>Download on the</span>
+                                    </span>
+                                    <span class="store-btn__store">App Store</span>
+                                </span>
+                            </a>
+
+                            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.tarteela.app" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M3.609 1.814 13.792 12 3.61 22.186a1.65 1.65 0 0 1-.61-1.29V3.104c0-.517.24-.978.609-1.29Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.199 2.807 1.626c.802.464.802 1.268 0 1.732l-2.807 1.626-2.531-2.492 2.531-2.492ZM5.864 2.658l10.937 6.333-2.302 2.302-8.635-8.635Z"/>
+                                </svg>
+                                <span class="store-btn__text">
+                                    <span class="store-btn__label">
+                                        <span data-lang-ar>حمّل لأندرويد</span>
+                                        <span data-lang-en>Get it on</span>
+                                    </span>
+                                    <span class="store-btn__store">Google Play</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="/">
+                    <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="38" height="38">
+                    <span data-lang-ar>ترتيلا</span>
+                    <span data-lang-en>Tarteela</span>
+                </a>
+                <p data-lang-ar>رفيقك اليومي لقراءة وحفظ ومراجعة القرآن الكريم بمصحف المدينة النبوية ١٤٤١هـ. مجاني بالكامل وبلا إعلانات.</p>
+                <p data-lang-en>Your focused daily companion for reading, memorizing, and revising the Quran with the Madinah Mushaf (1441H). Completely free and ad-free.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>
+                    <span data-lang-ar>القارئ والأدوات</span>
+                    <span data-lang-en>Web Companion</span>
+                </h4>
+                <ul>
+                    <li>
+                        <a href="/read/">
+                            <span data-lang-ar>اقرأ المصحف الشريف</span>
+                            <span data-lang-en>Read the Mushaf</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/read/dict/">
+                            <span data-lang-ar>المعجم العربي القرآني</span>
+                            <span data-lang-en>Arabic Lexicon</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/read/names/">
+                            <span data-lang-ar>أسماء الله الحسنى</span>
+                            <span data-lang-en>99 Names of Allah</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>
+                    <span data-lang-ar>روابط ومعلومات</span>
+                    <span data-lang-en>Links &amp; Support</span>
+                </h4>
+                <ul>
+                    <li>
+                        <a href="https://apps.apple.com/app/id6765689039" target="_blank" rel="noopener noreferrer">
+                            <span data-lang-ar>تطبيق الآيفون والآيباد (App Store)</span>
+                            <span data-lang-en>iOS &amp; iPadOS (App Store)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://play.google.com/store/apps/details?id=com.tarteela.app" target="_blank" rel="noopener noreferrer">
+                            <span data-lang-ar>تطبيق أندرويد (Google Play)</span>
+                            <span data-lang-en>Android (Google Play)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/privacy-policy.html">
+                            <span data-lang-ar>سياسة الخصوصية</span>
+                            <span data-lang-en>Privacy Policy</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:fayez@fayezam.com">
+                            <span data-lang-ar>تواصل معنا</span>
+                            <span data-lang-en>Contact Us</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>
+                <span data-lang-ar>© ٢٠٢٦ ترتيلا — فايز المالكي. جميع الحقوق محفوظة.</span>
+                <span data-lang-en>© 2026 Tarteela — Fayez Almalki. All rights reserved.</span>
+            </span>
+            <span>
+                <span data-lang-ar>تطبيقات أخرى على </span>
+                <span data-lang-en>More apps at </span>
+                <a href="https://fayezam.com" target="_blank" rel="noopener noreferrer">fayezam.com</a>
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        function applyLang(lang) {
+            var isEn = lang === 'en';
+            document.body.classList.toggle('en', isEn);
+            document.documentElement.setAttribute('lang', isEn ? 'en' : 'ar');
+            document.documentElement.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+        }
+
+        function toggleLang() {
+            var next = document.body.classList.contains('en') ? 'ar' : 'en';
+            applyLang(next);
+            try { localStorage.setItem('tarteela_lang', next); } catch (e) {}
+        }
+
+        (function initLang() {
+            try {
+                var q = new URLSearchParams(window.location.search).get('lang');
+                if (q === 'en' || q === 'ar') {
+                    applyLang(q);
+                    localStorage.setItem('tarteela_lang', q);
+                    return;
+                }
+                if (localStorage.getItem('tarteela_lang') === 'en') {
+                    applyLang('en');
+                }
+            } catch (e) {}
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعجم العربي — ترتيلا</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/read/static/style.css">
+</head>
+<body class="standalone">
+
+
+<header class="reader-header">
+  <a class="reader-logo" href="/" aria-label="ترتيلا — tarteela.com"><img src="/assets/icon.png" alt="" width="28" height="28"><span>ترتيلا</span></a>
+  <span class="reader-nav">
+    
+    
+    <a class="reader-act" href="/read/" aria-label="المصحف" title="المصحف">📖</a>
+    <a class="reader-home" href="/">
+      <span aria-hidden="true">⌂</span> الرئيسية
+    </a>
+  </span>
+</header>
+
+<main>
+  
+
+<div id="dict" data-reader-base="/read/">
+  <div class="dict-search">
+    <input type="search" id="dq" placeholder="ابحث عن كلمة عربية…" autofocus autocomplete="off" dir="rtl">
+  </div>
+  <div id="dict-hint" class="dict-hint">
+    اكتب كلمة عربية (مثل: كتاب، علم، رحمة) لعرض معناها من المعاجم الستة، جذرها،
+    مواضعها في القرآن الكريم، وشواهدها الشعرية.
+  </div>
+  <div id="dict-results"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var box = document.getElementById("dict"), RB = box.dataset.readerBase || "/";
+  var q = document.getElementById("dq"),
+      res = document.getElementById("dict-results"),
+      hint = document.getElementById("dict-hint");
+  var index = null, cache = {};
+
+  // Mirrors app/normalize.py normalize_ar (must match the index keys).
+  function norm(s) {
+    s = (s || "").normalize("NFC")
+      .replace(/[ً-ٟۖ-ۭ࣓-ࣿﹰ-ﹿ]/g, "");
+    s = s.replace(/ٰ/g, "ا").replace(/ٱ/g, "ا")
+         .replace(/أ/g, "ا").replace(/إ/g, "ا").replace(/آ/g, "ا")
+         .replace(/ى/g, "ي").replace(/ؤ/g, "و")
+         .replace(/ئ/g, "ي").replace(/ة/g, "ه");
+    return s.replace(/\s+/g, " ").trim();
+  }
+  function esc(s) {
+    return (s || "").replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function loadIndex() {
+    if (index) return Promise.resolve(index);
+    return fetch("index.json").then(function (r) { return r.json(); })
+      .then(function (j) { index = j; return j; });
+  }
+  function loadRoot(id) {
+    if (!cache[id]) cache[id] = fetch("roots/" + id + ".json").then(function (r) { return r.json(); });
+    return cache[id];
+  }
+
+  function render(d, lemma, query) {
+    var h = '<div class="dict-head"><span class="dict-word">' + esc(query) + "</span>"
+      + '<span class="dict-root">الجذر: <bdi>' + esc(d.root) + "</bdi></span>"
+      + '<span class="dict-count">' + (d.count || 0) + " موضعاً في القرآن</span></div>";
+
+    if (d.meanings && d.meanings.length) {
+      h += '<section class="dict-sec"><h3>المعاني</h3>';
+      d.meanings.forEach(function (m, i) {
+        h += '<details class="dict-mean"' + (i === 0 ? " open" : "")
+          + "><summary>" + esc(m.label) + "</summary><div class=\"dict-mean-body\">"
+          + esc(m.text) + "</div></details>";
+      });
+      h += "</section>";
+    }
+    if (d.derivatives && d.derivatives.length) {
+      h += '<section class="dict-sec"><h3>الصيغ الواردة</h3><div class="dict-chips">';
+      d.derivatives.slice(0, 50).forEach(function (w) {
+        h += '<span class="dict-chip"><bdi>' + esc(w.w) + "</bdi> <em>" + w.n + "</em></span>";
+      });
+      h += "</div></section>";
+    }
+    if (d.ayahs && d.ayahs.length) {
+      h += '<section class="dict-sec"><h3>المواضع القرآنية (' + d.ayahs.length + ")</h3><div class=\"dict-ayahs\">";
+      d.ayahs.forEach(function (a) {
+        h += '<a class="dict-ayah" href="' + RB + "#p=" + a.p + '">'
+          + '<span class="dict-ayah-ref">' + esc(a.name) + " " + a.a + "</span> "
+          + '<span class="dict-ayah-text">' + esc(a.t) + "</span></a>";
+      });
+      h += "</div></section>";
+    }
+    var poems = [];
+    if (d.poetry) {
+      if (lemma && d.poetry[lemma]) poems = d.poetry[lemma];
+      else if (!lemma) Object.keys(d.poetry).forEach(function (k) { poems = poems.concat(d.poetry[k]); });
+    }
+    if (poems.length) {
+      h += '<section class="dict-sec"><h3>شواهد شعرية (' + poems.length + ")</h3><div class=\"dict-poems\">";
+      poems.forEach(function (p) {
+        // Two hemistichs: صدر (right) over عجز (left). Fall back to the full
+        // bayt if the split isn't available.
+        var bayt = (p.h1 || p.h2)
+          ? '<div class="dict-shatr dict-sadr"><bdi>' + esc(p.h1 || "") + "</bdi></div>"
+            + '<div class="dict-shatr dict-ajz"><bdi>' + esc(p.h2 || "") + "</bdi></div>"
+          : '<div class="dict-shatr"><bdi>' + esc(p.bayt || "") + "</bdi></div>";
+        h += '<div class="dict-poem"><div class="dict-bayt">' + bayt + "</div>"
+          + (p.poet ? '<div class="dict-poet">— ' + esc(p.poet) + "</div>" : "") + "</div>";
+      });
+      h += "</div></section>";
+    }
+    res.innerHTML = h;
+    hint.style.display = "none";
+  }
+
+  function doSearch() {
+    var query = q.value.trim();
+    if (!query) { res.innerHTML = ""; hint.style.display = ""; return; }
+    loadIndex().then(function (idx) {
+      var hit = idx[norm(query)];
+      if (!hit) { res.innerHTML = '<div class="dict-empty">لا توجد نتيجة لـ «' + esc(query) + "».</div>"; hint.style.display = "none"; return; }
+      res.innerHTML = '<div class="dict-loading">…</div>'; hint.style.display = "none";
+      loadRoot(hit[0]).then(function (d) { render(d, hit[1], query); })
+        .catch(function () { res.innerHTML = '<div class="dict-empty">تعذّر تحميل المدخل.</div>'; });
+    }).catch(function () { res.innerHTML = '<div class="dict-empty">تعذّر تحميل الفهرس.</div>'; });
+  }
+
+  var timer = null;
+  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(doSearch, 250); });
+  q.addEventListener("search", doSearch);
+  var u = new URLSearchParams(location.search).get("q");
+  if (u) { q.value = u; doSearch(); }
+})();
+</script>
+
+</main>
+
+</body>
+</html>
