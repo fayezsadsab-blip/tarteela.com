@@ -7,6 +7,409 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/read/static/style.css">
+<style>
+  /* Wide layout when the interactive map tab is active */
+  #asma.is-map-view { max-width: 1280px; margin: 0 auto; }
+  #asma.is-map-view .asma-list { max-width: none; }
+
+  /* Map Toolbar */
+  .nmap-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    background: #FFFDF8;
+    border: 1px solid #E3DDD0;
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 16px rgba(9, 31, 63, 0.05);
+  }
+  .nmap-search {
+    position: relative;
+    flex: 1 1 200px;
+    max-width: 280px;
+  }
+  .nmap-search input {
+    width: 100%;
+    padding: 7px 34px 7px 12px;
+    border: 1px solid #E3DDD0;
+    border-radius: 10px;
+    background: #FBF6E9;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #2D3436;
+  }
+  .nmap-search input:focus { outline: 2px solid rgba(15, 52, 96, 0.22); border-color: #0F3460; }
+  .nmap-search svg {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; color: #6B7280; pointer-events: none;
+  }
+  .nmap-search-res {
+    position: absolute; top: calc(100% + 6px); right: 0; left: 0;
+    background: #FFFDF8;
+    border: 1px solid #E3DDD0;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(9, 31, 63, 0.14);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 40;
+    display: none;
+  }
+  .nmap-search-res.is-open { display: block; }
+  .nmap-search-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 12px; cursor: pointer;
+    border-bottom: 1px solid rgba(227, 221, 208, 0.55);
+  }
+  .nmap-search-item:last-child { border-bottom: none; }
+  .nmap-search-item:hover { background: #E6ECF5; }
+  .nmap-search-item__ar { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.25rem; color: #0F3460; }
+  .nmap-search-item__meta { font-size: 0.78rem; color: #6B7280; }
+
+  .nmap-pills {
+    display: inline-flex;
+    align-items: center;
+    background: #FBF6E9;
+    border: 1px solid #E3DDD0;
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .nmap-pill {
+    border: none;
+    background: transparent;
+    color: #6B7280;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nmap-pill:hover { color: #0F3460; }
+  .nmap-pill.is-active { background: #0F3460; color: #FAF4E8; }
+
+  .nmap-clear {
+    margin-inline-start: auto;
+    border: 1px solid #E3DDD0;
+    background: #FBF6E9;
+    color: #0F3460;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .nmap-clear:hover { border-color: #0F3460; background: #E6ECF5; }
+  .nmap-hidden { display: none !important; }
+
+  /* Split Workspace */
+  .nmap-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  /* Map Canvas */
+  .nmap-stage {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid #E3DDD0;
+    box-shadow: 0 10px 32px rgba(9, 31, 63, 0.08);
+    aspect-ratio: 1 / 1;
+    max-height: 760px;
+    width: 100%;
+    user-select: none;
+  }
+  .nmap-stage--navy {
+    background:
+      radial-gradient(circle at 50% 48%, rgba(249, 205, 129, 0.12) 0%, rgba(15, 52, 96, 0.42) 38%, rgba(7, 24, 50, 0.98) 82%),
+      linear-gradient(180deg, #06142B 0%, #091F3F 100%);
+    border-color: rgba(249, 205, 129, 0.25);
+    box-shadow: 0 18px 46px rgba(7, 24, 50, 0.26);
+  }
+  .nmap-stage--parchment {
+    background: radial-gradient(circle at 50% 50%, #FFFDF8 0%, #FBF6E9 58%, #F3E9D2 100%);
+    border-color: rgba(184, 134, 11, 0.32);
+  }
+  .nmap-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  .nmap-zoom {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+  .nmap-zoom-btn {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(249, 205, 129, 0.3);
+    background: rgba(7, 24, 50, 0.78);
+    backdrop-filter: blur(8px);
+    color: #F9CD81;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nmap-stage--parchment .nmap-zoom-btn {
+    background: rgba(255, 253, 248, 0.92);
+    border-color: #E3DDD0;
+    color: #0F3460;
+  }
+  .nmap-zoom-btn:hover { transform: translateY(-1px); }
+
+  .nmap-legend {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    font-size: 0.77rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(7, 24, 50, 0.72);
+    border: 1px solid rgba(249, 205, 129, 0.22);
+    color: rgba(250, 244, 232, 0.82);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+  .nmap-stage--parchment .nmap-legend {
+    background: rgba(255, 253, 248, 0.9);
+    border-color: #E3DDD0;
+    color: #6B4A1A;
+  }
+
+  /* Tooltip */
+  .nmap-tip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 25;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: rgba(7, 24, 50, 0.95);
+    border: 1px solid rgba(249, 205, 129, 0.45);
+    color: #FAF4E8;
+    font-size: 0.84rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translate(-50%, -115%);
+    transition: opacity 0.12s ease;
+    white-space: nowrap;
+  }
+  .nmap-tip.is-show { opacity: 1; }
+  .nmap-tip__title {
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: 1.2rem;
+    color: #F9CD81;
+    display: block;
+    line-height: 1.4;
+  }
+  .nmap-tip__sub { font-size: 0.77rem; color: rgba(250, 244, 232, 0.78); }
+
+  /* SVG Graph Elements */
+  .nmap-arc {
+    fill: none;
+    stroke-linecap: round;
+    cursor: pointer;
+    transition: opacity 0.2s ease, stroke-width 0.2s ease, stroke 0.2s ease;
+  }
+  .nmap-stage--navy .nmap-arc { stroke: rgba(249, 205, 129, 0.24); }
+  .nmap-stage--parchment .nmap-arc { stroke: rgba(184, 134, 11, 0.24); }
+  .nmap-stage--navy .nmap-arc.is-strong { stroke: rgba(249, 205, 129, 0.44); }
+  .nmap-stage--parchment .nmap-arc.is-strong { stroke: rgba(15, 52, 96, 0.28); }
+
+  .nmap-svg.has-focus .nmap-arc:not(.is-on) { opacity: 0.05; }
+  .nmap-stage--navy .nmap-arc.is-on { stroke: #F9CD81; opacity: 0.95; filter: url(#nmapGoldGlow); }
+  .nmap-stage--parchment .nmap-arc.is-on { stroke: #B8860B; opacity: 0.95; }
+  .nmap-arc.is-pair-selected { stroke: #F59E0B !important; opacity: 1 !important; }
+
+  .nmap-node { cursor: pointer; transition: opacity 0.2s ease; }
+  .nmap-svg.has-focus .nmap-node:not(.is-on) { opacity: 0.2; }
+  .nmap-stage--parchment .nmap-svg.has-focus .nmap-node:not(.is-on) { opacity: 0.32; }
+
+  .nmap-halo { opacity: 0.24; transition: opacity 0.2s ease; }
+  .nmap-node:hover .nmap-halo, .nmap-node.is-selected .nmap-halo { opacity: 0.65; }
+
+  .nmap-lbl {
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    pointer-events: none;
+    transition: fill 0.18s ease;
+  }
+  .nmap-stage--navy .nmap-lbl {
+    fill: #FAF4E8;
+    paint-order: stroke;
+    stroke: #071832;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .nmap-stage--parchment .nmap-lbl {
+    fill: #1F2937;
+    paint-order: stroke;
+    stroke: #FBF6E9;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+  .nmap-stage--navy .nmap-node.is-selected .nmap-lbl { fill: #F9CD81; font-weight: 700; }
+  .nmap-stage--parchment .nmap-node.is-selected .nmap-lbl { fill: #B8860B; font-weight: 700; }
+
+  /* Side Inspector */
+  .nmap-inspector {
+    background: #FFFDF8;
+    border: 1px solid #E3DDD0;
+    border-radius: 22px;
+    padding: 20px 18px;
+    box-shadow: 0 10px 30px rgba(9, 31, 63, 0.06);
+    min-height: 500px;
+    max-height: 760px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .nmap-empty {
+    margin: auto 0;
+    text-align: center;
+    padding: 12px 6px;
+  }
+  .nmap-empty__badge {
+    width: 54px; height: 54px;
+    margin: 0 auto 12px;
+    border-radius: 15px;
+    background: #E6ECF5;
+    color: #0F3460;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: 1.7rem; font-weight: 700;
+  }
+  .nmap-empty h3 { font-size: 1.08rem; color: #0F3460; margin: 0 0 6px; }
+  .nmap-empty p { font-size: 0.88rem; color: #6B7280; margin: 0 0 16px; }
+
+  .nmap-sec-title {
+    font-size: 0.8rem; font-weight: 700; color: #B8860B;
+    margin-bottom: 9px; text-align: right;
+  }
+  .nmap-pair-list {
+    display: flex; flex-direction: column; gap: 7px; text-align: right;
+  }
+  .nmap-pair-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    border: 1px solid #E3DDD0;
+    background: #FBF6E9;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nmap-pair-row:hover, .nmap-pair-row.is-active {
+    border-color: #B8860B;
+    background: #FFFDF5;
+    box-shadow: 0 3px 10px rgba(184, 134, 11, 0.12);
+  }
+  .nmap-pair-row__names {
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: 1.22rem;
+    color: #0F3460;
+    line-height: 1.4;
+  }
+  .nmap-pair-row__bar-wrap {
+    display: block; flex: 1; height: 6px; background: rgba(15, 52, 96, 0.09);
+    border-radius: 99px; overflow: hidden; max-width: 84px;
+  }
+  .nmap-pair-row__bar {
+    display: block; height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, #B8860B, #F9CD81);
+  }
+  .nmap-pair-row__count {
+    font-size: 0.78rem; font-weight: 800;
+    background: #E6ECF5; color: #0F3460;
+    padding: 2px 9px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .nmap-head {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E3DDD0;
+    margin-bottom: 12px;
+  }
+  .nmap-head-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .nmap-head-ar {
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: 1.95rem; color: #0F3460; line-height: 1.4;
+  }
+  .nmap-head-badge {
+    font-size: 0.78rem; font-weight: 700;
+    padding: 2px 10px; border-radius: 999px;
+    background: rgba(184, 134, 11, 0.14); color: #6B4A1A;
+  }
+  .nmap-head-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 0.84rem; color: #6B7280; margin-top: 3px;
+  }
+  .nmap-occ-btn {
+    background: none; border: none; padding: 0; font-family: inherit;
+    color: #0F3460; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .nmap-occ-btn:hover { color: #B8860B; text-decoration: underline; }
+
+  .nmap-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-inline-end: 4px;
+  }
+
+  .nmap-ayahs {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px solid #E3DDD0;
+  }
+  .nmap-ayahs__title {
+    font-size: 0.88rem; font-weight: 800; color: #6B4A1A;
+    margin-bottom: 9px; display: block;
+  }
+  .nmap-ayah {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid #E3DDD0;
+    background: #FBF6E9;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #2D3436;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .nmap-ayah:hover { border-color: #0F3460; background: #FFFDF8; text-decoration: none; }
+  .nmap-ayah__ref {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700;
+    color: #0F3460; background: #E6ECF5;
+    padding: 1px 8px; border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .nmap-ayah__txt {
+    display: block;
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: 1.16rem;
+    line-height: 2;
+    color: #2D3436;
+  }
+
+  @media (max-width: 960px) {
+    .nmap-workspace { grid-template-columns: 1fr; }
+    .nmap-inspector { max-height: none; min-height: auto; }
+  }
+</style>
 </head>
 <body class="standalone">
 
@@ -14,8 +417,7 @@
 <header class="reader-header">
   <a class="reader-logo" href="/" aria-label="ترتيلا — tarteela.com"><img src="/assets/icon.png" alt="" width="28" height="28"><span>ترتيلا</span></a>
   <span class="reader-nav">
-    
-    
+    <a class="reader-act" href="/read/dict/" aria-label="بحث في المعجم" title="بحث في المعجم">🔍</a>
     <a class="reader-act" href="/read/" aria-label="المصحف" title="المصحف">📖</a>
     <a class="reader-home" href="/">
       <span aria-hidden="true">⌂</span> الرئيسية
@@ -24,7 +426,6 @@
 </header>
 
 <main>
-  
 
 <div id="asma" data-reader-base="/read/">
   <h1 class="asma-title">أسماء الله الحسنى في القرآن الكريم</h1>
@@ -35,16 +436,44 @@
   </div>
   <div id="asma-list" class="asma-list"><div class="dict-loading">…</div></div>
 </div>
+
 <script>
 (function () {
   "use strict";
   var box = document.getElementById("asma"), RB = box.dataset.readerBase || "/";
   var list = document.getElementById("asma-list"), data = null, view = "names";
+
+  // Precomputed map graph state (initialized once on data load)
+  var mapReady = false;
+  var namesMeta = {}, nodes = [], nodeById = {}, mergedEdges = [], edgeByKey = {};
+  var mapState = {
+    layout: "chord",   // "chord" | "constellation"
+    theme: "navy",     // "navy" | "parchment"
+    minCount: 1,
+    selectedName: null,
+    selectedPairKey: null,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    dragging: false,
+    dragStart: null
+  };
+
   function esc(s) {
     return (s || "").replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  function bareName(s) {
+    return (s || "").replace(/[ـً-ٰٟۖ-ۜ۟-ۤۧ-ۨ]/g, "");
+  }
+  function toArNum(n) {
+    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+  }
+  function pairKey(a, b) {
+    return a < b ? a + "|||" + b : b + "|||" + a;
+  }
+
   function occHtml(occ) {
     return '<div class="dict-ayahs">' + occ.map(function (o) {
       return '<a class="dict-ayah" href="' + RB + "#p=" + o.p + "&hl=" + o.s + ":" + o.a + '">'
@@ -52,9 +481,131 @@
         + '<span class="dict-ayah-text">' + esc(o.t) + "</span></a>";
     }).join("") + "</div>";
   }
+
+  function prepareMapData() {
+    if (mapReady || !data || !data.graph) return;
+    mapReady = true;
+
+    (data.names || []).forEach(function (nm) {
+      namesMeta[nm.ar] = nm;
+      namesMeta[bareName(nm.ar)] = nm;
+    });
+
+    var pairOccMap = {};
+    (data.pairs || []).forEach(function (p) {
+      pairOccMap[p.a + "->" + p.b] = p.occ || [];
+    });
+
+    var eMap = {};
+    (data.graph.edges || []).forEach(function (e) {
+      var k = pairKey(e.a, e.b);
+      if (!eMap[k]) eMap[k] = { key: k, a: e.a, b: e.b, total: 0, parts: [] };
+      eMap[k].total += e.c;
+      eMap[k].parts.push({ a: e.a, b: e.b, c: e.c, occ: pairOccMap[e.a + "->" + e.b] || [] });
+    });
+    mergedEdges = Object.keys(eMap).map(function (k) {
+      var item = eMap[k];
+      item.parts.sort(function (x, y) { return y.c - x.c; });
+      item.a = item.parts[0].a;
+      item.b = item.parts[0].b;
+      edgeByKey[k] = item;
+      return item;
+    }).sort(function (x, y) { return y.total - x.total; });
+
+    nodes = (data.graph.nodes || []).map(function (n) {
+      var obj = {
+        id: n.n,
+        label: bareName(n.n),
+        deg: n.deg,
+        tot: n.tot,
+        cx: 110 + n.x * 780,
+        cy: 110 + n.y * 780,
+        orderIdx: 0
+      };
+      nodeById[obj.id] = obj;
+      return obj;
+    });
+
+    // Deterministic AABB label collision relaxation for Constellation view
+    var maxDegAll = Math.max.apply(null, nodes.map(function (x) { return x.deg; })) || 1;
+    nodes.forEach(function (n) {
+      n._r = 5.5 + Math.pow(n.deg / maxDegAll, 0.85) * 14.5;
+      n._fs = 16.5 + Math.pow(n.deg / maxDegAll, 0.85) * 13.5;
+      n._hw = Math.max(36, n.label.length * n._fs * 0.36 + 16);
+      n._hh = n._fs * 0.72 + n._r + 12;
+    });
+    for (var iter = 0; iter < 260; iter++) {
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var a = nodes[i], b = nodes[j];
+          var dx = b.cx - a.cx;
+          var dy = (b.cy - b._r * 0.5) - (a.cy - a._r * 0.5);
+          var minX = a._hw + b._hw;
+          var minY = (a._hh + b._hh) * 0.62;
+          var ox = minX - Math.abs(dx);
+          var oy = minY - Math.abs(dy);
+          if (ox > 0 && oy > 0) {
+            if (ox < oy) {
+              var sx = dx >= 0 ? 1 : -1;
+              if (Math.abs(dx) < 0.1) sx = (i % 2 === 0 ? 1 : -1);
+              var px = ox * 0.52 * sx;
+              a.cx -= px; b.cx += px;
+            } else {
+              var sy = dy >= 0 ? 1 : -1;
+              if (Math.abs(dy) < 0.1) sy = (j % 2 === 0 ? 1 : -1);
+              var py = oy * 0.52 * sy;
+              a.cy -= py; b.cy += py;
+            }
+          }
+        }
+      }
+      nodes.forEach(function (n) {
+        if (iter < 140) {
+          var pull = n.deg >= 6 ? 0.014 : 0.003;
+          n.cx += (500 - n.cx) * pull;
+          n.cy += (500 - n.cy) * pull;
+        }
+        var padX = n._hw + 14;
+        var padTop = n._r + n._fs + 16;
+        var padBot = n._r + 18;
+        if (n.cx < padX) n.cx = padX;
+        if (n.cx > 1000 - padX) n.cx = 1000 - padX;
+        if (n.cy < padTop) n.cy = padTop;
+        if (n.cy > 1000 - padBot) n.cy = 1000 - padBot;
+      });
+    }
+
+    // Community-clustered circular ordering for the Chord Wheel
+    var adj = {};
+    nodes.forEach(function (n) { adj[n.id] = []; });
+    mergedEdges.forEach(function (e) {
+      adj[e.a].push({ to: e.b, w: e.total });
+      adj[e.b].push({ to: e.a, w: e.total });
+    });
+    Object.keys(adj).forEach(function (id) {
+      adj[id].sort(function (x, y) { return y.w - x.w; });
+    });
+    var byDeg = nodes.slice().sort(function (a, b) { return b.deg - a.deg || b.tot - a.tot; });
+    var visited = {}, ordered = [];
+    byDeg.forEach(function (seed) {
+      if (visited[seed.id]) return;
+      var q = [seed.id];
+      visited[seed.id] = true;
+      while (q.length) {
+        var cur = q.shift();
+        ordered.push(nodeById[cur]);
+        adj[cur].forEach(function (nb) {
+          if (!visited[nb.to]) { visited[nb.to] = true; q.push(nb.to); }
+        });
+      }
+    });
+    ordered.forEach(function (n, idx) { n.orderIdx = idx; });
+  }
+
   function render() {
     if (!data) return;
-    if (view === "map") { renderMap(); return; }
+    box.classList.toggle("is-map-view", view === "map");
+    if (view === "map") { renderMapShell(); return; }
     var items = view === "names" ? data.names : data.pairs;
     list.innerHTML = items.map(function (n) {
       var title = view === "names"
@@ -68,96 +619,497 @@
     }).join("") || '<div class="dict-empty">—</div>';
   }
 
-  // ---- Pairs map (co-occurrence constellation) --------------------------
-  function bareName(s) {            // strip tashkeel/dagger-alef for compact labels
-    return (s || "").replace(/[ـً-ٰٟۖ-ۜ۟-ۤۧ-ۨ]/g, "");
+  function filteredEdges() {
+    return mergedEdges.filter(function (e) { return e.total >= mapState.minCount; });
   }
-  function renderMap() {
-    var g = data.graph;
-    if (!g || !g.nodes.length) { list.innerHTML = '<div class="dict-empty">—</div>'; return; }
-    var W = 1000, H = 1000, by = {};
-    g.nodes.forEach(function (n) { by[n.n] = n; });
-    var maxC = Math.max.apply(null, g.edges.map(function (e) { return e.c; }));
-    var maxD = Math.max.apply(null, g.nodes.map(function (n) { return n.deg; }));
-    var edges = g.edges.map(function (e) {
-      var a = by[e.a], b = by[e.b], w = 1 + (e.c / maxC) * 5;
-      return '<line class="map-edge" data-a="' + esc(e.a) + '" data-b="' + esc(e.b) + '" x1="'
-        + (a.x * W).toFixed(1) + '" y1="' + (a.y * H).toFixed(1) + '" x2="' + (b.x * W).toFixed(1)
-        + '" y2="' + (b.y * H).toFixed(1) + '" stroke-width="' + w.toFixed(1) + '"/>';
-    }).join("");
-    var nodes = g.nodes.map(function (n) {
-      var r = 7 + (n.deg / maxD) * 22, fs = 22 + (n.deg / maxD) * 26, minor = n.deg < 3;
-      return '<g class="map-node' + (minor ? " minor" : "") + '" data-name="' + esc(n.n)
-        + '" transform="translate(' + (n.x * W).toFixed(1) + "," + (n.y * H).toFixed(1) + ')">'
-        + '<circle r="' + r.toFixed(1) + '"></circle>'
-        + '<text class="map-label" y="' + (-r - 7).toFixed(1) + '" font-size="' + fs.toFixed(0)
-        + '">' + esc(bareName(n.n)) + "</text></g>";
-    }).join("");
-    var sorted = g.nodes.slice().sort(function (a, b) {
-      return sortKey(a.n).localeCompare(sortKey(b.n), "ar");
+
+  function renderMapShell() {
+    prepareMapData();
+    if (!nodes.length) { list.innerHTML = '<div class="dict-empty">—</div>'; return; }
+
+    list.innerHTML =
+      '<div class="nmap-toolbar">'
+        + '<div class="nmap-search">'
+          + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
+          + '<input id="nmap-search" type="search" placeholder="ابحث عن اسم (مثل: الغفور، العزيز…)" autocomplete="off">'
+          + '<div id="nmap-search-res" class="nmap-search-res"></div>'
+        + '</div>'
+        + '<div id="nmap-layout" class="nmap-pills" aria-label="طريقة العرض">'
+          + '<button class="nmap-pill' + (mapState.layout === "chord" ? " is-active" : "") + '" data-layout="chord">الوردة الدائرية</button>'
+          + '<button class="nmap-pill' + (mapState.layout === "constellation" ? " is-active" : "") + '" data-layout="constellation">الكوكبة المضيئة</button>'
+        + '</div>'
+        + '<div id="nmap-theme" class="nmap-pills" aria-label="لون الخلفية">'
+          + '<button class="nmap-pill' + (mapState.theme === "navy" ? " is-active" : "") + '" data-theme="navy">كحلي مذهّب</button>'
+          + '<button class="nmap-pill' + (mapState.theme === "parchment" ? " is-active" : "") + '" data-theme="parchment">ورق المصحف</button>'
+        + '</div>'
+        + '<div id="nmap-strength" class="nmap-pills" aria-label="قوة الاقتران">'
+          + '<button class="nmap-pill' + (mapState.minCount === 1 ? " is-active" : "") + '" data-min="1">الكل</button>'
+          + '<button class="nmap-pill' + (mapState.minCount === 3 ? " is-active" : "") + '" data-min="3">٣+ مرات</button>'
+          + '<button class="nmap-pill' + (mapState.minCount === 7 ? " is-active" : "") + '" data-min="7">٧+ مرات</button>'
+        + '</div>'
+        + '<button id="nmap-clear" class="nmap-clear nmap-hidden">إلغاء التحديد</button>'
+      + '</div>'
+      + '<div class="nmap-workspace">'
+        + '<div id="nmap-stage" class="nmap-stage nmap-stage--' + mapState.theme + '">'
+          + '<svg id="nmap-svg" class="nmap-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>'
+          + '<div id="nmap-tip" class="nmap-tip"></div>'
+          + '<div id="nmap-zoom" class="nmap-zoom' + (mapState.layout !== "constellation" ? " nmap-hidden" : "") + '">'
+            + '<button class="nmap-zoom-btn" id="nmap-zin" title="تكبير">+</button>'
+            + '<button class="nmap-zoom-btn" id="nmap-zout" title="تصغير">−</button>'
+            + '<button class="nmap-zoom-btn" id="nmap-zrst" title="إعادة التوسيط">⌂</button>'
+          + '</div>'
+          + '<div class="nmap-legend">انقر على أي اسم أو قوس لاستكشاف الآيات المشتركة</div>'
+        + '</div>'
+        + '<aside id="nmap-inspector" class="nmap-inspector"></aside>'
+      + '</div>';
+
+    bindToolbarControls();
+    renderMapStage();
+    renderMapInspector();
+  }
+
+  function bindToolbarControls() {
+    list.querySelectorAll("#nmap-layout .nmap-pill").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mapState.layout = b.dataset.layout;
+        mapState.zoom = 1; mapState.panX = 0; mapState.panY = 0;
+        list.querySelectorAll("#nmap-layout .nmap-pill").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        renderMapStage();
+      });
     });
-    var picker = '<div class="map-picker">' + sorted.map(function (nd) {
-      return '<button class="map-pick" data-name="' + esc(nd.n) + '">' + esc(bareName(nd.n)) + "</button>";
-    }).join("") + "</div>";
-    list.innerHTML = '<div class="map-hint">اختر اسماً لإبراز اقتراناته على الخريطة</div>'
-      + picker
-      + '<div class="map-wrap"><svg class="map-svg" viewBox="0 0 ' + W + " " + H
-      + '" preserveAspectRatio="xMidYMid meet"><g class="map-edges">' + edges
-      + '</g><g class="map-nodes">' + nodes + "</g></svg></div>"
-      + '<div id="map-info" class="map-info"></div>';
-    var svg = list.querySelector(".map-svg");
-    svg.addEventListener("click", function (e) {
-      var nd = e.target.closest(".map-node");
-      if (nd) { focusName(nd.getAttribute("data-name")); e.stopPropagation(); }
-      else clearFocus();
+
+    list.querySelectorAll("#nmap-theme .nmap-pill").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mapState.theme = b.dataset.theme;
+        list.querySelectorAll("#nmap-theme .nmap-pill").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        renderMapStage();
+      });
     });
-    list.querySelectorAll(".map-pick").forEach(function (b) {
-      b.addEventListener("click", function () { focusName(b.getAttribute("data-name")); });
+
+    list.querySelectorAll("#nmap-strength .nmap-pill").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mapState.minCount = Number(b.dataset.min);
+        list.querySelectorAll("#nmap-strength .nmap-pill").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        renderMapStage();
+        renderMapInspector();
+      });
+    });
+
+    var clearBtn = document.getElementById("nmap-clear");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        mapState.selectedName = null;
+        mapState.selectedPairKey = null;
+        applyMapSelection();
+        renderMapInspector();
+      });
+    }
+
+    var zin = document.getElementById("nmap-zin");
+    var zout = document.getElementById("nmap-zout");
+    var zrst = document.getElementById("nmap-zrst");
+    if (zin) zin.addEventListener("click", function () { mapState.zoom = Math.min(3.2, mapState.zoom * 1.22); updateViewport(); });
+    if (zout) zout.addEventListener("click", function () { mapState.zoom = Math.max(0.75, mapState.zoom / 1.22); updateViewport(); });
+    if (zrst) zrst.addEventListener("click", function () { mapState.zoom = 1; mapState.panX = 0; mapState.panY = 0; updateViewport(); });
+
+    var searchInput = document.getElementById("nmap-search");
+    var searchRes = document.getElementById("nmap-search-res");
+    if (searchInput && searchRes) {
+      searchInput.addEventListener("input", function () {
+        var q = bareName(searchInput.value.trim()).replace(/^ال/, "");
+        if (!q) { searchRes.classList.remove("is-open"); return; }
+        var matches = nodes.filter(function (n) {
+          return n.label.indexOf(q) !== -1 || n.label.replace(/^ال/, "").indexOf(q) !== -1;
+        }).slice(0, 10);
+        if (!matches.length) { searchRes.classList.remove("is-open"); return; }
+        searchRes.innerHTML = matches.map(function (m) {
+          return '<div class="nmap-search-item" data-id="' + esc(m.id) + '">'
+            + '<span class="nmap-search-item__ar">' + esc(m.id) + '</span>'
+            + '<span class="nmap-search-item__meta">' + toArNum(m.deg) + ' اقتران</span>'
+            + '</div>';
+        }).join("");
+        searchRes.classList.add("is-open");
+        searchRes.querySelectorAll(".nmap-search-item").forEach(function (it) {
+          it.addEventListener("click", function () {
+            mapState.selectedName = it.dataset.id;
+            mapState.selectedPairKey = null;
+            searchInput.value = "";
+            searchRes.classList.remove("is-open");
+            applyMapSelection();
+            renderMapInspector();
+          });
+        });
+      });
+    }
+
+    var svgEl = document.getElementById("nmap-svg");
+    if (svgEl) {
+      svgEl.addEventListener("click", function () {
+        mapState.selectedName = null;
+        mapState.selectedPairKey = null;
+        applyMapSelection();
+        renderMapInspector();
+      });
+      svgEl.addEventListener("wheel", function (ev) {
+        if (mapState.layout !== "constellation") return;
+        ev.preventDefault();
+        var delta = ev.deltaY < 0 ? 1.12 : 0.89;
+        mapState.zoom = Math.max(0.75, Math.min(3.2, mapState.zoom * delta));
+        updateViewport();
+      }, { passive: false });
+      svgEl.addEventListener("pointerdown", function (ev) {
+        if (mapState.layout !== "constellation" || ev.target.closest(".nmap-node") || ev.target.closest(".nmap-arc")) return;
+        mapState.dragging = true;
+        mapState.dragStart = { x: ev.clientX, y: ev.clientY, px: mapState.panX, py: mapState.panY };
+        svgEl.setPointerCapture(ev.pointerId);
+      });
+      svgEl.addEventListener("pointermove", function (ev) {
+        if (!mapState.dragging || !mapState.dragStart) return;
+        var rect = svgEl.getBoundingClientRect();
+        var scale = 1000 / rect.width;
+        mapState.panX = mapState.dragStart.px + (ev.clientX - mapState.dragStart.x) * scale;
+        mapState.panY = mapState.dragStart.py + (ev.clientY - mapState.dragStart.y) * scale;
+        updateViewport();
+      });
+      svgEl.addEventListener("pointerup", function () { mapState.dragging = false; });
+    }
+  }
+
+  function updateViewport() {
+    var vp = document.getElementById("nmap-vp");
+    if (vp && mapState.layout === "constellation") {
+      vp.setAttribute("transform", 'translate(' + (500 + mapState.panX) + ',' + (500 + mapState.panY) + ') scale(' + mapState.zoom + ') translate(-500,-500)');
+    }
+  }
+
+  function renderMapStage() {
+    var stage = document.getElementById("nmap-stage");
+    var svg = document.getElementById("nmap-svg");
+    var zoomEl = document.getElementById("nmap-zoom");
+    if (!stage || !svg) return;
+
+    stage.className = "nmap-stage nmap-stage--" + mapState.theme;
+    if (zoomEl) zoomEl.classList.toggle("nmap-hidden", mapState.layout !== "constellation");
+
+    var isNavy = mapState.theme === "navy";
+    var edges = filteredEdges();
+    var maxC = Math.max.apply(null, mergedEdges.map(function (e) { return e.total; })) || 1;
+    var maxD = Math.max.apply(null, nodes.map(function (n) { return n.deg; })) || 1;
+    var activeNodeIds = {};
+    edges.forEach(function (e) { activeNodeIds[e.a] = true; activeNodeIds[e.b] = true; });
+
+    var defs = '<defs>'
+      + '<filter id="nmapGoldGlow" x="-40%" y="-40%" width="180%" height="180%">'
+      + '<feGaussianBlur stdDeviation="3.5" result="blur"/>'
+      + '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
+      + '</filter>'
+      + '<radialGradient id="nmapStarNavy"><stop offset="0%" stop-color="#FFF5D6"/><stop offset="55%" stop-color="#F9CD81"/><stop offset="100%" stop-color="#B8860B"/></radialGradient>'
+      + '<radialGradient id="nmapStarParch"><stop offset="0%" stop-color="#1E4B82"/><stop offset="100%" stop-color="#0F3460"/></radialGradient>'
+      + '<radialGradient id="nmapHaloGold"><stop offset="0%" stop-color="#F9CD81" stop-opacity="0.7"/><stop offset="100%" stop-color="#F9CD81" stop-opacity="0"/></radialGradient>'
+      + '</defs>';
+
+    var bgRings = "", arcsHtml = "", nodesHtml = "";
+
+    if (mapState.layout === "constellation") {
+      var ringStroke = isNavy ? "rgba(249,205,129,0.09)" : "rgba(184,134,11,0.14)";
+      bgRings = '<g pointer-events="none">'
+        + '<circle cx="500" cy="500" r="145" fill="none" stroke="' + ringStroke + '" stroke-dasharray="4 6"/>'
+        + '<circle cx="500" cy="500" r="285" fill="none" stroke="' + ringStroke + '"/>'
+        + '<circle cx="500" cy="500" r="425" fill="none" stroke="' + ringStroke + '" stroke-dasharray="2 8"/>'
+        + '<line x1="500" y1="60" x2="500" y2="940" stroke="' + ringStroke + '" stroke-width="0.7"/>'
+        + '<line x1="60" y1="500" x2="940" y2="500" stroke="' + ringStroke + '" stroke-width="0.7"/>'
+        + '</g>';
+
+      arcsHtml = edges.map(function (e) {
+        var a = nodeById[e.a], b = nodeById[e.b];
+        var mx = (a.cx + b.cx) / 2, my = (a.cy + b.cy) / 2;
+        var dx = b.cx - a.cx, dy = b.cy - a.cy;
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var bend = Math.min(60, len * 0.18) * ((a.orderIdx % 2 === 0) ? 1 : -1);
+        var qx = mx - (dy / len) * bend;
+        var qy = my + (dx / len) * bend;
+        var sw = 1.1 + Math.pow(e.total / maxC, 0.7) * 5.8;
+        return '<path class="nmap-arc' + (e.total >= 7 ? " is-strong" : "") + '" data-key="' + esc(e.key)
+          + '" d="M' + a.cx.toFixed(1) + ',' + a.cy.toFixed(1)
+          + ' Q' + qx.toFixed(1) + ',' + qy.toFixed(1)
+          + ' ' + b.cx.toFixed(1) + ',' + b.cy.toFixed(1)
+          + '" stroke-width="' + sw.toFixed(2) + '"/>';
+      }).join("");
+
+      nodesHtml = nodes.map(function (n) {
+        if (mapState.minCount > 1 && !activeNodeIds[n.id]) return "";
+        var r = n._r, fs = n._fs;
+        var fill = isNavy ? (n.deg >= 4 ? "url(#nmapStarNavy)" : "#D7B46A") : (n.deg >= 4 ? "url(#nmapStarParch)" : "#4B6B94");
+        var ring = isNavy ? "rgba(249,205,129,0.45)" : "rgba(184,134,11,0.45)";
+        return '<g class="nmap-node" data-id="' + esc(n.id) + '" transform="translate(' + n.cx.toFixed(1) + ',' + n.cy.toFixed(1) + ')">'
+          + '<circle class="nmap-halo" r="' + (r * 2.3).toFixed(1) + '" fill="url(#nmapHaloGold)"/>'
+          + '<circle r="' + r.toFixed(1) + '" fill="' + fill + '" stroke="' + ring + '" stroke-width="1.3"/>'
+          + '<text class="nmap-lbl" text-anchor="middle" y="' + (-r - 7).toFixed(1) + '" font-size="' + fs.toFixed(1) + '">' + esc(n.label) + '</text>'
+          + '</g>';
+      }).join("");
+    } else {
+      var R = 365, Cx = 500, Cy = 500;
+      var ringStroke2 = isNavy ? "rgba(249,205,129,0.18)" : "rgba(184,134,11,0.24)";
+      var faintStroke = isNavy ? "rgba(249,205,129,0.08)" : "rgba(184,134,11,0.11)";
+      var sq = 215;
+
+      bgRings = '<g pointer-events="none">'
+        + '<circle cx="500" cy="500" r="' + R + '" fill="none" stroke="' + ringStroke2 + '" stroke-width="1.4"/>'
+        + '<circle cx="500" cy="500" r="' + (R + 12) + '" fill="none" stroke="' + faintStroke + '" stroke-width="1"/>'
+        + '<circle cx="500" cy="500" r="118" fill="none" stroke="' + faintStroke + '" stroke-dasharray="3 5"/>'
+        + '<rect x="' + (500 - sq) + '" y="' + (500 - sq) + '" width="' + (sq * 2) + '" height="' + (sq * 2) + '" fill="none" stroke="' + faintStroke + '" stroke-width="0.9"/>'
+        + '<rect x="' + (500 - sq) + '" y="' + (500 - sq) + '" width="' + (sq * 2) + '" height="' + (sq * 2) + '" fill="none" stroke="' + faintStroke + '" stroke-width="0.9" transform="rotate(45 500 500)"/>'
+        + '</g>';
+
+      var visibleNodes = nodes.slice().sort(function (a, b) { return a.orderIdx - b.orderIdx; });
+      if (mapState.minCount > 1) {
+        visibleNodes = visibleNodes.filter(function (n) { return activeNodeIds[n.id]; });
+      }
+      var wheelPos = {};
+      visibleNodes.forEach(function (n, idx) {
+        var ang = -Math.PI / 2 + (idx / visibleNodes.length) * Math.PI * 2;
+        wheelPos[n.id] = { ang: ang, x: Cx + Math.cos(ang) * R, y: Cy + Math.sin(ang) * R };
+      });
+
+      arcsHtml = edges.map(function (e) {
+        var pa = wheelPos[e.a], pb = wheelPos[e.b];
+        if (!pa || !pb) return "";
+        var pull = 0.24;
+        var qx = Cx + ((pa.x + pb.x) / 2 - Cx) * pull;
+        var qy = Cy + ((pa.y + pb.y) / 2 - Cy) * pull;
+        var sw = 1.1 + Math.pow(e.total / maxC, 0.7) * 6.2;
+        return '<path class="nmap-arc' + (e.total >= 7 ? " is-strong" : "") + '" data-key="' + esc(e.key)
+          + '" d="M' + pa.x.toFixed(1) + ',' + pa.y.toFixed(1)
+          + ' Q' + qx.toFixed(1) + ',' + qy.toFixed(1)
+          + ' ' + pb.x.toFixed(1) + ',' + pb.y.toFixed(1)
+          + '" stroke-width="' + sw.toFixed(2) + '"/>';
+      }).join("");
+
+      nodesHtml = visibleNodes.map(function (n) {
+        var p = wheelPos[n.id];
+        var r = 4.5 + Math.pow(n.deg / maxD, 0.85) * 6.5;
+        var deg = p.ang * 180 / Math.PI;
+        var flip = (deg > 90 || deg < -90);
+        var labelRot = flip ? deg + 180 : deg;
+        var lx = Cx + Math.cos(p.ang) * (R + 18);
+        var ly = Cy + Math.sin(p.ang) * (R + 18);
+        var anchor = flip ? "end" : "start";
+        var fs = n.deg >= 5 ? 21 : 17.5;
+        var fill = isNavy ? (n.deg >= 4 ? "#F9CD81" : "#C9A962") : (n.deg >= 4 ? "#0F3460" : "#5D7290");
+        return '<g class="nmap-node" data-id="' + esc(n.id) + '">'
+          + '<circle class="nmap-halo" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (r * 2.4).toFixed(1) + '" fill="url(#nmapHaloGold)"/>'
+          + '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + fill + '"/>'
+          + '<text class="nmap-lbl" direction="ltr" text-anchor="' + anchor + '" dominant-baseline="central" font-size="' + fs + '" transform="translate(' + lx.toFixed(1) + ',' + ly.toFixed(1) + ') rotate(' + labelRot.toFixed(1) + ')">'
+          + esc(n.label) + '</text>'
+          + '</g>';
+      }).join("");
+    }
+
+    var vpTransform = mapState.layout === "constellation"
+      ? 'translate(' + (500 + mapState.panX) + ',' + (500 + mapState.panY) + ') scale(' + mapState.zoom + ') translate(-500,-500)'
+      : '';
+
+    svg.innerHTML = defs + '<g id="nmap-vp" transform="' + vpTransform + '">' + bgRings + '<g>' + arcsHtml + '</g><g>' + nodesHtml + '</g></g>';
+    bindSvgEvents();
+    applyMapSelection();
+  }
+
+  function showTip(ev, title, sub) {
+    var stage = document.getElementById("nmap-stage");
+    var tip = document.getElementById("nmap-tip");
+    if (!stage || !tip) return;
+    var rect = stage.getBoundingClientRect();
+    tip.innerHTML = '<span class="nmap-tip__title">' + esc(title) + '</span>'
+      + (sub ? '<span class="nmap-tip__sub">' + esc(sub) + '</span>' : '');
+    tip.style.left = (ev.clientX - rect.left) + "px";
+    tip.style.top = (ev.clientY - rect.top - 8) + "px";
+    tip.classList.add("is-show");
+  }
+  function hideTip() {
+    var tip = document.getElementById("nmap-tip");
+    if (tip) tip.classList.remove("is-show");
+  }
+
+  function bindSvgEvents() {
+    var svg = document.getElementById("nmap-svg");
+    if (!svg) return;
+    svg.querySelectorAll(".nmap-node").forEach(function (ng) {
+      ng.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        mapState.selectedName = ng.getAttribute("data-id");
+        mapState.selectedPairKey = null;
+        applyMapSelection();
+        renderMapInspector();
+      });
+      ng.addEventListener("mousemove", function (ev) {
+        var id = ng.getAttribute("data-id");
+        var nd = nodeById[id];
+        var meta = namesMeta[id] || namesMeta[bareName(id)] || {};
+        showTip(ev, id, toArNum(nd.deg) + " اقتران" + (meta.en ? " · " + meta.en : ""));
+      });
+      ng.addEventListener("mouseleave", hideTip);
+    });
+    svg.querySelectorAll(".nmap-arc").forEach(function (arc) {
+      arc.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var e = edgeByKey[arc.getAttribute("data-key")];
+        if (!e) return;
+        mapState.selectedName = e.a;
+        mapState.selectedPairKey = e.key;
+        applyMapSelection();
+        renderMapInspector();
+      });
+      arc.addEventListener("mousemove", function (ev) {
+        var e = edgeByKey[arc.getAttribute("data-key")];
+        if (!e) return;
+        showTip(ev, bareName(e.a) + " · " + bareName(e.b), "اقترنا في " + toArNum(e.total) + " موضعاً — انقر لعرض الآيات");
+      });
+      arc.addEventListener("mouseleave", hideTip);
     });
   }
-  function sortKey(n) { return bareName(n).replace(/^ال/, ""); }
-  function clearFocus() {
-    var svg = list.querySelector(".map-svg"); if (!svg) return;
-    svg.classList.remove("has-focus");
-    svg.querySelectorAll(".is-on").forEach(function (x) { x.classList.remove("is-on"); });
-    list.querySelectorAll(".map-pick.is-active").forEach(function (b) { b.classList.remove("is-active"); });
-    var info = document.getElementById("map-info"); if (info) info.innerHTML = "";
+
+  function applyMapSelection() {
+    var svg = document.getElementById("nmap-svg");
+    var clearBtn = document.getElementById("nmap-clear");
+    if (!svg) return;
+    var hasFocus = !!(mapState.selectedName || mapState.selectedPairKey);
+    svg.classList.toggle("has-focus", hasFocus);
+    if (clearBtn) clearBtn.classList.toggle("nmap-hidden", !hasFocus);
+
+    svg.querySelectorAll(".is-on, .is-selected, .is-pair-selected").forEach(function (el) {
+      el.classList.remove("is-on", "is-selected", "is-pair-selected");
+    });
+    if (!hasFocus) return;
+
+    var onNodes = {};
+    if (mapState.selectedPairKey && edgeByKey[mapState.selectedPairKey]) {
+      var pe = edgeByKey[mapState.selectedPairKey];
+      onNodes[pe.a] = true; onNodes[pe.b] = true;
+    }
+    if (mapState.selectedName) {
+      onNodes[mapState.selectedName] = true;
+      filteredEdges().forEach(function (e) {
+        if (e.a === mapState.selectedName || e.b === mapState.selectedName) {
+          onNodes[e.a] = true; onNodes[e.b] = true;
+          var arc = svg.querySelector('.nmap-arc[data-key="' + CSS.escape(e.key) + '"]');
+          if (arc) arc.classList.add("is-on");
+        }
+      });
+    }
+    if (mapState.selectedPairKey) {
+      var pArc = svg.querySelector('.nmap-arc[data-key="' + CSS.escape(mapState.selectedPairKey) + '"]');
+      if (pArc) pArc.classList.add("is-on", "is-pair-selected");
+    }
+    svg.querySelectorAll(".nmap-node").forEach(function (ng) {
+      var id = ng.getAttribute("data-id");
+      if (onNodes[id]) ng.classList.add("is-on");
+      if (id === mapState.selectedName) ng.classList.add("is-selected");
+    });
   }
-  function focusName(name) {
-    var svg = list.querySelector(".map-svg"); if (!svg) return;
-    clearFocus(); svg.classList.add("has-focus");
-    var partners = [];
-    g_edges_for(name).forEach(function (e) {
-      var other = e.a === name ? e.b : e.a;
-      partners.push([other, e.c]);
-      var ln = svg.querySelector('.map-edge[data-a="' + e.a + '"][data-b="' + e.b + '"]');
-      if (ln) ln.classList.add("is-on");
+
+  function renderMapInspector() {
+    var insp = document.getElementById("nmap-inspector");
+    if (!insp) return;
+
+    if (!mapState.selectedName && !mapState.selectedPairKey) {
+      var top = filteredEdges().slice(0, 8);
+      var maxC = top.length ? top[0].total : 1;
+      insp.innerHTML = '<div class="nmap-empty">'
+        + '<div class="nmap-empty__badge">٩٩</div>'
+        + '<h3>خريطة الاقترانات القرآنية</h3>'
+        + '<p>اضغط على أي اسم أو قوس في الخريطة لعرض اقتراناته وآياتها المشتركة مباشرة.</p>'
+        + '<div class="nmap-sec-title">أكثر الاقترانات وروداً في القرآن الكريم</div>'
+        + '<div class="nmap-pair-list">' + top.map(function (e) {
+          var pct = Math.max(12, Math.round((e.total / maxC) * 100));
+          return '<div class="nmap-pair-row" data-pair="' + esc(e.key) + '">'
+            + '<span class="nmap-pair-row__names">' + esc(bareName(e.a)) + ' · ' + esc(bareName(e.b)) + '</span>'
+            + '<span class="nmap-pair-row__bar-wrap"><span class="nmap-pair-row__bar" style="width:' + pct + '%"></span></span>'
+            + '<span class="nmap-pair-row__count">' + toArNum(e.total) + ' آية</span>'
+            + '</div>';
+        }).join("") + '</div></div>';
+
+      insp.querySelectorAll(".nmap-pair-row").forEach(function (r) {
+        r.addEventListener("click", function () {
+          var e = edgeByKey[r.dataset.pair];
+          if (e) {
+            mapState.selectedName = e.a;
+            mapState.selectedPairKey = e.key;
+            applyMapSelection();
+            renderMapInspector();
+          }
+        });
+      });
+      return;
+    }
+
+    var nm = mapState.selectedName;
+    if (!nm && mapState.selectedPairKey && edgeByKey[mapState.selectedPairKey]) {
+      nm = edgeByKey[mapState.selectedPairKey].a;
+      mapState.selectedName = nm;
+    }
+    var meta = namesMeta[nm] || namesMeta[bareName(nm)] || {};
+    var partners = filteredEdges().filter(function (e) {
+      return e.a === nm || e.b === nm;
+    }).sort(function (x, y) { return y.total - x.total; });
+
+    var maxP = partners.length ? partners[0].total : 1;
+    var activeEdge = mapState.selectedPairKey ? edgeByKey[mapState.selectedPairKey] : (partners[0] || null);
+    if (activeEdge && activeEdge.a !== nm && activeEdge.b !== nm) activeEdge = partners[0] || null;
+    if (activeEdge) mapState.selectedPairKey = activeEdge.key;
+
+    var ayahsHtml = "";
+    if (activeEdge) {
+      var allOcc = [];
+      activeEdge.parts.forEach(function (pt) {
+        (pt.occ || []).forEach(function (o) { allOcc.push(o); });
+      });
+      ayahsHtml = '<div class="nmap-ayahs">'
+        + '<span class="nmap-ayahs__title">آيات اقتران ' + esc(bareName(activeEdge.a)) + ' و' + esc(bareName(activeEdge.b)) + ' (' + toArNum(allOcc.length) + ')</span>'
+        + allOcc.map(function (o) {
+          return '<a class="nmap-ayah" href="' + RB + '#p=' + o.p + '&hl=' + o.s + ':' + o.a + '">'
+            + '<span class="nmap-ayah__ref">سورة ' + esc(o.name) + ' · آية ' + toArNum(o.a) + '</span>'
+            + '<span class="nmap-ayah__txt">' + esc(o.t) + '</span>'
+            + '</a>';
+        }).join("")
+        + '</div>';
+    }
+
+    insp.innerHTML = '<div class="nmap-head">'
+      + '<div class="nmap-head-row">'
+      + '<span class="nmap-head-ar">' + esc(nm) + '</span>'
+      + '<span class="nmap-head-badge">' + toArNum(partners.length) + ' اقتران</span>'
+      + '</div>'
+      + '<div class="nmap-head-meta">'
+      + '<span>' + (meta.en ? esc(meta.tr) + ' — ' + esc(meta.en) + (meta.count ? ' · ' + toArNum(meta.count) + ' موضع' : '') : '') + '</span>'
+      + '<button type="button" class="nmap-occ-btn" id="nmap-all-occ">كل المواضع ›</button>'
+      + '</div>'
+      + '</div>'
+      + '<div class="nmap-scroll">'
+      + '<div class="nmap-sec-title">اختر شريكاً لعرض الآيات المشتركة</div>'
+      + '<div class="nmap-pair-list">' + partners.map(function (e) {
+        var other = e.a === nm ? e.b : e.a;
+        var pct = Math.max(12, Math.round((e.total / maxP) * 100));
+        var isOn = activeEdge && activeEdge.key === e.key;
+        return '<div class="nmap-pair-row' + (isOn ? ' is-active' : '') + '" data-pair="' + esc(e.key) + '">'
+          + '<span class="nmap-pair-row__names">' + esc(bareName(other)) + '</span>'
+          + '<span class="nmap-pair-row__bar-wrap"><span class="nmap-pair-row__bar" style="width:' + pct + '%"></span></span>'
+          + '<span class="nmap-pair-row__count">' + toArNum(e.total) + '</span>'
+          + '</div>';
+      }).join("") + '</div>'
+      + ayahsHtml
+      + '</div>';
+
+    insp.querySelectorAll(".nmap-pair-row").forEach(function (r) {
+      r.addEventListener("click", function () {
+        mapState.selectedPairKey = r.dataset.pair;
+        applyMapSelection();
+        renderMapInspector();
+      });
     });
-    var on = {}; on[name] = 1; partners.forEach(function (p) { on[p[0]] = 1; });
-    svg.querySelectorAll(".map-node").forEach(function (nd) {
-      if (on[nd.getAttribute("data-name")]) nd.classList.add("is-on");
-    });
-    partners.sort(function (a, b) { return b[1] - a[1]; });
-    var info = document.getElementById("map-info");
-    info.innerHTML = '<div class="map-info-head"><span class="asma-name">' + esc(name) + "</span>"
-      + '<a class="map-occ-link" href="javascript:void 0">عرض المواضع ›</a></div>'
-      + '<div class="map-chips">' + partners.map(function (p) {
-        return '<span class="map-chip" data-name="' + esc(p[0]) + '"><bdi>' + esc(bareName(p[0]))
-          + "</bdi> <em>" + p[1] + "</em></span>";
-      }).join("") + "</div>";
-    info.querySelectorAll(".map-chip").forEach(function (ch) {
-      ch.addEventListener("click", function () { focusName(ch.getAttribute("data-name")); });
-    });
-    info.querySelector(".map-occ-link").addEventListener("click", function () { openOccurrences(name); });
-    list.querySelectorAll(".map-pick").forEach(function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-name") === name);
-    });
-    var wrap = list.querySelector(".map-wrap");
-    if (wrap) wrap.scrollIntoView({ block: "nearest" });
+    var occBtn = document.getElementById("nmap-all-occ");
+    if (occBtn) occBtn.addEventListener("click", function () { openOccurrences(nm); });
   }
-  function g_edges_for(name) {
-    return data.graph.edges.filter(function (e) { return e.a === name || e.b === name; });
-  }
+
   function openOccurrences(name) {
     document.querySelector('.asma-tab[data-view="names"]').click();
     setTimeout(function () {
@@ -167,6 +1119,12 @@
       });
     }, 60);
   }
+
+  document.addEventListener("click", function (ev) {
+    var sr = document.getElementById("nmap-search-res");
+    if (sr && !ev.target.closest(".nmap-search")) sr.classList.remove("is-open");
+  });
+
   document.querySelectorAll(".asma-tab").forEach(function (b) {
     b.addEventListener("click", function () {
       document.querySelectorAll(".asma-tab").forEach(function (x) { x.classList.remove("is-active"); });
@@ -175,6 +1133,7 @@
       render();
     });
   });
+
   fetch("data.json").then(function (r) { return r.json(); })
     .then(function (j) { data = j; render(); })
     .catch(function () { list.innerHTML = '<div class="dict-empty">تعذّر تحميل البيانات.</div>'; });
