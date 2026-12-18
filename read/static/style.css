@@ -605,6 +605,12 @@ footer {
   justify-content: space-between;
   align-items: baseline;
 }
+.mushaf-v1-page .mline--ayah.mline--center {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.06em;
+}
 .mushaf-v1-page .mline--center,
 .mushaf-v1-page .mline--surah-name,
 .mushaf-v1-page .mline--basmallah {
@@ -620,10 +626,10 @@ footer {
   /* QCF tokens are stored in logical (right-to-left) order. The 199 rub-el-hizb
      quarter markers are a glyph fused to the front of the first word of the ayah
      (a 2-glyph token); PUA glyphs default to LTR, so without this the marker
-     rendered AFTER the first word. Force RTL so it sits BEFORE it, as in print.
-     Single-glyph words (everything else) are unaffected. */
+     rendered AFTER the first word. Force isolated RTL so every token stays in
+     strict visual order and never reorders against adjacent ayah end marks. */
   direction: rtl;
-  unicode-bidi: bidi-override;
+  unicode-bidi: isolate-override;
 }
 .mushaf-v1-page .word.has-root {
   cursor: pointer;
@@ -639,6 +645,8 @@ footer {
 .mushaf-v1-page .end-mark {
   color: #b22234;
   margin-inline: 0.05em;
+  direction: rtl;
+  unicode-bidi: isolate-override;
 }
 
 /* ===== Top metadata strip (juz | surah) ===== */
