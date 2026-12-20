@@ -1309,32 +1309,32 @@
           summary = expMode === "hijri"
             ? (isAr ? "سنة " + T.toArDigits(expHy) + " هـ (١٢ شهراً هجرياً مع الميلادي ثانوي — صفحة A4 واحدة)" : "Year " + expHy + " AH (12 Hijri months + Gregorian secondary — 1 A4 page)")
             : (isAr ? "سنة " + T.toArDigits(expGy) + " م (١٢ شهراً ميلادياً مع الهجري ثانوي — صفحة A4 واحدة)" : "Year " + expGy + " (12 Gregorian months + Hijri secondary — 1 A4 page)");
-          cap = isAr ? "معاينة فورية · دقة التصدير ١٦٠٠×٢٢٦٠ بكسل (مقاس A4 عمودي)" : "Live preview · Export resolution 1600×2260 px (A4 Portrait)";
+          cap = isAr ? "معاينة فورية · دقة التصدير ٢٨٨٠×٤٠٦٨ بكسل (جودة طباعة ٣٤٨ DPI · مقاس A4)" : "Live preview · Export 2880×4068 px (348 DPI Print Quality · A4 Portrait)";
         } else if (expTemplate === "month") {
           summary = expMode === "hijri"
             ? (isAr ? "شهر " + T.HIJRI_MONTHS_AR[expHm - 1] + " " + T.toArDigits(expHy) + " هـ · " + cityLbl : T.HIJRI_MONTHS_EN[expHm - 1] + " " + expHy + " AH · " + cityLbl)
             : (isAr ? "شهر " + T.GREG_MONTHS_AR[expGm - 1] + " " + T.toArDigits(expGy) + " م · " + cityLbl : T.GREG_MONTHS_EN[expGm - 1] + " " + expGy + " · " + cityLbl);
-          cap = isAr ? "معاينة فورية · دقة التصدير ١٦٠٠×١١٤٠ بكسل (مقاس A4 أفقي)" : "Live preview · Export resolution 1600×1140 px (A4 Landscape)";
+          cap = isAr ? "معاينة فورية · دقة التصدير ٣٢٠٠×٢٢٨٠ بكسل (جودة طباعة فائقة · A4 أفقي)" : "Live preview · Export 3200×2280 px (Print Quality · A4 Landscape)";
         } else if (expTemplate === "crescent") {
           var cmName = isAr ? T.HIJRI_MONTHS_AR[crescentHm - 1] : T.HIJRI_MONTHS_EN[crescentHm - 1];
           summary = isAr ? "هلال " + cmName + " " + T.toArDigits(crescentHy) + " هـ · بتوقيت " + cityLbl : cmName + " " + crescentHy + " AH Crescent · " + cityLbl;
-          cap = isAr ? "معاينة فورية · مقاس البطاقة ١٠٨٠×١٣٥٠ بكسل (مناسب لواتساب وإنستغرام وإكس)" : "Live preview · Social card 1080×1350 px (WhatsApp / Instagram / X)";
+          cap = isAr ? "معاينة فورية · دقة التصدير ٢١٦٠×٢٧٠٠ بكسل (Retina 2× لواتساب وإنستغرام وإكس)" : "Live preview · Export 2160×2700 px (2× Retina Social Card)";
         } else if (expTemplate === "newmoons") {
           summary = isAr ? "جدول ولادات أهلة سنة " + T.toArDigits(expNmYear) + " هـ · بتوقيت " + cityLbl : "Annual New Moons " + expNmYear + " AH · " + cityLbl;
-          cap = isAr ? "معاينة فورية · دقة التصدير ١٦٠٠×١١٤٠ بكسل (مقاس A4 أفقي)" : "Live preview · Export resolution 1600×1140 px (A4 Landscape)";
+          cap = isAr ? "معاينة فورية · دقة التصدير ٣٢٠٠×٢٢٨٠ بكسل (جودة طباعة فائقة · A4 أفقي)" : "Live preview · Export 3200×2280 px (Print Quality · A4 Landscape)";
         } else {
           summary = (expMode === "hijri"
             ? (isAr ? "إمساكية " + T.HIJRI_MONTHS_AR[expHm - 1] + " " + T.toArDigits(expHy) + " هـ" : T.HIJRI_MONTHS_EN[expHm - 1] + " " + expHy + " AH Imsakiyah")
             : (isAr ? "مواقيت " + T.GREG_MONTHS_AR[expGm - 1] + " " + T.toArDigits(expGy) + " م" : T.GREG_MONTHS_EN[expGm - 1] + " " + expGy + " Prayer Times"))
             + " · " + cityLbl;
-          cap = isAr ? "معاينة فورية · دقة التصدير ١٢٤٠×١٧٥٤ بكسل (مقاس A4 عمودي)" : "Live preview · Export resolution 1240×1754 px (A4 Portrait)";
+          cap = isAr ? "معاينة فورية · دقة التصدير ٢٤٨٠×٣٥٠٨ بكسل (جودة طباعة ٣٠٠ DPI · مقاس A4)" : "Live preview · Export 2480×3508 px (300 DPI Print Quality · A4 Portrait)";
         }
         document.getElementById("exp-scope-summary").textContent = summary;
         document.getElementById("exp-preview-cap").textContent = cap;
 
         var seq = ++expRenderSeq;
         var canvas = document.getElementById("export-preview-canvas");
-        window.TarteelaExport.renderToCanvas(canvas, getExportCfg()).then(function () {
+        window.TarteelaExport.renderToCanvas(canvas, getExportCfg(), 1.25).then(function () {
           if (seq !== expRenderSeq) return;
         });
       }

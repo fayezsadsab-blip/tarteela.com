@@ -266,12 +266,29 @@
     }
   }
 
-  // ---- Template 1: Monthly Dual Calendar (1600 x 1140) ----
-  function renderMonthCanvas(canvas, cfg) {
+  function setupCanvas(canvas, W, H, scale) {
+    var s = scale || 1;
+    canvas.width = Math.round(W * s);
+    canvas.height = Math.round(H * s);
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    return ctx;
+  }
+
+  function getExportScale(template) {
+    // Print-grade ~300-350 DPI while staying safely under iOS Safari's 16.7M px canvas cap
+    if (template === "year") return 1.8;      // 2880 x 4068 (~348 DPI on A4)
+    if (template === "imsakiyah") return 2.0; // 2480 x 3508 (exact 300 DPI on A4)
+    return 2.0;                               // 3200 x 2280 (month/newmoons) or 2160 x 2700 (crescent)
+  }
+
+  // ---- Template 1: Monthly Dual Calendar (1600 x 1140 logical -> 3200 x 2280 export) ----
+  function renderMonthCanvas(canvas, cfg, scale) {
     var T = global.TarteelaIslamic;
     var W = 1600, H = 1140;
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext("2d");
+    var ctx = setupCanvas(canvas, W, H, scale);
     var p = getPalette(cfg.theme);
     var isAr = cfg.isAr;
     var city = cfg.prefs.city;
@@ -379,12 +396,11 @@
     drawBrandFooter(ctx, W, H, note, p, isAr);
   }
 
-  // ---- Template 2: Full 12-Month Year Calendar on ONE Page (1600 x 2260, A4 portrait) ----
-  function renderYearCanvas(canvas, cfg) {
+  // ---- Template 2: Full 12-Month Year Calendar on ONE Page (1600 x 2260 logical -> 2880 x 4068 export, 348 DPI) ----
+  function renderYearCanvas(canvas, cfg, scale) {
     var T = global.TarteelaIslamic;
     var W = 1600, H = 2260;
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext("2d");
+    var ctx = setupCanvas(canvas, W, H, scale);
     var p = getPalette(cfg.theme);
     var isAr = cfg.isAr;
     var isHijri = (cfg.calMode === "hijri");
@@ -407,11 +423,11 @@
 
     drawBrandHeader(ctx, W, title, sub, isAr ? "تقويم أم القرى" : "Umm Al-Qura", p, isAr);
 
-    var padX = 54, startY = 152;
-    var cols = 3, rows = 4, gapX = 18, gapY = 18;
+    var padX = 52, startY = 150;
+    var cols = 3, rows = 4, gapX = 16, gapY = 16;
     var boxW = (W - padX * 2 - gapX * (cols - 1)) / cols;
-    var boxH = (H - 160 - startY - gapY * (rows - 1)) / rows;
-    var wdShort = isAr ? ["ح", "ن", "ث", "ر", "خ", "ج", "س"] : ["S", "M", "T", "W", "T", "F", "S"];
+    var boxH = (H - 156 - startY - gapY * (rows - 1)) / rows;
+    var wdFull = isAr ? T.WEEKDAYS_AR : T.WEEKDAYS_EN_SHORT;
 
     for (var m = 1; m <= 12; m++) {
       var idx = m - 1;
@@ -429,7 +445,7 @@
       ctx.stroke();
 
       // Mini-month header bar
-      roundRect(ctx, bx + 8, by + 8, boxW - 16, 40, 10);
+      roundRect(ctx, bx + 8, by + 8, boxW - 16, 38, 10);
       ctx.fillStyle = p.headBg;
       ctx.fill();
 
@@ -467,27 +483,28 @@
       ctx.fillStyle = p.headInk;
       ctx.font = "800 18px Cairo, 'IBM Plex Sans', sans-serif";
       ctx.textAlign = isAr ? "right" : "left";
-      ctx.fillText(mTitle, isAr ? bx + boxW - 18 : bx + 18, by + 34, boxW * 0.52);
+      ctx.fillText(mTitle, isAr ? bx + boxW - 16 : bx + 16, by + 33, boxW * 0.54);
 
       ctx.fillStyle = p.isDark ? "rgba(250,244,232,0.78)" : "rgba(249,205,129,0.92)";
       ctx.font = "600 12.5px Cairo, 'IBM Plex Sans', sans-serif";
       ctx.textAlign = isAr ? "left" : "right";
-      ctx.fillText(mSub, isAr ? bx + 18 : bx + boxW - 18, by + 33, boxW * 0.44);
+      ctx.fillText(mSub, isAr ? bx + 16 : bx + boxW - 16, by + 32, boxW * 0.42);
 
-      // Weekday row
-      var innerX = bx + 12, innerW = boxW - 24, cw = innerW / 7;
-      var wdY = by + 70;
+      // Full weekday names row (no single-letter abbreviations in Arabic)
+      var innerX = bx + 9, innerW = boxW - 18, cw = innerW / 7;
+      var wdY = by + 65;
       ctx.textAlign = "center";
       for (var w = 0; w < 7; w++) {
         var wc = isAr ? (6 - w) : w;
         ctx.fillStyle = w === 5 ? p.gold : p.muted;
-        ctx.font = "800 14px Cairo, 'IBM Plex Sans', sans-serif";
-        ctx.fillText(wdShort[w], innerX + wc * cw + cw / 2, wdY);
+        ctx.font = isAr ? "700 11.5px Cairo, 'IBM Plex Sans', sans-serif" : "700 12px 'IBM Plex Sans', Cairo, sans-serif";
+        ctx.fillText(wdFull[w], innerX + wc * cw + cw / 2, wdY, cw - 3);
       }
 
-      // Days (6 rows max)
-      var dayTop = wdY + 12;
-      var cellH = (by + boxH - 12 - dayTop) / 6;
+      // Days grid (6 rows max) — large prominent primary number + secondary date tucked in bottom corner
+      var dayTop = wdY + 9;
+      var cellH = (by + boxH - 10 - dayTop) / 6;
+      var cellBorderCol = p.isDark ? "rgba(249, 205, 129, 0.11)" : "rgba(227, 221, 208, 0.72)";
       mCells.forEach(function (dc, di) {
         var sl = mFirstWd + di;
         var dr = Math.floor(sl / 7);
@@ -498,35 +515,46 @@
         var isWhite = T.isWhiteDay(dc.hm, dc.hd);
         var isOcc = !!T.getIslamicOccasion(dc.hm, dc.hd);
 
+        roundRect(ctx, dx + 1.5, dy + 1.5, cw - 3, cellH - 3, 7);
         if (isOcc || dw === 5) {
-          roundRect(ctx, dx + 2, dy + 1, cw - 4, cellH - 3, 7);
           ctx.fillStyle = isOcc ? p.occBg : p.friBg;
           ctx.fill();
         }
-        ctx.fillStyle = isOcc ? p.gold : isWhite ? p.whiteDot : p.ink;
-        ctx.font = "800 17px Cairo, 'IBM Plex Sans', sans-serif";
-        ctx.fillText(T.fmtNum(dc.main, isAr), dx + cw / 2, dy + cellH * 0.48);
+        ctx.strokeStyle = isOcc ? p.goldBorder : cellBorderCol;
+        ctx.lineWidth = isOcc ? 1.15 : 0.75;
+        ctx.stroke();
 
+        // Prominent large primary day number (readable from afar)
+        ctx.textAlign = "center";
+        ctx.fillStyle = isOcc ? p.gold : isWhite ? p.whiteDot : p.ink;
+        ctx.font = "800 24px Cairo, 'IBM Plex Sans', sans-serif";
+        var mainX = dx + cw * (isAr ? 0.56 : 0.44);
+        var mainY = dy + cellH * 0.58;
+        ctx.fillText(T.fmtNum(dc.main, isAr), mainX, mainY);
+
+        // Secondary date tucked neatly in the bottom corner (bottom-left in AR RTL, bottom-right in EN LTR)
+        ctx.textAlign = isAr ? "left" : "right";
         ctx.fillStyle = dc.alt === 1 ? p.accent : p.muted;
         ctx.font = (dc.alt === 1 ? "800 " : "600 ") + "11px Cairo, 'IBM Plex Sans', sans-serif";
-        ctx.fillText(T.fmtNum(dc.alt, isAr), dx + cw / 2, dy + cellH * 0.84);
+        var subX = isAr ? (dx + 5.5) : (dx + cw - 5.5);
+        var subY = dy + cellH - 5.5;
+        ctx.fillText(T.fmtNum(dc.alt, isAr), subX, subY);
       });
     }
 
     var yNote = isAr
-      ? (isHijri ? "الأكبر: التاريخ الهجري · الأصغر: الميلادي" : "الأكبر: التاريخ الميلادي · الأصغر: الهجري")
+      ? (isHijri ? "الأكبر: التاريخ الهجري · الزاوية السفلية: الميلادي" : "الأكبر: التاريخ الميلادي · الزاوية السفلية: الهجري")
         + " · الأخضر: الأيام البيض · الذهبي: المناسبات والجمعة"
-      : (isHijri ? "Primary: Hijri · Secondary: Gregorian" : "Primary: Gregorian · Secondary: Hijri")
+      : (isHijri ? "Large: Hijri · Bottom corner: Gregorian" : "Large: Gregorian · Bottom corner: Hijri")
         + " · Green: White Days · Gold: Occasions & Fridays";
     drawBrandFooter(ctx, W, H, yNote, p, isAr);
   }
 
-  // ---- Template 3: Crescent Birth Social Card (1080 x 1350) ----
-  function renderCrescentCanvas(canvas, cfg) {
+  // ---- Template 3: Crescent Birth Social Card (1080 x 1350 logical -> 2160 x 2700 export) ----
+  function renderCrescentCanvas(canvas, cfg, scale) {
     var T = global.TarteelaIslamic;
     var W = 1080, H = 1350;
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext("2d");
+    var ctx = setupCanvas(canvas, W, H, scale);
     var p = getPalette(cfg.theme);
     var isAr = cfg.isAr;
     var city = cfg.prefs.city;
@@ -667,12 +695,11 @@
     drawBrandFooter(ctx, W, H, note, p, isAr);
   }
 
-  // ---- Template 4: Annual 12 New Moons Table (1600 x 1140) ----
-  function renderNewMoonsCanvas(canvas, cfg) {
+  // ---- Template 4: Annual 12 New Moons Table (1600 x 1140 logical -> 3200 x 2280 export) ----
+  function renderNewMoonsCanvas(canvas, cfg, scale) {
     var T = global.TarteelaIslamic;
     var W = 1600, H = 1140;
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext("2d");
+    var ctx = setupCanvas(canvas, W, H, scale);
     var p = getPalette(cfg.theme);
     var isAr = cfg.isAr;
     var city = cfg.prefs.city;
@@ -750,12 +777,11 @@
     drawBrandFooter(ctx, W, H, note, p, isAr);
   }
 
-  // ---- Template 5: Monthly Prayer Timetable / Imsakiyah (1240 x 1754, A4 portrait) ----
-  function renderImsakiyahCanvas(canvas, cfg) {
+  // ---- Template 5: Monthly Prayer Timetable / Imsakiyah (1240 x 1754 logical -> 2480 x 3508 export, 300 DPI) ----
+  function renderImsakiyahCanvas(canvas, cfg, scale) {
     var T = global.TarteelaIslamic;
     var W = 1240, H = 1754;
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext("2d");
+    var ctx = setupCanvas(canvas, W, H, scale);
     var p = getPalette(cfg.theme);
     var isAr = cfg.isAr;
     var city = cfg.prefs.city;
@@ -825,7 +851,7 @@
       ctx.fillStyle = isFri ? p.friBg : (idx % 2 === 0 ? p.card : p.cardAlt);
       ctx.fillRect(tx, ry, tw, rowH - 1);
 
-      var wdStr = isAr ? T.WEEKDAYS_AR_SHORT[wd] : T.WEEKDAYS_EN_SHORT[wd];
+      var wdStr = isAr ? T.WEEKDAYS_AR[wd] : T.WEEKDAYS_EN_SHORT[wd];
       var vals = [
         wdStr + " " + r.main,
         r.alt,
@@ -850,16 +876,23 @@
     drawBrandFooter(ctx, W, H, note, p, isAr);
   }
 
-  function renderToCanvas(canvas, cfg) {
+  function renderToCanvas(canvas, cfg, scale) {
+    var s = scale || (cfg && cfg.hiRes ? getExportScale(cfg.template) : 1);
     var renderFn = function () {
-      if (cfg.template === "month") renderMonthCanvas(canvas, cfg);
-      else if (cfg.template === "year") renderYearCanvas(canvas, cfg);
-      else if (cfg.template === "crescent") renderCrescentCanvas(canvas, cfg);
-      else if (cfg.template === "newmoons") renderNewMoonsCanvas(canvas, cfg);
-      else renderImsakiyahCanvas(canvas, cfg);
+      if (cfg.template === "month") renderMonthCanvas(canvas, cfg, s);
+      else if (cfg.template === "year") renderYearCanvas(canvas, cfg, s);
+      else if (cfg.template === "crescent") renderCrescentCanvas(canvas, cfg, s);
+      else if (cfg.template === "newmoons") renderNewMoonsCanvas(canvas, cfg, s);
+      else renderImsakiyahCanvas(canvas, cfg, s);
     };
     var fontsP = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     return Promise.all([iconReady, fontsP]).then(renderFn);
+  }
+
+  function renderHiResOffscreen(cfg) {
+    var off = document.createElement("canvas");
+    var scale = getExportScale(cfg.template);
+    return renderToCanvas(off, cfg, scale).then(function () { return off; });
   }
 
   function buildFileName(cfg, ext) {
@@ -872,20 +905,30 @@
   }
 
   function downloadPng(canvas, cfg) {
-    return renderToCanvas(canvas, cfg).then(function () {
-      var a = document.createElement("a");
-      a.download = buildFileName(cfg, "png");
-      a.href = canvas.toDataURL("image/png");
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+    return renderHiResOffscreen(cfg).then(function (hiCanvas) {
+      return new Promise(function (resolve) {
+        hiCanvas.toBlob(function (blob) {
+          var a = document.createElement("a");
+          a.download = buildFileName(cfg, "png");
+          if (blob) {
+            var url = URL.createObjectURL(blob);
+            a.href = url;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+          } else {
+            a.href = hiCanvas.toDataURL("image/png");
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          }
+          resolve();
+        }, "image/png");
+      });
     });
   }
 
   function sharePng(canvas, cfg) {
-    return renderToCanvas(canvas, cfg).then(function () {
+    return renderHiResOffscreen(cfg).then(function (hiCanvas) {
       return new Promise(function (resolve) {
-        canvas.toBlob(function (blob) {
+        hiCanvas.toBlob(function (blob) {
           if (!blob) { downloadPng(canvas, cfg); resolve("download"); return; }
           var fname = buildFileName(cfg, "png");
           var file = new File([blob], fname, { type: "image/png" });
@@ -900,7 +943,7 @@
             var a = document.createElement("a");
             a.download = fname; a.href = url;
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
             resolve("download");
           }
         }, "image/png");
@@ -908,9 +951,9 @@
     });
   }
 
-  // ---- Pure Client-Side Single-Page A4 PDF Generator (PDF 1.4, zero website UI!) ----
+  // ---- Pure Client-Side Single-Page A4 PDF Generator (300+ DPI JPEG @ 0.98, PDF 1.4) ----
   function buildSinglePageA4PdfBlob(canvas, isLandscape) {
-    var dataUrl = canvas.toDataURL("image/jpeg", 0.95);
+    var dataUrl = canvas.toDataURL("image/jpeg", 0.98);
     var b64 = dataUrl.split(",")[1];
     var binStr = atob(b64);
     var jpgLen = binStr.length;
@@ -999,9 +1042,9 @@
   }
 
   function printPdf(canvas, cfg) {
-    return renderToCanvas(canvas, cfg).then(function () {
+    return renderHiResOffscreen(cfg).then(function (hiCanvas) {
       var isLandscape = (cfg.template === "month" || cfg.template === "newmoons");
-      var blob = buildSinglePageA4PdfBlob(canvas, isLandscape);
+      var blob = buildSinglePageA4PdfBlob(hiCanvas, isLandscape);
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.download = buildFileName(cfg, "pdf");
