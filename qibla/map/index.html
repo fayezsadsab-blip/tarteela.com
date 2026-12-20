@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خريطة خط القبلة وخيارات متقدمة — ترتيلا | Qibla Map &amp; Advanced — Tarteela</title>
+    <meta name="description" content="خريطة خط القبلة بالقمر الصناعي والشوارع مع البحث في ٩٩ مدينة وتحديد الموقع بالـ GPS وتعامد الشمس على الكعبة — من ترتيلا.">
+    <meta name="theme-color" content="#091F3F">
+    <link rel="canonical" href="https://tarteela.com/qibla/map/">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:title" content="اتجاه القبلة — ترتيلا | Qibla Direction — Tarteela">
+    <meta property="og:description" content="بوصلة القبلة الحيّة مع مؤشر الشمس وخريطة خط القبلة بالقمر الصناعي بدقة فلكية عالية.">
+    <meta property="og:image" content="https://tarteela.com/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+    <style>
+        :root {
+            --paper: #FBF6E9;
+            --paper-elevated: #FFFDF8;
+            --paper-on-navy: #FAF4E8;
+            --ink: #2D3436;
+            --muted: #6B7280;
+            --accent: #0F3460;
+            --accent-soft: #E6ECF5;
+            --navy: #091F3F;
+            --navy-deep: #071832;
+            --gold: #B8860B;
+            --gold-soft: #F3E6C3;
+            --icon-gold: #F9CD81;
+            --success: #1A7F5A;
+            --success-soft: #E5F3EC;
+            --brown: #6B4A1A;
+            --border: #E3DDD0;
+            --shadow-sm: 0 2px 10px rgba(9, 31, 63, 0.05);
+            --shadow-md: 0 12px 32px rgba(9, 31, 63, 0.09);
+            --max-w: 1140px;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { background: var(--navy); scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans', -apple-system, sans-serif;
+            background: var(--paper); color: var(--ink); line-height: 1.72;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.en { font-family: 'IBM Plex Sans', 'Cairo', -apple-system, sans-serif; direction: ltr; }
+        [data-lang-en] { display: none; }
+        body.en [data-lang-ar] { display: none; }
+        body.en [data-lang-en] { display: block; }
+        span[data-lang-en], a[data-lang-en] { display: none; }
+        body.en span[data-lang-en], body.en a[data-lang-en] { display: inline; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Sticky Nav */
+        .site-nav {
+            position: sticky; top: 0; z-index: 500;
+            background: rgba(9, 31, 63, 0.93);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(249, 205, 129, 0.16);
+        }
+        .site-nav__inner {
+            max-width: var(--max-w); margin: 0 auto; padding: 11px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        }
+        .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--paper-on-navy); font-weight: 700; font-size: 1.15rem; }
+        .brand__icon { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(249, 205, 129, 0.32); object-fit: cover; }
+        .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; }
+        .nav-links a { color: rgba(250, 244, 232, 0.8); font-size: 0.9rem; font-weight: 500; transition: color 0.15s; }
+        .nav-links a:hover, .nav-links a.is-current { color: var(--icon-gold); font-weight: 700; }
+        .lang-toggle {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(250, 244, 232, 0.22);
+            border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.84rem;
+            font-weight: 600; color: var(--paper-on-navy); cursor: pointer;
+        }
+        .lang-toggle:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(249, 205, 129, 0.48); }
+
+        .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+        /* Hero Header */
+        .qb-hero {
+            position: relative;
+            background:
+                radial-gradient(ellipse 68% 58% at 50% 18%, rgba(249, 205, 129, 0.14) 0%, rgba(15, 52, 96, 0.35) 52%, transparent 82%),
+                linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 58%, var(--accent) 100%);
+            color: var(--paper-on-navy);
+            padding: 32px 24px 62px;
+        }
+        .qb-hero::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 34px;
+            background: var(--paper); border-radius: 34px 34px 0 0;
+        }
+        .qb-hero__inner {
+            position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto;
+        }
+        .qb-hero__kicker {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 0.8rem; font-weight: 700; color: var(--icon-gold);
+            background: rgba(249, 205, 129, 0.12); border: 1px solid rgba(249, 205, 129, 0.28);
+            padding: 4px 13px; border-radius: 999px; margin-bottom: 10px;
+        }
+        .qb-hero__top {
+            display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+            gap: 16px 24px; margin-bottom: 14px;
+        }
+        .qb-hero__title {
+            font-size: clamp(1.7rem, 3.8vw, 2.35rem); font-weight: 800; color: var(--paper-on-navy); line-height: 1.25;
+        }
+        .qb-hero__sub {
+            font-size: 0.94rem; color: rgba(250, 244, 232, 0.8); margin-top: 3px;
+        }
+
+        /* City Search + GPS Bar */
+        .loc-bar {
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;
+        }
+        .city-search { position: relative; flex: 1 1 240px; max-width: 340px; }
+        .city-search input {
+            width: 100%; padding: 10px 38px 10px 14px; border-radius: 12px;
+            border: 1px solid rgba(249, 205, 129, 0.32);
+            background: rgba(7, 24, 50, 0.68); color: var(--paper-on-navy);
+            font-family: inherit; font-size: 0.92rem;
+        }
+        body.en .city-search input { padding: 10px 14px 10px 38px; }
+        .city-search input::placeholder { color: rgba(250, 244, 232, 0.56); }
+        .city-search input:focus { outline: 2px solid rgba(249, 205, 129, 0.5); border-color: var(--icon-gold); }
+        .city-search svg {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            inset-inline-start: 12px; width: 16px; height: 16px; color: var(--icon-gold); pointer-events: none;
+        }
+        .city-dropdown {
+            position: absolute; top: calc(100% + 6px); inset-inline: 0;
+            background: var(--paper-elevated); color: var(--ink);
+            border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: 0 16px 38px rgba(7, 24, 50, 0.35);
+            max-height: 270px; overflow-y: auto; z-index: 600; display: none;
+        }
+        .city-dropdown.is-open { display: block; }
+        .city-opt {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 9px 14px; cursor: pointer; font-size: 0.92rem;
+            border-bottom: 1px solid rgba(227, 221, 208, 0.5);
+        }
+        .city-opt:last-child { border-bottom: none; }
+        .city-opt:hover { background: var(--accent-soft); }
+        .city-opt__name { font-weight: 700; color: var(--accent); }
+        .city-opt__country { font-size: 0.8rem; color: var(--muted); }
+
+        .geo-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 10px 18px; border-radius: 12px; border: none;
+            background: linear-gradient(135deg, #F9CD81, #D49B2A);
+            color: var(--navy-deep); font-family: inherit; font-size: 0.9rem; font-weight: 800;
+            cursor: pointer; transition: transform 0.15s, filter 0.15s;
+            box-shadow: 0 8px 20px rgba(249, 205, 129, 0.22);
+        }
+        .geo-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+        .geo-btn svg { width: 17px; height: 17px; }
+
+        .quick-cities { display: flex; flex-wrap: wrap; gap: 6px; }
+        .quick-chip {
+            border: 1px solid rgba(250, 244, 232, 0.18);
+            background: rgba(250, 244, 232, 0.06); color: rgba(250, 244, 232, 0.82);
+            font-family: inherit; font-size: 0.78rem; font-weight: 600;
+            padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+        }
+        .quick-chip:hover, .quick-chip.is-active {
+            background: rgba(249, 205, 129, 0.2); border-color: var(--icon-gold); color: var(--icon-gold);
+        }
+
+        /* Main Interactive Stage */
+        .main-sec { padding: 8px 0 56px; }
+        .qibla-stage {
+            display: grid; grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+            gap: 22px; align-items: stretch; margin-bottom: 24px;
+        }
+
+        /* Luxury Compass Card */
+        .compass-card {
+            background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, #113563 100%);
+            border: 1.5px solid rgba(249, 205, 129, 0.34);
+            border-radius: 24px; padding: 22px 20px 20px;
+            color: var(--paper-on-navy);
+            box-shadow: 0 18px 44px rgba(7, 24, 50, 0.18);
+            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            gap: 14px; position: relative; overflow: hidden;
+        }
+        .compass-card.is-aligned {
+            border-color: #34D399;
+            box-shadow: 0 18px 46px rgba(26, 127, 90, 0.34);
+        }
+
+        .status-banner {
+            width: 100%; text-align: center; padding: 9px 14px; border-radius: 14px;
+            background: rgba(4, 14, 32, 0.56); border: 1px solid rgba(249, 205, 129, 0.24);
+            font-size: 0.88rem; font-weight: 700; color: var(--icon-gold);
+            transition: all 0.22s ease;
+        }
+        .compass-card.is-aligned .status-banner {
+            background: rgba(26, 127, 90, 0.28); border-color: #34D399; color: #A7F3D0;
+        }
+
+        .dial-wrap {
+            position: relative; width: min(312px, 100%); aspect-ratio: 1 / 1;
+            display: flex; align-items: center; justify-content: center;
+            margin: 2px auto;
+        }
+        .dial-svg {
+            width: 100%; height: 100%; display: block;
+            filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.34));
+        }
+        #dial-rotor {
+            transform-origin: 160px 160px;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .compass-card.is-aligned #top-pointer { fill: #34D399; }
+        .compass-card.is-aligned #center-halo { stroke: #34D399; opacity: 0.9; }
+
+        .compass-cta-row {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 8px; width: 100%;
+        }
+        .live-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(249, 205, 129, 0.45);
+            background: linear-gradient(135deg, #F9CD81, #C99124);
+            color: var(--navy-deep); font-family: inherit; font-size: 0.9rem; font-weight: 800;
+            cursor: pointer; transition: all 0.16s ease;
+        }
+        .live-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .live-btn.is-on {
+            background: rgba(26, 127, 90, 0.24); border-color: #34D399; color: #A7F3D0;
+        }
+        .live-btn svg { width: 17px; height: 17px; }
+
+        .telemetry-grid {
+            width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        }
+        .tele-box {
+            background: rgba(4, 14, 32, 0.52); border: 1px solid rgba(249, 205, 129, 0.2);
+            border-radius: 13px; padding: 9px 7px; text-align: center;
+        }
+        .tele-box__lbl { display: block; font-size: 0.72rem; color: rgba(250, 244, 232, 0.72); font-weight: 600; }
+        .tele-box__val {
+            display: block; font-size: 1.04rem; font-weight: 800; color: var(--icon-gold);
+            font-variant-numeric: tabular-nums; line-height: 1.3; margin-top: 2px;
+        }
+        .tele-box__sub { display: block; font-size: 0.7rem; color: rgba(250, 244, 232, 0.68); margin-top: 1px; }
+
+        /* Map Card */
+        .map-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 24px; padding: 20px; box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .map-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .map-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--accent); line-height: 1.25; }
+        .map-head__sub { font-size: 0.8rem; color: var(--muted); }
+        .map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+        .seg-pills {
+            display: inline-flex; background: var(--paper); border: 1px solid var(--border);
+            border-radius: 999px; padding: 2px;
+        }
+        .seg-btn {
+            border: none; background: transparent; color: var(--muted);
+            font-family: inherit; font-size: 0.78rem; font-weight: 700;
+            padding: 5px 12px; border-radius: 999px; cursor: pointer;
+        }
+        .seg-btn.is-active { background: var(--accent); color: var(--paper-on-navy); }
+        .map-mini-btn {
+            border: 1px solid var(--border); background: var(--paper); color: var(--accent);
+            font-family: inherit; font-size: 0.78rem; font-weight: 700;
+            padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+        }
+        .map-mini-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+        #qibla-map {
+            width: 100%; flex: 1 1 410px; min-height: 410px;
+            border-radius: 16px; border: 1px solid var(--border);
+            overflow: hidden; background: #EAE4D3; z-index: 1;
+        }
+        .map-tip {
+            font-size: 0.8rem; color: var(--brown);
+            background: var(--gold-soft); border: 1px solid rgba(184, 134, 11, 0.28);
+            border-radius: 11px; padding: 8px 12px;
+        }
+
+        /* Info Strip Below */
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+        }
+        .info-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm);
+        }
+        .info-card h3 { font-size: 1.08rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+        .tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: var(--ink); }
+        .tips-list li { display: flex; align-items: flex-start; gap: 8px; }
+        .tip-dot {
+            flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; margin-top: 3px;
+            background: var(--accent-soft); color: var(--accent); font-size: 0.74rem; font-weight: 800;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .zenith-boxes {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+        }
+        .zenith-box {
+            background: var(--paper); border: 1px solid var(--border);
+            border-radius: 13px; padding: 11px 12px; text-align: center;
+        }
+        .zenith-box__date { font-size: 0.98rem; font-weight: 800; color: var(--accent); }
+        .zenith-box__time { font-size: 0.8rem; font-weight: 700; color: var(--gold); margin-top: 2px; }
+
+        /* Custom Map Markers */
+        .pin-user {
+            width: 24px; height: 24px; border-radius: 50%;
+            background: var(--navy); border: 3px solid #F9CD81;
+            box-shadow: 0 3px 10px rgba(7, 24, 50, 0.5);
+        }
+        .pin-kaaba {
+            width: 28px; height: 28px; border-radius: 7px;
+            background: #111827; border: 2.5px solid #F9CD81;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+        .pin-kaaba::before {
+            content: ''; position: absolute; top: 6px; left: 2px; right: 2px; height: 3px;
+            background: #F9CD81; border-radius: 2px;
+        }
+
+        .site-footer {
+            background: var(--navy-deep); color: rgba(250, 244, 232, 0.72);
+            padding: 28px 24px; text-align: center; font-size: 0.86rem;
+            border-top: 1px solid rgba(249, 205, 129, 0.14);
+        }
+        .site-footer a { color: var(--icon-gold); }
+
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .qibla-stage, .info-grid { grid-template-columns: 1fr; }
+            #qibla-map { min-height: 360px; }
+        }
+        @media (max-width: 520px) {
+            .wrap { padding: 0 16px; }
+            .qb-hero { padding: 24px 16px 54px; }
+            .compass-card { padding: 18px 14px; }
+            .map-card { padding: 16px 14px; }
+            .zenith-boxes { grid-template-columns: 1fr; }
+            .tele-box__val { font-size: 0.96rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="site-nav__inner">
+            <a class="brand" href="/">
+                <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="34" height="34">
+                <span data-lang-ar>ترتيلا</span>
+                <span data-lang-en>Tarteela</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span></a></li>
+                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span></a></li>
+                <li><a href="/prayer-times/"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span></a></li>
+                <li><a href="/qibla/" class="is-current"><span data-lang-ar>القبلة</span><span data-lang-en>Qibla</span></a></li>
+                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span></a></li>
+                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span></a></li>
+                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span></a></li>
+            </ul>
+            <button class="lang-toggle" id="lang-btn" type="button">
+                <span data-lang-ar>English</span>
+                <span data-lang-en>عربي</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="qb-hero">
+        <div class="qb-hero__inner">
+            <span class="qb-hero__kicker">
+                <span data-lang-ar>اتجاه القبلة بدقة فلكية · بوصلة حيّة · مؤشّر الشمس · خريطة القمر الصناعي</span>
+                <span data-lang-en>Astronomical Qibla Finder · Live Compass · Sun Marker · Satellite Map</span>
+            </span>
+            <div class="qb-hero__top">
+                <div>
+                    <h1 class="qb-hero__title" id="qb-city-title">اتجاه القبلة</h1>
+                    <div class="qb-hero__sub" id="qb-coords-sub">—</div>
+                </div>
+                <a href="/qibla/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(249,205,129,0.14);border:1px solid rgba(249,205,129,0.42);color:#F9CD81;font-size:0.86rem;font-weight:700;white-space:nowrap;">
+                    <span data-lang-ar>→ البوصلة السريعة</span>
+                    <span data-lang-en>← Simple Live Compass</span>
+                </a>
+            </div>
+
+            <div class="loc-bar">
+                <button class="geo-btn" id="geo-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                    <span data-lang-ar>تحديد موقعي الحالي (GPS)</span>
+                    <span data-lang-en>Use My Current Location</span>
+                </button>
+                <div class="city-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="city-input" type="search" autocomplete="off" placeholder="أو ابحث عن مدينة (الرياض، جدة، القاهرة، لندن…)">
+                    <div class="city-dropdown" id="city-dropdown"></div>
+                </div>
+            </div>
+
+            <div class="quick-cities" id="quick-cities"></div>
+        </div>
+    </header>
+
+    <main class="main-sec">
+        <div class="wrap">
+            <div class="qibla-stage">
+                <!-- 1. Luxury Live Compass + Sun Azimuth Dial -->
+                <section class="compass-card" id="compass-card" aria-label="Qibla Compass">
+                    <div class="status-banner" id="compass-status">—</div>
+
+                    <div class="dial-wrap">
+                        <svg class="dial-svg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qibla Compass Dial">
+                            <defs>
+                                <radialGradient id="dialFace" cx="50%" cy="45%" r="55%">
+                                    <stop offset="0%" stop-color="#133666"/>
+                                    <stop offset="70%" stop-color="#081C3A"/>
+                                    <stop offset="100%" stop-color="#041024"/>
+                                </radialGradient>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFF0C4"/>
+                                    <stop offset="50%" stop-color="#F9CD81"/>
+                                    <stop offset="100%" stop-color="#B8860B"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Fixed Top Phone Direction Pointer -->
+                            <polygon id="top-pointer" points="160,4 152,18 168,18" fill="#F9CD81"/>
+
+                            <!-- Outer Brass Bezel -->
+                            <circle cx="160" cy="160" r="142" fill="url(#dialFace)" stroke="url(#goldGrad)" stroke-width="3"/>
+                            <circle cx="160" cy="160" r="134" fill="none" stroke="rgba(249,205,129,0.22)" stroke-width="1"/>
+                            <circle id="center-halo" cx="160" cy="160" r="96" fill="none" stroke="rgba(249,205,129,0.16)" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+                            <!-- Rotating Compass Rose + Qibla Needle + Live Sun Marker -->
+                            <g id="dial-rotor">
+                                <g id="dial-ticks"></g>
+
+                                <!-- Subtle 8-point Star Center Filigree -->
+                                <g opacity="0.16" stroke="#F9CD81" stroke-width="1" fill="none">
+                                    <rect x="134" y="134" width="52" height="52"/>
+                                    <rect x="134" y="134" width="52" height="52" transform="rotate(45 160 160)"/>
+                                </g>
+
+                                <!-- Live Sun Azimuth Marker (rotated dynamically to sunAzDeg) -->
+                                <g id="sun-marker" style="display:none">
+                                    <line x1="160" y1="160" x2="160" y2="54" stroke="rgba(252,211,77,0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                    <circle cx="160" cy="50" r="13" fill="rgba(245,158,11,0.26)" stroke="#FBBF24" stroke-width="1.5"/>
+                                    <circle cx="160" cy="50" r="5.5" fill="#FDE047"/>
+                                </g>
+
+                                <!-- Qibla Gold Needle + Ka'bah Icon (rotated dynamically to qiblaDeg) -->
+                                <g id="qibla-needle">
+                                    <!-- Counterweight tail -->
+                                    <polygon points="160,160 154,174 160,224 166,174" fill="rgba(250,244,232,0.25)"/>
+                                    <!-- Main Gold Arrow -->
+                                    <polygon points="160,40 150,158 160,148 170,158" fill="url(#goldGrad)" stroke="#071832" stroke-width="0.8"/>
+                                    <!-- Stylized Ka'bah Emblem at Arrow Tip -->
+                                    <g transform="translate(148, 23)">
+                                        <rect x="0" y="0" width="24" height="24" rx="5" fill="#0B1220" stroke="#F9CD81" stroke-width="2"/>
+                                        <rect x="3" y="6" width="18" height="3" rx="1" fill="#F9CD81"/>
+                                        <rect x="9.5" y="12" width="5" height="8" rx="1" fill="rgba(249,205,129,0.55)"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- Center Pivot Pin -->
+                            <circle cx="160" cy="160" r="10" fill="#071832" stroke="#F9CD81" stroke-width="2.5"/>
+                            <circle cx="160" cy="160" r="4" fill="#F9CD81"/>
+                        </svg>
+                    </div>
+
+                    <div class="compass-cta-row">
+                        <button class="live-btn" id="btn-live-compass" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                            <span id="live-btn-lbl">تفعيل البوصلة الحيّة</span>
+                        </button>
+                    </div>
+
+                    <div class="telemetry-grid">
+                        <div class="tele-box">
+                            <span class="tele-box__lbl"><span data-lang-ar>زاوية القبلة</span><span data-lang-en>Qibla Bearing</span></span>
+                            <span class="tele-box__val" id="stat-bearing">—</span>
+                            <span class="tele-box__sub" id="stat-cardinal">—</span>
+                        </div>
+                        <div class="tele-box">
+                            <span class="tele-box__lbl"><span data-lang-ar>المسافة للكعبة</span><span data-lang-en>Distance</span></span>
+                            <span class="tele-box__val" id="stat-dist">—</span>
+                            <span class="tele-box__sub"><span data-lang-ar>خط مستقيم</span><span data-lang-en>Great Circle</span></span>
+                        </div>
+                        <div class="tele-box">
+                            <span class="tele-box__lbl"><span data-lang-ar>موقع الشمس الآن</span><span data-lang-en>Live Sun</span></span>
+                            <span class="tele-box__val" id="stat-sun">—</span>
+                            <span class="tele-box__sub" id="stat-sun-sub">—</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Interactive Satellite & Street Qibla Sightline Map -->
+                <section class="map-card" aria-label="Qibla Sightline Map">
+                    <div class="map-head">
+                        <div>
+                            <h2><span data-lang-ar>خريطة خط القبلة إلى الكعبة</span><span data-lang-en>Qibla Sightline Map</span></h2>
+                            <div class="map-head__sub">
+                                <span data-lang-ar>خط جيوديسي ذهبي مباشر من موقعك — الأدق داخل المباني</span>
+                                <span data-lang-en>True golden geodesic ray from your building — immune to magnets</span>
+                            </div>
+                        </div>
+                        <div class="map-tools">
+                            <div class="seg-pills" id="seg-map-layer">
+                                <button class="seg-btn is-active" data-layer="sat" type="button"><span data-lang-ar>قمر صناعي</span><span data-lang-en>Satellite</span></button>
+                                <button class="seg-btn" data-layer="street" type="button"><span data-lang-ar>شوارع</span><span data-lang-en>Streets</span></button>
+                            </div>
+                            <button class="map-mini-btn" id="btn-map-me" type="button"><span data-lang-ar>موقعي</span><span data-lang-en>My Spot</span></button>
+                            <button class="map-mini-btn" id="btn-map-route" type="button"><span data-lang-ar>المسار للكعبة</span><span data-lang-en>Full Path</span></button>
+                        </div>
+                    </div>
+
+                    <div id="qibla-map"></div>
+
+                    <div class="map-tip">
+                        <span data-lang-ar><strong>تلميح:</strong> يمكنك سحب الدبوس الكحلي المذهّب فوق سطح منزلك أو مكتبك على خريطة القمر الصناعي لترى بالضبط نحو أي جدار أو شارع يتجه الخط الذهبي للقبلة.</span>
+                        <span data-lang-en><strong>Tip:</strong> Drag the navy-gold pin directly onto your building on Satellite view to see the exact wall or street the golden Qibla line crosses.</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Helpful Guidance & Ka'bah Sun-Zenith Dates -->
+            <div class="info-grid">
+                <section class="info-card">
+                    <h3><span data-lang-ar>لأعلى دقة عند استخدام البوصلة</span><span data-lang-en>Tips for Best Compass Accuracy</span></h3>
+                    <ul class="tips-list">
+                        <li>
+                            <span class="tip-dot"><span data-lang-ar>١</span><span data-lang-en>1</span></span>
+                            <span data-lang-ar>امسك الجوال بشكل أفقي مستوٍ، وأبعده عن المعادن والأغطية المغناطيسية والأجهزة الإلكترونية.</span>
+                            <span data-lang-en>Hold your phone flat and away from metal surfaces, magnetic cases, and electronics.</span>
+                        </li>
+                        <li>
+                            <span class="tip-dot"><span data-lang-ar>٢</span><span data-lang-en>2</span></span>
+                            <span data-lang-ar>إذا تذبذب المؤشر، حرّك الجوال في الهواء على شكل الرقم (8) لمعايرة مستشعر البوصلة.</span>
+                            <span data-lang-en>If the needle drifts, move your phone gently in a figure-8 motion to calibrate the compass sensor.</span>
+                        </li>
+                        <li>
+                            <span class="tip-dot"><span data-lang-ar>٣</span><span data-lang-en>3</span></span>
+                            <span data-lang-ar>في النهار، يظهر رمز الشمس الأصفر على قرص البوصلة — وجّهه نحو الشمس الحقيقية للتحقق الفوري من القبلة.</span>
+                            <span data-lang-en>During daytime, align the yellow sun marker on the dial with the real sun to visually cross-check true Qibla.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="info-card">
+                    <h3><span data-lang-ar>يوما تعامد الشمس على الكعبة المشرفة</span><span data-lang-en>Annual Ka'bah Sun-Zenith Days</span></h3>
+                    <p style="font-size:0.88rem;color:var(--muted)" data-lang-ar>تتعامد الشمس تماماً فوق الكعبة المشرفة مرتين كل عام؛ ففي هاتين اللحظتين يكون الاتجاه المباشر نحو قرص الشمس هو اتجاه القبلة بدقة تامة لكل من يرى الشمس في أنحاء الأرض:</p>
+                    <p style="font-size:0.88rem;color:var(--muted)" data-lang-en>Twice every year, the sun passes directly overhead the Ka'bah — facing the sun at these exact moments points straight to the Qibla anywhere on the sunlit side of Earth:</p>
+                    <div class="zenith-boxes">
+                        <div class="zenith-box">
+                            <div class="zenith-box__date"><span data-lang-ar>٢٨ مايو من كل عام</span><span data-lang-en>May 28 (Annual)</span></div>
+                            <div class="zenith-box__time"><span data-lang-ar>١٢:١٨ ظهراً بتوقيت مكة (٠٩:١٨ UTC)</span><span data-lang-en>12:18 PM Makkah (09:18 UTC)</span></div>
+                        </div>
+                        <div class="zenith-box">
+                            <div class="zenith-box__date"><span data-lang-ar>١٦ يوليو من كل عام</span><span data-lang-en>July 16 (Annual)</span></div>
+                            <div class="zenith-box__time"><span data-lang-ar>١٢:٢٧ ظهراً بتوقيت مكة (٠٩:٢٧ UTC)</span><span data-lang-en>12:27 PM Makkah (09:27 UTC)</span></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span data-lang-ar>© ٢٠٢٦ <a href="/">ترتيلا</a> — جميع الحقوق محفوظة · <a href="/privacy-policy.html">سياسة الخصوصية</a></span>
+        <span data-lang-en>© 2026 <a href="/">Tarteela</a> — All rights reserved · <a href="/privacy-policy.html">Privacy Policy</a></span>
+    </footer>
+
+    <script src="/assets/js/adhan.umd.min.js"></script>
+    <script src="/assets/js/suncalc.js"></script>
+    <script src="/assets/js/islamic-core.js"></script>
+    <script src="/assets/vendor/leaflet/leaflet.js"></script>
+    <script>
+    (function () {
+      "use strict";
+      var T = window.TarteelaIslamic;
+      var KAABA = { lat: 21.422487, lng: 39.826206 };
+      var QUICK_IDS = ["riyadh", "jeddah", "madinah", "dammam", "makkah", "cairo", "dubai", "kuwait", "doha", "amman", "istanbul", "london", "newyork"];
+
+      var prefs = T.loadPrefs();
+      var isAr = true;
+      var curLat = prefs.city.lat;
+      var curLng = prefs.city.lng;
+      var curLabelAr = prefs.city.ar + (prefs.city.cAr ? " — " + prefs.city.cAr : "");
+      var curLabelEn = prefs.city.en + (prefs.city.cEn ? " — " + prefs.city.cEn : "");
+      var isCustomPin = false;
+
+      // Live compass state
+      var liveActive = false;
+      var headingDeg = null;
+      var smoothRotorDeg = 0;
+      var wasAligned = false;
+      var qiblaDeg = 0;
+      var distKm = 0;
+      var sunAzDeg = null;
+      var sunAltDeg = null;
+
+      // Map state
+      var map = null;
+      var satLayer = null;
+      var streetLayer = null;
+      var activeLayer = "sat";
+      var userMarker = null;
+      var qiblaLineHalo = null;
+      var qiblaLine = null;
+
+      function toRad(d) { return d * Math.PI / 180; }
+      function toDeg(r) { return r * 180 / Math.PI; }
+
+      function haversineKm(lat1, lng1, lat2, lng2) {
+        var R = 6371.0088;
+        var dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+          + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      // Spherical linear interpolation for exact geodesic ray on Web Mercator map
+      function greatCirclePoints(lat1, lng1, lat2, lng2, steps) {
+        var p1 = toRad(lat1), l1 = toRad(lng1), p2 = toRad(lat2), l2 = toRad(lng2);
+        var x1 = Math.cos(p1) * Math.cos(l1), y1 = Math.cos(p1) * Math.sin(l1), z1 = Math.sin(p1);
+        var x2 = Math.cos(p2) * Math.cos(l2), y2 = Math.cos(p2) * Math.sin(l2), z2 = Math.sin(p2);
+        var dot = Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2));
+        var omega = Math.acos(dot);
+        if (omega < 1e-6) return [[lat1, lng1], [lat2, lng2]];
+        var sinO = Math.sin(omega);
+        var pts = [];
+        for (var i = 0; i <= steps; i++) {
+          var f = i / steps;
+          var a = Math.sin((1 - f) * omega) / sinO;
+          var b = Math.sin(f * omega) / sinO;
+          var x = a * x1 + b * x2, y = a * y1 + b * y2, z = a * z1 + b * z2;
+          var lat = toDeg(Math.atan2(z, Math.sqrt(x * x + y * y)));
+          var lng = toDeg(Math.atan2(y, x));
+          pts.push([lat, lng]);
+        }
+        return pts;
+      }
+
+      function cardinalLabel(deg, ar) {
+        var dirsAr = ["شمال", "شمال شرق", "شرق", "جنوب شرق", "جنوب", "جنوب غرب", "غرب", "شمال غرب"];
+        var dirsEn = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+        var idx = Math.round(((deg % 360) + 360) % 360 / 45) % 8;
+        return ar ? dirsAr[idx] : dirsEn[idx];
+      }
+
+      function buildDialTicks() {
+        var g = document.getElementById("dial-ticks");
+        var html = "";
+        for (var d = 0; d < 360; d += 5) {
+          var isMajor = (d % 30 === 0);
+          var isCard = (d % 90 === 0);
+          var r1 = isCard ? 116 : (isMajor ? 121 : 126);
+          var r2 = 132;
+          var rad = toRad(d - 90);
+          var x1 = 160 + r1 * Math.cos(rad), y1 = 160 + r1 * Math.sin(rad);
+          var x2 = 160 + r2 * Math.cos(rad), y2 = 160 + r2 * Math.sin(rad);
+          html += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1)
+            + '" stroke="' + (d === 0 ? "#F87171" : (isMajor ? "#F9CD81" : "rgba(250,244,232,0.34)"))
+            + '" stroke-width="' + (isCard ? "2.4" : (isMajor ? "1.6" : "0.9")) + '"/>';
+        }
+        var labels = isAr
+          ? [[0, "ش"], [90, "ق"], [180, "ج"], [270, "غ"]]
+          : [[0, "N"], [90, "E"], [180, "S"], [270, "W"]];
+        labels.forEach(function (item) {
+          var rad = toRad(item[0] - 90);
+          var lx = 160 + 104 * Math.cos(rad);
+          var ly = 160 + 104 * Math.sin(rad) + 5;
+          html += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="'
+            + (item[0] === 0 ? "#FCA5A5" : "#FAF4E8") + '" font-size="14" font-weight="800" font-family="Cairo, IBM Plex Sans, sans-serif">'
+            + item[1] + '</text>';
+        });
+        g.innerHTML = html;
+      }
+
+      function computeAstronomy() {
+        distKm = haversineKm(curLat, curLng, KAABA.lat, KAABA.lng);
+        qiblaDeg = window.adhan.Qibla(new window.adhan.Coordinates(curLat, curLng));
+        if (window.SunCalc) {
+          var sp = window.SunCalc.getPosition(new Date(), curLat, curLng);
+          sunAzDeg = ((toDeg(sp.azimuth) + 180) % 360 + 360) % 360;
+          sunAltDeg = toDeg(sp.altitude);
+        }
+      }
+
+      function updateCompassVisuals() {
+        var card = document.getElementById("compass-card");
+        var statusEl = document.getElementById("compass-status");
+        var isAtKaaba = distKm < 0.35;
+
+        // Rotate Qibla needle inside the dial to true Qibla bearing
+        document.getElementById("qibla-needle").setAttribute("transform", "rotate(" + qiblaDeg.toFixed(2) + " 160 160)");
+
+        // Position live Sun marker on dial if sun is above twilight horizon
+        var sunEl = document.getElementById("sun-marker");
+        if (sunAzDeg !== null && sunAltDeg !== null && sunAltDeg > -6) {
+          sunEl.style.display = "block";
+          sunEl.setAttribute("transform", "rotate(" + sunAzDeg.toFixed(2) + " 160 160)");
+        } else {
+          sunEl.style.display = "none";
+        }
+
+        // Rotate entire dial by -heading when live compass is active
+        if (liveActive && headingDeg !== null) {
+          var targetRotor = -headingDeg;
+          var diffRotor = ((targetRotor - smoothRotorDeg + 540) % 360) - 180;
+          smoothRotorDeg += diffRotor;
+          document.getElementById("dial-rotor").style.transform = "rotate(" + smoothRotorDeg.toFixed(2) + "deg)";
+
+          var delta = ((qiblaDeg - headingDeg + 540) % 360) - 180;
+          var absD = Math.abs(delta);
+          if (isAtKaaba) {
+            card.classList.add("is-aligned");
+            statusEl.textContent = isAr ? "أنت عند الكعبة المشرفة في مكة المكرمة" : "You are at the Sacred Ka'bah in Makkah";
+          } else if (absD <= 3.5) {
+            card.classList.add("is-aligned");
+            statusEl.textContent = isAr ? "أنت متّجه نحو القبلة تماماً ✓" : "You are facing the Qibla ✓";
+            if (!wasAligned && navigator.vibrate) {
+              try { navigator.vibrate(35); } catch (e) {}
+            }
+            wasAligned = true;
+          } else {
+            card.classList.remove("is-aligned");
+            wasAligned = false;
+            var degTxt = T.fmtNum(Math.round(absD), isAr) + "°";
+            statusEl.textContent = delta > 0
+              ? (isAr ? "استدر يميناً بمقدار " + degTxt : "Turn right by " + degTxt)
+              : (isAr ? "استدر يساراً بمقدار " + degTxt : "Turn left by " + degTxt);
+          }
+        } else {
+          card.classList.remove("is-aligned");
+          document.getElementById("dial-rotor").style.transform = "rotate(0deg)";
+          if (isAtKaaba) {
+            statusEl.textContent = isAr
+              ? "أنت في مكة المكرمة — اختر مدينتك أو اضغط «تحديد موقعي الحالي»"
+              : "Makkah selected — pick a city or tap Use My Current Location";
+          } else {
+            statusEl.textContent = isAr
+              ? "اضغط «تفعيل البوصلة الحيّة» على جوالك — أو استرشد بالخريطة ومؤشر الشمس ☀"
+              : "Tap Enable Live Compass on mobile — or use the Map & Sun Marker ☀";
+          }
+        }
+
+        // Telemetry stats
+        document.getElementById("stat-bearing").textContent = isAtKaaba
+          ? (isAr ? "الكعبة" : "Ka'bah")
+          : T.fmtNum(qiblaDeg.toFixed(1), isAr) + "°";
+        document.getElementById("stat-cardinal").textContent = isAtKaaba
+          ? (isAr ? "قبلة المسلمين" : "Sacred Mosque")
+          : cardinalLabel(qiblaDeg, isAr);
+
+        var distStr = distKm < 1
+          ? (isAr ? T.fmtNum(Math.round(distKm * 1000), true) + " م" : Math.round(distKm * 1000) + " m")
+          : (isAr ? T.fmtNum(Math.round(distKm).toLocaleString("en-US"), true) + " كم" : Math.round(distKm).toLocaleString("en-US") + " km");
+        document.getElementById("stat-dist").textContent = distStr;
+
+        if (sunAzDeg !== null && sunAltDeg !== null) {
+          document.getElementById("stat-sun").textContent = T.fmtNum(Math.round(sunAzDeg), isAr) + "°";
+          document.getElementById("stat-sun-sub").textContent = sunAltDeg > 0
+            ? (isAr ? "فوق الأفق (" + cardinalLabel(sunAzDeg, true) + ")" : "Visible (" + cardinalLabel(sunAzDeg, false) + ")")
+            : (isAr ? "تحت الأفق حالياً" : "Below horizon");
+        }
+      }
+
+      function initMap() {
+        if (!window.L || map) return;
+        map = L.map("qibla-map", { zoomControl: true, attributionControl: true }).setView([curLat, curLng], 15);
+        satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 19,
+          attribution: "Tiles &copy; Esri"
+        });
+        streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap"
+        });
+        satLayer.addTo(map);
+
+        // Ka'bah Marker
+        var kaabaIcon = L.divIcon({ className: "", html: '<div class="pin-kaaba"></div>', iconSize: [28, 28], iconAnchor: [14, 14] });
+        L.marker([KAABA.lat, KAABA.lng], { icon: kaabaIcon, title: "Al-Ka'bah" }).addTo(map);
+
+        // Draggable User Location Marker
+        var userIcon = L.divIcon({ className: "", html: '<div class="pin-user"></div>', iconSize: [24, 24], iconAnchor: [12, 12] });
+        userMarker = L.marker([curLat, curLng], { icon: userIcon, draggable: true }).addTo(map);
+        userMarker.on("dragend", function () {
+          var ll = userMarker.getLatLng();
+          curLat = ll.lat;
+          curLng = ll.lng;
+          isCustomPin = true;
+          curLabelAr = "موقع محدد على الخريطة";
+          curLabelEn = "Custom Map Pin";
+          renderLocation(false);
+        });
+
+        qiblaLineHalo = L.polyline([], {
+          color: "#091F3F",
+          weight: 7,
+          opacity: 0.78
+        }).addTo(map);
+        qiblaLine = L.polyline([], {
+          color: "#F9CD81",
+          weight: 3.5,
+          opacity: 1,
+          dashArray: "10 6"
+        }).addTo(map);
+      }
+
+      function updateMap(recenter) {
+        if (!map || !userMarker || !qiblaLine) return;
+        userMarker.setLatLng([curLat, curLng]);
+        var pts = greatCirclePoints(curLat, curLng, KAABA.lat, KAABA.lng, 64);
+        if (qiblaLineHalo) qiblaLineHalo.setLatLngs(pts);
+        qiblaLine.setLatLngs(pts);
+        if (recenter) {
+          map.setView([curLat, curLng], distKm < 0.5 ? 17 : 16, { animate: true });
+        }
+      }
+
+      function renderQuickCities() {
+        var wrap = document.getElementById("quick-cities");
+        wrap.innerHTML = QUICK_IDS.map(function (id) {
+          var c = T.getCityById(id);
+          var active = (!isCustomPin && prefs.city.id === id) ? " is-active" : "";
+          return '<button type="button" class="quick-chip' + active + '" data-id="' + id + '">' + (isAr ? c.ar : c.en) + '</button>';
+        }).join("");
+        wrap.querySelectorAll(".quick-chip").forEach(function (b) {
+          b.addEventListener("click", function () { selectCity(T.getCityById(b.dataset.id)); });
+        });
+      }
+
+      function selectCity(city) {
+        prefs.city = city;
+        T.savePrefs(prefs);
+        curLat = city.lat;
+        curLng = city.lng;
+        curLabelAr = city.ar + (city.cAr ? " — " + city.cAr : "");
+        curLabelEn = city.en + (city.cEn ? " — " + city.cEn : "");
+        isCustomPin = false;
+        renderLocation(true);
+      }
+
+      function renderLocation(recenterMap) {
+        document.getElementById("qb-city-title").textContent = isAr
+          ? "اتجاه القبلة — " + curLabelAr
+          : "Qibla Direction — " + curLabelEn;
+        document.getElementById("qb-coords-sub").textContent =
+          (isAr ? "الإحداثيات: " : "Coordinates: ")
+          + curLat.toFixed(4) + "°, " + curLng.toFixed(4) + "°";
+        document.getElementById("city-input").placeholder = isAr
+          ? "أو ابحث عن مدينة (الرياض، جدة، القاهرة، لندن…)"
+          : "Or search a city (Riyadh, Jeddah, Cairo, London…)";
+
+        var liveLbl = document.getElementById("live-btn-lbl");
+        liveLbl.textContent = liveActive
+          ? (isAr ? "البوصلة الحيّة مفعّلة (إيقاف)" : "Live Compass Active (Stop)")
+          : (isAr ? "تفعيل البوصلة الحيّة" : "Enable Live Compass");
+
+        buildDialTicks();
+        computeAstronomy();
+        updateCompassVisuals();
+        renderQuickCities();
+        updateMap(recenterMap);
+      }
+
+      // Live DeviceOrientation Compass Handler (iOS + Android)
+      var sensorGotReading = false;
+      function onDeviceOrientation(ev) {
+        var h = null;
+        if (typeof ev.webkitCompassHeading === "number" && !isNaN(ev.webkitCompassHeading)) {
+          h = ev.webkitCompassHeading;
+        } else if (ev.alpha !== null && typeof ev.alpha === "number") {
+          var screenAngle = (screen.orientation && typeof screen.orientation.angle === "number")
+            ? screen.orientation.angle : (window.orientation || 0);
+          h = (360 - ev.alpha + screenAngle) % 360;
+        }
+        if (h === null) return;
+        sensorGotReading = true;
+        headingDeg = (h + 360) % 360;
+        updateCompassVisuals();
+      }
+
+      function stopLiveCompass() {
+        liveActive = false;
+        headingDeg = null;
+        wasAligned = false;
+        window.removeEventListener("deviceorientationabsolute", onDeviceOrientation, true);
+        window.removeEventListener("deviceorientation", onDeviceOrientation, true);
+        document.getElementById("btn-live-compass").classList.remove("is-on");
+        renderLocation(false);
+      }
+
+      function startLiveCompass() {
+        var attach = function () {
+          liveActive = true;
+          sensorGotReading = false;
+          document.getElementById("btn-live-compass").classList.add("is-on");
+          if ("ondeviceorientationabsolute" in window) {
+            window.addEventListener("deviceorientationabsolute", onDeviceOrientation, true);
+          } else {
+            window.addEventListener("deviceorientation", onDeviceOrientation, true);
+          }
+          renderLocation(false);
+          setTimeout(function () {
+            if (liveActive && !sensorGotReading) {
+              document.getElementById("compass-status").textContent = isAr
+                ? "لا يتوفر مستشعر بوصلة على هذا الجهاز — استخدم خريطة القمر الصناعي أو مؤشّر الشمس ☀"
+                : "No compass sensor detected on this device — use the Satellite Map or Sun Marker ☀";
+            }
+          }, 1600);
+        };
+
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission().then(function (state) {
+            if (state === "granted") attach();
+            else alert(isAr ? "يرجى السماح بالوصول لمستشعر البوصلة من إعدادات المتصفح." : "Please grant compass orientation permission in browser settings.");
+          }).catch(function () {
+            alert(isAr ? "تتطلب البوصلة الحيّة اتصالاً آمناً HTTPS على الجوال." : "Live compass requires HTTPS on mobile devices.");
+          });
+        } else {
+          attach();
+        }
+      }
+
+      // Bindings
+      document.getElementById("btn-live-compass").addEventListener("click", function () {
+        if (liveActive) stopLiveCompass();
+        else startLiveCompass();
+      });
+
+      document.getElementById("geo-btn").addEventListener("click", function () {
+        if (!navigator.geolocation) return;
+        var btn = this;
+        btn.disabled = true;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          btn.disabled = false;
+          var geoCity = T.buildGeoCity(pos.coords.latitude, pos.coords.longitude);
+          selectCity(geoCity);
+        }, function () {
+          btn.disabled = false;
+          alert(isAr ? "تعذّر الوصول لموقعك. تأكد من السماح للموقع بالـ GPS (يعمل على HTTPS)، أو اختر مدينتك من القائمة." : "Could not access GPS location. Ensure permission is granted (requires HTTPS), or choose your city.");
+        }, { enableHighAccuracy: true, timeout: 10000 });
+      });
+
+      var cityInput = document.getElementById("city-input");
+      var dropdown = document.getElementById("city-dropdown");
+      function showCityResults() {
+        var res = T.searchCities(cityInput.value);
+        dropdown.innerHTML = res.map(function (c) {
+          return '<div class="city-opt" data-id="' + c.id + '">'
+            + '<span class="city-opt__name">' + (isAr ? c.ar : c.en) + '</span>'
+            + '<span class="city-opt__country">' + (isAr ? c.cAr : c.cEn) + '</span>'
+            + '</div>';
+        }).join("");
+        dropdown.classList.toggle("is-open", res.length > 0);
+        dropdown.querySelectorAll(".city-opt").forEach(function (el) {
+          el.addEventListener("click", function () {
+            cityInput.value = "";
+            dropdown.classList.remove("is-open");
+            selectCity(T.getCityById(el.dataset.id));
+          });
+        });
+      }
+      cityInput.addEventListener("input", showCityResults);
+      cityInput.addEventListener("focus", showCityResults);
+      document.addEventListener("click", function (ev) {
+        if (!ev.target.closest(".city-search")) dropdown.classList.remove("is-open");
+      });
+
+      document.querySelectorAll("#seg-map-layer .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var lyr = b.dataset.layer;
+          if (!map || lyr === activeLayer) return;
+          activeLayer = lyr;
+          document.querySelectorAll("#seg-map-layer .seg-btn").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+          if (lyr === "sat") { map.removeLayer(streetLayer); satLayer.addTo(map); }
+          else { map.removeLayer(satLayer); streetLayer.addTo(map); }
+        });
+      });
+
+      document.getElementById("btn-map-me").addEventListener("click", function () {
+        if (map) map.setView([curLat, curLng], 17, { animate: true });
+      });
+      document.getElementById("btn-map-route").addEventListener("click", function () {
+        if (map && qiblaLine) {
+          var bounds = L.latLngBounds([[curLat, curLng], [KAABA.lat, KAABA.lng]]);
+          map.fitBounds(bounds, { padding: [44, 44], animate: true });
+        }
+      });
+
+      initMap();
+      var toggleLang = T.initLang(function (ar) {
+        isAr = ar;
+        renderLocation(false);
+      });
+      document.getElementById("lang-btn").addEventListener("click", toggleLang);
+      renderLocation(true);
+
+      // Refresh live sun azimuth every 60 seconds
+      setInterval(function () {
+        computeAstronomy();
+        updateCompassVisuals();
+      }, 60000);
+    })();
+    </script>
+    <script src="/assets/js/mobile-nav.js"></script>
+</body>
+</html>
