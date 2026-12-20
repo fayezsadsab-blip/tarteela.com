@@ -650,9 +650,9 @@
                             <span data-lang-en>Share</span>
                         </button>
                         <button class="exp-mini-btn exp-mini-btn--outline" id="imsak-btn-pdf" type="button">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                            <span data-lang-ar>حفظ PDF / طباعة</span>
-                            <span data-lang-en>Save PDF / Print</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                            <span data-lang-ar>حفظ PDF</span>
+                            <span data-lang-en>Save PDF</span>
                         </button>
                         <a class="imsak-more-link" href="/calendar/?export=year#export-studio">
                             <span data-lang-ar>تقاويم السنة والهلال ←</span>
@@ -1120,8 +1120,10 @@
       });
       document.getElementById("imsak-btn-pdf").addEventListener("click", function () {
         if (!window.TarteelaExport) return;
-        setImsakStatus(isAr ? "جاري فتح الطباعة…" : "Opening print…");
-        window.TarteelaExport.printPdf(imsakCanvas, getImsakExportCfg());
+        setImsakStatus(isAr ? "جاري إنشاء ملف PDF…" : "Generating PDF…");
+        window.TarteelaExport.printPdf(imsakCanvas, getImsakExportCfg()).then(function () {
+          setImsakStatus(isAr ? "تم تنزيل PDF ✓" : "PDF downloaded ✓");
+        });
       });
 
       syncMonthToToday();

@@ -520,6 +520,19 @@
             .day-cell__alt { font-size: 0.65rem; }
             .cal-card { padding: 14px 12px; }
         }
+        @media print {
+            .site-nav, .cal-hero, .cal-grid-layout, .lower-grid, .nm-card, .site-footer,
+            .export-head, .export-templates, .export-controls, .exp-preview-cap { display: none !important; }
+            html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+            .main-sec, .wrap, .export-card, .export-body, .exp-preview-box {
+                display: block !important; padding: 0 !important; margin: 0 !important;
+                border: none !important; box-shadow: none !important; background: #fff !important; max-width: 100% !important;
+            }
+            #export-preview-canvas {
+                max-height: 98vh !important; max-width: 100% !important; margin: 0 auto !important;
+                box-shadow: none !important; border-radius: 0 !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -709,9 +722,9 @@
                                 <span data-lang-en>Share Image Directly</span>
                             </button>
                             <button class="exp-btn exp-btn--outline" id="exp-btn-pdf" type="button">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                                <span data-lang-ar>حفظ PDF / طباعة A4</span>
-                                <span data-lang-en>Save PDF / Print A4</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                                <span data-lang-ar>حفظ ملف PDF (مقاس A4)</span>
+                                <span data-lang-en>Save PDF File (A4)</span>
                             </button>
                             <div class="exp-status" id="exp-status"></div>
                         </div>
@@ -1422,9 +1435,11 @@
         });
       });
       document.getElementById("exp-btn-pdf").addEventListener("click", function () {
-        setExportStatus(isAr ? "جاري فتح نافذة حفظ PDF / الطباعة…" : "Opening Print / Save PDF…");
+        setExportStatus(isAr ? "جاري إنشاء ملف PDF…" : "Generating PDF…");
         var canvas = document.getElementById("export-preview-canvas");
-        window.TarteelaExport.printPdf(canvas, getExportCfg());
+        window.TarteelaExport.printPdf(canvas, getExportCfg()).then(function () {
+          setExportStatus(isAr ? "تم تنزيل ملف PDF بنجاح ✓" : "PDF downloaded ✓");
+        });
       });
 
       // Bindings

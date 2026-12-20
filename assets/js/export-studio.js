@@ -908,31 +908,109 @@
     });
   }
 
-  // ---- Vector-crisp Print / Save PDF via hidden iframe (no popup blocker!) ----
+  // ---- Pure Client-Side Single-Page A4 PDF Generator (PDF 1.4, zero website UI!) ----
+  function buildSinglePageA4PdfBlob(canvas, isLandscape) {
+    var dataUrl = canvas.toDataURL("image/jpeg", 0.95);
+    var b64 = dataUrl.split(",")[1];
+    var binStr = atob(b64);
+    var jpgLen = binStr.length;
+    var jpgBytes = new Uint8Array(jpgLen);
+    for (var i = 0; i < jpgLen; i++) jpgBytes[i] = binStr.charCodeAt(i);
+
+    var pw = isLandscape ? 841.89 : 595.28;
+    var ph = isLandscape ? 595.28 : 841.89;
+    var margin = 14;
+    var imgW = canvas.width;
+    var imgH = canvas.height;
+    var scale = Math.min((pw - margin * 2) / imgW, (ph - margin * 2) / imgH);
+    var dw = imgW * scale;
+    var dh = imgH * scale;
+    var dx = (pw - dw) / 2;
+    var dy = (ph - dh) / 2;
+
+    var chunks = [];
+    var totalLen = 0;
+    function pushStr(str) {
+      var arr = new Uint8Array(str.length);
+      for (var k = 0; k < str.length; k++) arr[k] = str.charCodeAt(k) & 0xff;
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function pushBytes(arr) {
+      chunks.push(arr);
+      totalLen += arr.length;
+    }
+    function pad10(n) {
+      var s = String(n);
+      while (s.length < 10) s = "0" + s;
+      return s;
+    }
+
+    // PDF header + binary marker
+    pushStr("%PDF-1.4\n");
+    pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    var offsets = [0];
+
+    // Obj 1: Catalog
+    offsets.push(totalLen);
+    pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+    // Obj 2: Pages
+    offsets.push(totalLen);
+    pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+
+    // Obj 3: Page
+    offsets.push(totalLen);
+    pushStr(
+      "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw.toFixed(2) + " " + ph.toFixed(2) + "] "
+      + "/Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"
+    );
+
+    // Obj 4: JPEG Image XObject
+    offsets.push(totalLen);
+    pushStr(
+      "4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH
+      + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpgLen + " >>\nstream\n"
+    );
+    pushBytes(jpgBytes);
+    pushStr("\nendstream\nendobj\n");
+
+    // Obj 5: Content stream placing the image centered on A4
+    var content = "q\n" + dw.toFixed(2) + " 0 0 " + dh.toFixed(2) + " " + dx.toFixed(2) + " " + dy.toFixed(2) + " cm\n/Im0 Do\nQ\n";
+    offsets.push(totalLen);
+    pushStr("5 0 obj\n<< /Length " + content.length + " >>\nstream\n" + content + "endstream\nendobj\n");
+
+    // Cross-reference table
+    var xrefPos = totalLen;
+    pushStr("xref\n0 6\n0000000000 65535 f \n");
+    for (var oi = 1; oi <= 5; oi++) {
+      pushStr(pad10(offsets[oi]) + " 00000 n \n");
+    }
+    pushStr("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n");
+
+    var out = new Uint8Array(totalLen);
+    var pos = 0;
+    for (var ci = 0; ci < chunks.length; ci++) {
+      out.set(chunks[ci], pos);
+      pos += chunks[ci].length;
+    }
+    return new Blob([out], { type: "application/pdf" });
+  }
+
   function printPdf(canvas, cfg) {
     return renderToCanvas(canvas, cfg).then(function () {
       var isLandscape = (cfg.template === "month" || cfg.template === "newmoons");
-      var dataUrl = canvas.toDataURL("image/png");
-      var iframe = document.getElementById("tarteela-print-frame");
-      if (!iframe) {
-        iframe = document.createElement("iframe");
-        iframe.id = "tarteela-print-frame";
-        iframe.style.cssText = "position:fixed;width:0;height:0;border:0;visibility:hidden;";
-        document.body.appendChild(iframe);
-      }
-      var doc = iframe.contentDocument || iframe.contentWindow.document;
-      doc.open();
-      doc.write('<!doctype html><html><head><meta charset="utf-8"><title>' + buildFileName(cfg, "pdf") + '</title>'
-        + '<style>'
-        + '@page{size:A4 ' + (isLandscape ? 'landscape' : 'portrait') + ';margin:6mm;}'
-        + 'html,body{margin:0;padding:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:' + (cfg.theme === "navy" ? "#081B36" : "#FBF6E9") + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
-        + 'img{max-width:100%;max-height:100vh;width:auto;height:auto;object-fit:contain;display:block;}'
-        + '</style></head><body><img src="' + dataUrl + '"></body></html>');
-      doc.close();
-      setTimeout(function () {
-        iframe.contentWindow.focus();
-        iframe.contentWindow.print();
-      }, 250);
+      var blob = buildSinglePageA4PdfBlob(canvas, isLandscape);
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.download = buildFileName(cfg, "pdf");
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+      return "downloaded";
     });
   }
 
@@ -942,6 +1020,7 @@
     renderToCanvas: renderToCanvas,
     downloadPng: downloadPng,
     sharePng: sharePng,
+    downloadPdf: printPdf,
     printPdf: printPdf
   };
 })(window);
