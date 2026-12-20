@@ -1181,6 +1181,42 @@
     });
   }
 
+  function buildShareCopy(cfg) {
+    var T = global.TarteelaIslamic;
+    var isAr = cfg.isAr;
+    var city = cfg.prefs.city;
+    var cityLbl = isAr ? city.ar : city.en;
+    var label = "";
+
+    if (cfg.template === "year") {
+      label = cfg.calMode === "hijri"
+        ? (isAr ? "التقويم الهجري والميلادي لسنة " + T.toArDigits(cfg.viewHy) + " هـ" : "Hijri & Gregorian Calendar — " + cfg.viewHy + " AH")
+        : (isAr ? "التقويم الميلادي والهجري لسنة " + T.toArDigits(cfg.viewGy) + " م" : "Gregorian & Hijri Calendar — " + cfg.viewGy);
+    } else if (cfg.template === "month") {
+      label = cfg.calMode === "hijri"
+        ? (isAr ? "تقويم شهر " + T.HIJRI_MONTHS_AR[cfg.viewHm - 1] + " " + T.toArDigits(cfg.viewHy) + " هـ" : T.HIJRI_MONTHS_EN[cfg.viewHm - 1] + " " + cfg.viewHy + " AH Calendar")
+        : (isAr ? "تقويم شهر " + T.GREG_MONTHS_AR[cfg.viewGm - 1] + " " + T.toArDigits(cfg.viewGy) + " م" : T.GREG_MONTHS_EN[cfg.viewGm - 1] + " " + cfg.viewGy + " Calendar");
+    } else if (cfg.template === "crescent") {
+      var mName = isAr ? T.HIJRI_MONTHS_AR[cfg.crescentHm - 1] : T.HIJRI_MONTHS_EN[cfg.crescentHm - 1];
+      label = isAr
+        ? "ولادة هلال " + mName + " " + T.toArDigits(cfg.crescentHy) + " هـ — بتوقيت " + cityLbl
+        : mName + " " + cfg.crescentHy + " AH New Moon — " + cityLbl;
+    } else if (cfg.template === "newmoons") {
+      label = isAr
+        ? "جدول ولادات أهلة سنة " + T.toArDigits(cfg.nmYear) + " هـ — " + cityLbl
+        : "Annual New Moons " + cfg.nmYear + " AH — " + cityLbl;
+    } else {
+      label = cfg.calMode === "hijri"
+        ? (isAr ? "إمساكية شهر " + T.HIJRI_MONTHS_AR[cfg.viewHm - 1] + " " + T.toArDigits(cfg.viewHy) + " هـ — " + cityLbl : T.HIJRI_MONTHS_EN[cfg.viewHm - 1] + " " + cfg.viewHy + " AH Prayer Times — " + cityLbl)
+        : (isAr ? "مواقيت شهر " + T.GREG_MONTHS_AR[cfg.viewGm - 1] + " " + T.toArDigits(cfg.viewGy) + " م — " + cityLbl : T.GREG_MONTHS_EN[cfg.viewGm - 1] + " " + cfg.viewGy + " Prayer Times — " + cityLbl);
+    }
+
+    return {
+      title: label + (isAr ? " — ترتيلا" : " — Tarteela"),
+      text: label + "\n" + (isAr ? "ترتيلا: https://tarteela.com" : "Tarteela: https://tarteela.com")
+    };
+  }
+
   function sharePng(canvas, cfg) {
     return renderHiResOffscreen(cfg).then(function (hiCanvas) {
       return new Promise(function (resolve) {
@@ -1188,11 +1224,12 @@
           if (!blob) { downloadPng(canvas, cfg); resolve("download"); return; }
           var fname = buildFileName(cfg, "png");
           var file = new File([blob], fname, { type: "image/png" });
+          var copy = buildShareCopy(cfg);
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             navigator.share({
               files: [file],
-              title: cfg.isAr ? "ترتيلا — tarteela.com" : "Tarteela — tarteela.com",
-              text: cfg.isAr ? "من موقع ترتيلا: https://tarteela.com" : "From Tarteela: https://tarteela.com"
+              title: copy.title,
+              text: copy.text
             }).then(function () { resolve("shared"); }).catch(function () { resolve("cancelled"); });
           } else {
             var url = URL.createObjectURL(blob);
