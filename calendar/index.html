@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقويم الهجري والميلادي — ترتيلا | Hijri &amp; Gregorian Calendar — Tarteela</title>
+    <meta name="description" content="التقويم الهجري والميلادي بتقويم أم القرى الرسمي، مع محوّل التاريخ الفوري بين الهجري والميلادي، الأيام البيض، المناسبات الإسلامية، ومواقيت الصلاة لكل يوم من ترتيلا.">
+    <meta name="theme-color" content="#091F3F">
+    <link rel="canonical" href="https://tarteela.com/calendar/">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:title" content="التقويم الهجري والميلادي — ترتيلا">
+    <meta property="og:description" content="تقويم أم القرى الرسمي مع محوّل التاريخ الهجري والميلادي والأيام البيض والمناسبات الإسلامية.">
+    <meta property="og:image" content="https://tarteela.com/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #FBF6E9;
+            --paper-elevated: #FFFDF8;
+            --paper-on-navy: #FAF4E8;
+            --ink: #2D3436;
+            --muted: #6B7280;
+            --accent: #0F3460;
+            --accent-soft: #E6ECF5;
+            --navy: #091F3F;
+            --navy-deep: #071832;
+            --gold: #B8860B;
+            --gold-soft: #F3E6C3;
+            --icon-gold: #F9CD81;
+            --success: #1A7F5A;
+            --success-soft: #E5F3EC;
+            --brown: #6B4A1A;
+            --border: #E3DDD0;
+            --shadow-sm: 0 2px 10px rgba(9, 31, 63, 0.05);
+            --shadow-md: 0 10px 30px rgba(9, 31, 63, 0.08);
+            --max-w: 1160px;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { background: var(--navy); scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans', -apple-system, sans-serif;
+            background: var(--paper); color: var(--ink); line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.en { font-family: 'IBM Plex Sans', 'Cairo', -apple-system, sans-serif; direction: ltr; }
+        [data-lang-en] { display: none; }
+        body.en [data-lang-ar] { display: none; }
+        body.en [data-lang-en] { display: block; }
+        span[data-lang-en], a[data-lang-en] { display: none; }
+        body.en span[data-lang-en], body.en a[data-lang-en] { display: inline; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Nav */
+        .site-nav {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(9, 31, 63, 0.92); backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(249, 205, 129, 0.16);
+        }
+        .site-nav__inner {
+            max-width: var(--max-w); margin: 0 auto; padding: 11px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        }
+        .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--paper-on-navy); font-weight: 700; font-size: 1.15rem; }
+        .brand__icon { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(249, 205, 129, 0.32); object-fit: cover; }
+        .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+        .nav-links a { color: rgba(250, 244, 232, 0.8); font-size: 0.9rem; font-weight: 500; transition: color 0.15s; }
+        .nav-links a:hover, .nav-links a.is-current { color: var(--icon-gold); font-weight: 700; }
+        .lang-toggle {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(250, 244, 232, 0.22);
+            border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.84rem;
+            font-weight: 600; color: var(--paper-on-navy); cursor: pointer;
+        }
+        .lang-toggle:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(249, 205, 129, 0.48); }
+
+        .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .cal-hero {
+            position: relative;
+            background:
+                radial-gradient(ellipse 68% 58% at 50% 20%, rgba(249, 205, 129, 0.14) 0%, rgba(15, 52, 96, 0.35) 50%, transparent 80%),
+                linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 58%, var(--accent) 100%);
+            color: var(--paper-on-navy);
+            padding: 36px 24px 66px;
+        }
+        .cal-hero::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 34px;
+            background: var(--paper); border-radius: 34px 34px 0 0;
+        }
+        .cal-hero__inner {
+            position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+        }
+        .cal-hero__kicker {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--icon-gold);
+            background: rgba(249, 205, 129, 0.12); border: 1px solid rgba(249, 205, 129, 0.28);
+            padding: 4px 13px; border-radius: 999px; margin-bottom: 10px;
+        }
+        .cal-hero__hijri {
+            font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; color: var(--icon-gold); line-height: 1.25;
+        }
+        .cal-hero__greg { font-size: 1.02rem; color: rgba(250, 244, 232, 0.84); margin-top: 4px; }
+        .next-occ-card {
+            background: rgba(7, 24, 50, 0.56); border: 1px solid rgba(249, 205, 129, 0.3);
+            border-radius: 18px; padding: 16px 22px; min-width: 260px;
+            backdrop-filter: blur(10px);
+        }
+        .next-occ-card__lbl { font-size: 0.78rem; color: rgba(250, 244, 232, 0.72); }
+        .next-occ-card__name { font-size: 1.2rem; font-weight: 800; color: var(--icon-gold); margin: 2px 0; }
+        .next-occ-card__meta { font-size: 0.86rem; color: var(--paper-on-navy); }
+
+        /* Main Layout */
+        .main-sec { padding: 10px 0 56px; }
+        .cal-grid-layout {
+            display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.78fr);
+            gap: 20px; align-items: start; margin-bottom: 28px;
+        }
+
+        /* Calendar Card */
+        .cal-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 22px; padding: 22px; box-shadow: var(--shadow-sm);
+        }
+        .cal-toolbar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 10px; margin-bottom: 16px;
+        }
+        .cal-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .cal-title-block { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .cal-select {
+            padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--paper); color: var(--accent); font-family: inherit;
+            font-size: 0.92rem; font-weight: 700; cursor: pointer;
+        }
+        .cal-btn {
+            border: 1px solid var(--border); background: var(--paper); color: var(--accent);
+            font-family: inherit; font-size: 0.84rem; font-weight: 700;
+            padding: 7px 12px; border-radius: 10px; cursor: pointer; transition: all 0.15s;
+        }
+        .cal-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+        .seg-pills {
+            display: inline-flex; background: var(--paper); border: 1px solid var(--border);
+            border-radius: 999px; padding: 2px;
+        }
+        .seg-btn {
+            border: none; background: transparent; color: var(--muted);
+            font-family: inherit; font-size: 0.8rem; font-weight: 700;
+            padding: 5px 12px; border-radius: 999px; cursor: pointer;
+        }
+        .seg-btn.is-active { background: var(--accent); color: var(--paper-on-navy); }
+
+        .cal-subbar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+            font-size: 0.84rem; color: var(--muted);
+        }
+        .adj-wrap { display: inline-flex; align-items: center; gap: 6px; }
+        .adj-wrap label { font-weight: 700; color: var(--brown); font-size: 0.8rem; }
+        .adj-sel {
+            padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--paper); font-family: inherit; font-size: 0.8rem; font-weight: 700; color: var(--ink);
+        }
+
+        /* Calendar Grid Cells */
+        .weekdays-row {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px;
+        }
+        .weekday-lbl {
+            text-align: center; font-size: 0.8rem; font-weight: 800; color: var(--accent);
+            padding: 6px 2px; border-radius: 8px; background: var(--accent-soft);
+        }
+        .weekday-lbl.is-fri { background: var(--gold-soft); color: var(--brown); }
+
+        .days-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+        }
+        .day-cell {
+            position: relative;
+            min-height: 76px;
+            padding: 8px 6px 6px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            background: var(--paper);
+            cursor: pointer;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: all 0.14s ease;
+            text-align: center;
+        }
+        .day-cell:hover { border-color: var(--accent); background: #FFFDF8; transform: translateY(-1px); }
+        .day-cell.is-pad { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+        .day-cell.is-fri { background: rgba(243, 230, 195, 0.34); }
+        .day-cell.is-white { border-color: rgba(26, 127, 90, 0.38); }
+        .day-cell.is-occ { border-color: rgba(184, 134, 11, 0.55); background: #FFFBF0; }
+        .day-cell.is-newmoon {
+            background: linear-gradient(155deg, #F1F5FB 0%, #E6ECF5 100%);
+            border-color: rgba(15, 52, 96, 0.55);
+            box-shadow: inset 0 0 0 1px rgba(184, 134, 11, 0.25);
+        }
+        .day-cell.is-newmoon .day-cell__main { color: var(--accent); }
+        .day-cell.is-today {
+            background: linear-gradient(155deg, var(--navy-deep), var(--accent));
+            border-color: var(--gold); color: var(--paper-on-navy);
+            box-shadow: 0 6px 18px rgba(9, 31, 63, 0.22);
+        }
+        .day-cell.is-selected {
+            outline: 2.5px solid var(--gold); outline-offset: 1px;
+        }
+        .day-cell__main { font-size: 1.18rem; font-weight: 800; line-height: 1.2; color: var(--ink); }
+        .day-cell.is-today .day-cell__main { color: var(--icon-gold); }
+        .day-cell__alt { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+        .day-cell.is-today .day-cell__alt { color: rgba(250, 244, 232, 0.8); }
+        .day-cell__dots { display: flex; justify-content: center; align-items: center; gap: 3px; margin-top: 4px; min-height: 9px; }
+        .dot-white { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+        .dot-occ { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+        .dot-newmoon {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--navy); border: 1.5px solid var(--gold);
+        }
+        .day-cell.is-today .dot-occ { background: var(--icon-gold); }
+        .day-cell.is-today .dot-newmoon { background: var(--icon-gold); border-color: #FFFDF8; }
+
+        .cal-legend {
+            display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; padding-top: 12px;
+            border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted);
+        }
+        .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+        .legend-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+        /* Day Details Side Panel */
+        .day-panel {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 22px; padding: 22px; box-shadow: var(--shadow-sm);
+        }
+        .day-panel__wd { font-size: 0.84rem; font-weight: 700; color: var(--gold); }
+        .day-panel__hijri { font-size: 1.45rem; font-weight: 800; color: var(--accent); line-height: 1.3; margin-top: 2px; }
+        .day-panel__greg { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; }
+        .day-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .day-badge {
+            font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+        }
+        .day-badge--occ { background: var(--gold-soft); color: var(--brown); }
+        .day-badge--white { background: var(--success-soft); color: var(--success); }
+        .day-badge--today { background: var(--accent); color: var(--paper-on-navy); }
+
+        .mini-pt-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 12px; border-top: 1px solid var(--border); margin-bottom: 10px;
+            font-size: 0.84rem; font-weight: 700; color: var(--accent);
+        }
+        .mini-pt-head a { color: var(--gold); font-size: 0.78rem; }
+        .mini-pt-list { display: flex; flex-direction: column; gap: 6px; }
+        .mini-pt-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 7px 12px; border-radius: 10px; background: var(--paper);
+            border: 1px solid var(--border); font-size: 0.9rem;
+        }
+        .mini-pt-row span:first-child { font-weight: 700; color: var(--accent); }
+        .mini-pt-row span:last-child { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+        /* Lunar Day Box & Special Conjunction Day Highlight */
+        .moon-box {
+            margin-top: 14px; padding: 14px; border-radius: 15px;
+            background: var(--paper); border: 1px solid var(--border);
+        }
+        .moon-box__head {
+            display: flex; align-items: center; gap: 11px; margin-bottom: 10px;
+        }
+        .moon-box__phase { font-weight: 800; color: var(--accent); font-size: 0.94rem; line-height: 1.3; }
+        .moon-box__illum { font-size: 0.78rem; color: var(--muted); }
+        .moon-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+        }
+        .moon-stat {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 10px; padding: 7px 10px; text-align: center;
+        }
+        .moon-stat__lbl { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+        .moon-stat__val { display: block; font-size: 0.92rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+        /* Special Conjunction (New Moon Birth) Card inside Day Panel */
+        .moon-birth-box {
+            margin-top: 14px; padding: 16px; border-radius: 16px;
+            background: linear-gradient(155deg, var(--navy-deep) 0%, var(--accent) 100%);
+            border: 1.5px solid rgba(249, 205, 129, 0.55);
+            color: var(--paper-on-navy);
+            box-shadow: 0 10px 26px rgba(7, 24, 50, 0.2);
+        }
+        .moon-birth-box__kicker {
+            display: inline-block; font-size: 0.72rem; font-weight: 700;
+            color: var(--navy-deep); background: linear-gradient(135deg, #F9CD81, #D9A438);
+            padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;
+        }
+        .moon-birth-box__title {
+            font-size: 1.04rem; font-weight: 800; color: var(--icon-gold); margin-bottom: 10px;
+        }
+        .moon-birth-box .moon-stat {
+            background: rgba(7, 24, 50, 0.45); border-color: rgba(249, 205, 129, 0.24);
+        }
+        .moon-birth-box .moon-stat__lbl { color: rgba(250, 244, 232, 0.72); }
+        .moon-birth-box .moon-stat__val { color: var(--paper-on-navy); }
+        .moon-birth-box__lag {
+            margin-top: 10px; padding: 8px 11px; border-radius: 10px;
+            background: rgba(249, 205, 129, 0.14); border: 1px solid rgba(249, 205, 129, 0.3);
+            font-size: 0.82rem; font-weight: 700; color: var(--icon-gold); text-align: center;
+        }
+
+        /* Annual New Moons Table */
+        .nm-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 22px; padding: 24px 22px; box-shadow: var(--shadow-sm);
+            margin-bottom: 28px;
+        }
+        .nm-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 16px;
+        }
+        .nm-head h2 { font-size: 1.22rem; font-weight: 800; color: var(--accent); margin-bottom: 3px; }
+        .nm-head__sub { font-size: 0.86rem; color: var(--muted); }
+        .nm-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nm-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+        table.nm-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 720px; }
+        table.nm-table thead th {
+            background: var(--navy); color: var(--icon-gold);
+            padding: 11px 10px; font-weight: 700; text-align: center; white-space: nowrap;
+        }
+        table.nm-table tbody td {
+            padding: 10px 9px; text-align: center; border-bottom: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+        }
+        table.nm-table tbody tr:last-child td { border-bottom: none; }
+        table.nm-table tbody tr:nth-child(even) { background: rgba(251, 246, 233, 0.55); }
+        table.nm-table tbody tr.is-key-month { background: rgba(243, 230, 195, 0.36); }
+        table.nm-table tbody tr { cursor: pointer; transition: background 0.14s; }
+        table.nm-table tbody tr:hover { background: var(--accent-soft); }
+        .nm-month-cell { text-align: start !important; font-weight: 800; color: var(--accent); white-space: nowrap; }
+        .nm-star { color: var(--gold); margin-inline-start: 4px; }
+        .nm-birth-time { font-weight: 800; color: var(--navy); }
+        .nm-birth-date { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+        .lag-pill {
+            display: inline-block; padding: 3px 9px; border-radius: 999px;
+            font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+        }
+        .lag-pill--pos { background: var(--success-soft); color: var(--success); }
+        .lag-pill--neg { background: var(--gold-soft); color: var(--brown); }
+        .nm-note {
+            margin-top: 12px; font-size: 0.8rem; color: var(--muted);
+            background: var(--paper); border: 1px solid var(--border);
+            border-radius: 10px; padding: 9px 13px;
+        }
+
+        /* Lower Section: Converter + Upcoming Occasions */
+        .lower-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px;
+        }
+        .card-box {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 22px; padding: 24px; box-shadow: var(--shadow-sm);
+        }
+        .card-box h2 { font-size: 1.18rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+        .card-box__sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+
+        .conv-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+        .conv-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        .conv-fields--single { grid-template-columns: 1fr; }
+        .conv-input {
+            width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--paper); color: var(--ink); font-family: inherit; font-size: 0.92rem; font-weight: 700;
+        }
+        .conv-result {
+            background: linear-gradient(135deg, #FFFDF7, #FAF1DA);
+            border: 1px solid rgba(184, 134, 11, 0.35); border-radius: 14px;
+            padding: 16px; text-align: center;
+        }
+        .conv-result__wd { font-size: 0.84rem; color: var(--brown); font-weight: 700; }
+        .conv-result__main { font-size: 1.35rem; font-weight: 800; color: var(--accent); margin: 4px 0; }
+        .conv-result__jump {
+            margin-top: 8px; border: none; background: var(--accent); color: var(--paper-on-navy);
+            font-family: inherit; font-size: 0.8rem; font-weight: 700;
+            padding: 6px 14px; border-radius: 999px; cursor: pointer;
+        }
+
+        .occ-list { display: flex; flex-direction: column; gap: 8px; }
+        .occ-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--paper); cursor: pointer; transition: all 0.15s;
+        }
+        .occ-item:hover { border-color: var(--gold); background: #FFFDF5; }
+        .occ-item__name { font-weight: 800; color: var(--accent); font-size: 0.94rem; }
+        .occ-item__dates { font-size: 0.78rem; color: var(--muted); }
+        .occ-item__days {
+            font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+            background: var(--accent-soft); color: var(--accent);
+            padding: 3px 10px; border-radius: 999px;
+        }
+
+        .site-footer {
+            background: var(--navy-deep); color: rgba(250, 244, 232, 0.72);
+            padding: 28px 24px; text-align: center; font-size: 0.86rem;
+            border-top: 1px solid rgba(249, 205, 129, 0.14);
+        }
+        .site-footer a { color: var(--icon-gold); }
+
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .cal-grid-layout, .lower-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            .day-cell { min-height: 62px; padding: 6px 3px 4px; }
+            .day-cell__main { font-size: 1rem; }
+            .day-cell__alt { font-size: 0.65rem; }
+            .cal-card { padding: 14px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="site-nav__inner">
+            <a class="brand" href="/">
+                <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="34" height="34">
+                <span data-lang-ar>ترتيلا</span>
+                <span data-lang-en>Tarteela</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span></a></li>
+                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span></a></li>
+                <li><a href="/prayer-times/"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span></a></li>
+                <li><a href="/calendar/" class="is-current"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span></a></li>
+                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span></a></li>
+                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span></a></li>
+            </ul>
+            <button class="lang-toggle" id="lang-btn" type="button">
+                <span data-lang-ar>English</span>
+                <span data-lang-en>عربي</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="cal-hero">
+        <div class="cal-hero__inner">
+            <div>
+                <span class="cal-hero__kicker">
+                    <span data-lang-ar>تقويم أم القرى الرسمي · هجري وميلادي</span>
+                    <span data-lang-en>Official Umm Al-Qura · Hijri &amp; Gregorian Calendar</span>
+                </span>
+                <h1 class="cal-hero__hijri" id="hero-hijri">—</h1>
+                <div class="cal-hero__greg" id="hero-greg">—</div>
+            </div>
+
+            <div class="next-occ-card" id="next-occ-card">
+                <div class="next-occ-card__lbl"><span data-lang-ar>المناسبة القادمة</span><span data-lang-en>Upcoming Occasion</span></div>
+                <div class="next-occ-card__name" id="next-occ-name">—</div>
+                <div class="next-occ-card__meta" id="next-occ-meta">—</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-sec">
+        <div class="wrap">
+            <div class="cal-grid-layout">
+                <!-- Interactive Dual Calendar -->
+                <section class="cal-card">
+                    <div class="cal-toolbar">
+                        <div class="cal-nav">
+                            <button class="cal-btn" id="btn-prev-m" type="button">‹</button>
+                            <div class="cal-title-block">
+                                <select class="cal-select" id="sel-month"></select>
+                                <select class="cal-select" id="sel-year"></select>
+                            </div>
+                            <button class="cal-btn" id="btn-next-m" type="button">›</button>
+                            <button class="cal-btn" id="btn-today" type="button"><span data-lang-ar>اليوم</span><span data-lang-en>Today</span></button>
+                        </div>
+
+                        <div class="seg-pills" id="seg-mode">
+                            <button class="seg-btn is-active" data-val="hijri" type="button"><span data-lang-ar>الشهر الهجري</span><span data-lang-en>Hijri Month</span></button>
+                            <button class="seg-btn" data-val="greg" type="button"><span data-lang-ar>الشهر الميلادي</span><span data-lang-en>Gregorian</span></button>
+                        </div>
+                    </div>
+
+                    <div class="cal-subbar">
+                        <span id="cal-span-range">—</span>
+                        <div class="adj-wrap">
+                            <label for="sel-adj"><span data-lang-ar>ضبط الهلال:</span><span data-lang-en>Hijri offset:</span></label>
+                            <select class="adj-sel" id="sel-adj">
+                                <option value="-2">-2</option>
+                                <option value="-1">-1</option>
+                                <option value="0" selected>0</option>
+                                <option value="1">+1</option>
+                                <option value="2">+2</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="weekdays-row" id="weekdays-row"></div>
+                    <div class="days-grid" id="days-grid"></div>
+
+                    <div class="cal-legend">
+                        <span class="legend-item"><span class="legend-swatch" style="background:#091F3F"></span><span data-lang-ar>اليوم</span><span data-lang-en>Today</span></span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#091F3F;border:2px solid #B8860B"></span><span data-lang-ar>يوم ولادة القمر (الاقتران)</span><span data-lang-en>New Moon (Conjunction)</span></span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#1A7F5A"></span><span data-lang-ar>الأيام البيض (١٣، ١٤، ١٥)</span><span data-lang-en>White Days (13, 14, 15)</span></span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#B8860B"></span><span data-lang-ar>مناسبة إسلامية</span><span data-lang-en>Islamic Occasion</span></span>
+                    </div>
+                </section>
+
+                <!-- Selected Day Inspector + Prayer Times -->
+                <aside class="day-panel" id="day-panel"></aside>
+            </div>
+
+            <!-- Date Converter & Upcoming Occasions -->
+            <div class="lower-grid">
+                <section class="card-box">
+                    <h2><span data-lang-ar>محوّل التاريخ الفوري</span><span data-lang-en>Instant Date Converter</span></h2>
+                    <p class="card-box__sub" data-lang-ar>حوّل أي تاريخ بدقة بين تقويم أم القرى الهجري والتقويم الميلادي.</p>
+                    <p class="card-box__sub" data-lang-en>Convert any date accurately between the Umm Al-Qura Hijri and Gregorian calendars.</p>
+
+                    <div class="conv-tabs">
+                        <div class="seg-pills" id="seg-conv">
+                            <button class="seg-btn is-active" data-val="h2g" type="button"><span data-lang-ar>هجري ← ميلادي</span><span data-lang-en>Hijri → Gregorian</span></button>
+                            <button class="seg-btn" data-val="g2h" type="button"><span data-lang-ar>ميلادي ← هجري</span><span data-lang-en>Gregorian → Hijri</span></button>
+                        </div>
+                    </div>
+
+                    <div id="conv-h2g-fields" class="conv-fields">
+                        <select class="conv-input" id="conv-hd"></select>
+                        <select class="conv-input" id="conv-hm"></select>
+                        <select class="conv-input" id="conv-hy"></select>
+                    </div>
+                    <div id="conv-g2h-fields" class="conv-fields conv-fields--single" style="display:none">
+                        <input class="conv-input" id="conv-gdate" type="date">
+                    </div>
+
+                    <div class="conv-result">
+                        <div class="conv-result__wd" id="conv-wd">—</div>
+                        <div class="conv-result__main" id="conv-out">—</div>
+                        <button class="conv-result__jump" id="conv-jump" type="button">
+                            <span data-lang-ar>اعرض في التقويم</span>
+                            <span data-lang-en>Show on Calendar</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="card-box">
+                    <h2><span data-lang-ar>المناسبات الإسلامية القادمة</span><span data-lang-en>Upcoming Islamic Occasions</span></h2>
+                    <p class="card-box__sub" data-lang-ar>اضغط على أي مناسبة للانتقال إليها مباشرةً في التقويم.</p>
+                    <p class="card-box__sub" data-lang-en>Click any occasion to jump straight to its date on the calendar.</p>
+                    <div class="occ-list" id="occ-list"></div>
+                </section>
+            </div>
+
+            <!-- Annual New Moon Births, Moonrise, Sunset & Moonset Table -->
+            <section class="nm-card" id="new-moons">
+                <div class="nm-head">
+                    <div>
+                        <h2 id="nm-title"><span data-lang-ar>جدول ولادات الأهلة ومواقيت الشروق والغروب</span><span data-lang-en>Annual New Moon Births, Moonrise &amp; Moonset</span></h2>
+                        <div class="nm-head__sub" id="nm-sub">—</div>
+                    </div>
+                    <div class="nm-controls">
+                        <select class="cal-select" id="sel-nm-year" aria-label="Hijri year"></select>
+                        <a class="cal-btn" href="/prayer-times/"><span data-lang-ar>تغيير المدينة</span><span data-lang-en>Change City</span></a>
+                    </div>
+                </div>
+                <div class="nm-table-wrap">
+                    <table class="nm-table">
+                        <thead>
+                            <tr>
+                                <th><span data-lang-ar>هلال شهر</span><span data-lang-en>Upcoming Month</span></th>
+                                <th><span data-lang-ar>ولادة القمر (الاقتران)</span><span data-lang-en>New Moon Birth</span></th>
+                                <th><span data-lang-ar>شروق القمر</span><span data-lang-en>Moonrise</span></th>
+                                <th><span data-lang-ar>غروب الشمس</span><span data-lang-en>Sunset</span></th>
+                                <th><span data-lang-ar>غروب القمر</span><span data-lang-en>Moonset</span></th>
+                                <th><span data-lang-ar>مكث الهلال</span><span data-lang-en>Crescent Lag</span></th>
+                                <th><span data-lang-ar>غرة الشهر (أم القرى)</span><span data-lang-en>1st of Month</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="nm-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="nm-note">
+                    <span data-lang-ar>حسابات فلكية دقيقة (وفق معادلات جان ميوس وتوقيت المدينة المختارة) للاسترشاد؛ ويثبت دخول الشهر الشرعي بالرؤية الشرعية المعتمدة في كل بلد. اضغط على أي صف لعرض يوم الولادة على التقويم.</span>
+                    <span data-lang-en>Astronomical calculations (Jean Meeus / SunCalc for the selected city) are provided for guidance; official month start follows local legal moonsighting. Click any row to inspect that conjunction day on the calendar.</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span data-lang-ar>© ٢٠٢٦ <a href="/">ترتيلا</a> — جميع الحقوق محفوظة · <a href="/privacy-policy.html">سياسة الخصوصية</a></span>
+        <span data-lang-en>© 2026 <a href="/">Tarteela</a> — All rights reserved · <a href="/privacy-policy.html">Privacy Policy</a></span>
+    </footer>
+
+    <script src="/assets/js/adhan.umd.min.js"></script>
+    <script src="/assets/js/suncalc.js"></script>
+    <script src="/assets/js/islamic-core.js"></script>
+    <script>
+    (function () {
+      "use strict";
+      var T = window.TarteelaIslamic;
+      var prefs = T.loadPrefs();
+      var isAr = true;
+      var calMode = "hijri"; // "hijri" | "greg"
+      var convMode = "h2g";  // "h2g" | "g2h"
+
+      var today = T.getCityToday(prefs.city.tz);
+      var selDate = { y: today.y, m: today.m, d: today.d };
+      var viewHy = 1448, viewHm = 1, viewGy = today.y, viewGm = today.m;
+      var nmYear = 1448;
+      var lastConvTarget = { y: today.y, m: today.m, d: today.d };
+
+      function syncToToday() {
+        today = T.getCityToday(prefs.city.tz);
+        var h = T.gregorianToHijri(today.y, today.m, today.d, prefs.hijriAdj);
+        viewHy = h.hy; viewHm = h.hm;
+        nmYear = h.hy;
+        viewGy = today.y; viewGm = today.m;
+        selDate = { y: today.y, m: today.m, d: today.d };
+      }
+
+      function computeUpcomingOccasions() {
+        var todayUtc = Date.UTC(today.y, today.m - 1, today.d, 12);
+        var tdH = T.gregorianToHijri(today.y, today.m, today.d, prefs.hijriAdj);
+        var keys = [
+          [1, 1], [1, 10], [9, 1], [9, 27], [10, 1], [12, 9], [12, 10]
+        ];
+        var out = [];
+        [tdH.hy, tdH.hy + 1].forEach(function (hy) {
+          keys.forEach(function (pair) {
+            var occ = T.getIslamicOccasion(pair[0], pair[1]);
+            if (!occ) return;
+            var g = T.hijriToGregorian(hy, pair[0], pair[1], prefs.hijriAdj);
+            var diff = Math.round((Date.UTC(g.y, g.m - 1, g.d, 12) - todayUtc) / 86400000);
+            if (diff >= 0) {
+              out.push({ occ: occ, hy: hy, hm: pair[0], hd: pair[1], g: g, diff: diff });
+            }
+          });
+        });
+        out.sort(function (a, b) { return a.diff - b.diff; });
+        return out.slice(0, 6);
+      }
+
+      function renderHeroAndOccasions() {
+        var tdH = T.gregorianToHijri(today.y, today.m, today.d, prefs.hijriAdj);
+        var wd = T.getWeekday(today.y, today.m, today.d);
+        document.getElementById("hero-hijri").textContent = (isAr ? T.WEEKDAYS_AR[wd] : T.WEEKDAYS_EN[wd]) + "، " + T.formatHijriDate(tdH, isAr);
+        document.getElementById("hero-greg").textContent = T.formatGregorianDate(today.y, today.m, today.d, isAr);
+
+        var list = computeUpcomingOccasions();
+        if (list.length) {
+          var first = list[0];
+          document.getElementById("next-occ-name").textContent = isAr ? first.occ.ar : first.occ.en;
+          var daysTxt = first.diff === 0
+            ? (isAr ? "اليوم" : "Today")
+            : (isAr ? "بقي " + T.toArDigits(first.diff) + " يوماً" : "In " + first.diff + " days");
+          document.getElementById("next-occ-meta").textContent = daysTxt + " · " + T.formatGregorianDate(first.g.y, first.g.m, first.g.d, isAr);
+        }
+
+        var occWrap = document.getElementById("occ-list");
+        occWrap.innerHTML = list.map(function (it, idx) {
+          var daysLbl = it.diff === 0
+            ? (isAr ? "اليوم" : "Today")
+            : (isAr ? "بعد " + T.toArDigits(it.diff) + " يوم" : "In " + it.diff + "d");
+          return '<div class="occ-item" data-idx="' + idx + '">'
+            + '<div>'
+            + '<div class="occ-item__name">' + (isAr ? it.occ.ar : it.occ.en) + '</div>'
+            + '<div class="occ-item__dates">' + T.formatHijriDate({ hy: it.hy, hm: it.hm, hd: it.hd }, isAr) + ' · ' + T.formatGregorianDate(it.g.y, it.g.m, it.g.d, isAr) + '</div>'
+            + '</div>'
+            + '<span class="occ-item__days">' + daysLbl + '</span>'
+            + '</div>';
+        }).join("");
+
+        occWrap.querySelectorAll(".occ-item").forEach(function (el) {
+          el.addEventListener("click", function () {
+            var it = list[Number(el.dataset.idx)];
+            jumpToGregorian(it.g.y, it.g.m, it.g.d);
+          });
+        });
+      }
+
+      function populateMonthYearSelectors() {
+        var sm = document.getElementById("sel-month");
+        var sy = document.getElementById("sel-year");
+        if (calMode === "hijri") {
+          var months = isAr ? T.HIJRI_MONTHS_AR : T.HIJRI_MONTHS_EN;
+          sm.innerHTML = months.map(function (name, i) {
+            return '<option value="' + (i + 1) + '">' + T.fmtNum(i + 1, isAr) + ' — ' + name + '</option>';
+          }).join("");
+          sm.value = String(viewHm);
+          var yHtml = "";
+          for (var y = 1380; y <= 1495; y++) {
+            yHtml += '<option value="' + y + '">' + T.fmtNum(y, isAr) + (isAr ? " هـ" : " AH") + '</option>';
+          }
+          sy.innerHTML = yHtml;
+          sy.value = String(viewHy);
+        } else {
+          var gmonths = isAr ? T.GREG_MONTHS_AR : T.GREG_MONTHS_EN;
+          sm.innerHTML = gmonths.map(function (name, i) {
+            return '<option value="' + (i + 1) + '">' + name + '</option>';
+          }).join("");
+          sm.value = String(viewGm);
+          var gyHtml = "";
+          for (var gy = 1960; gy <= 2070; gy++) {
+            gyHtml += '<option value="' + gy + '">' + T.fmtNum(gy, isAr) + (isAr ? " م" : "") + '</option>';
+          }
+          sy.innerHTML = gyHtml;
+          sy.value = String(viewGy);
+        }
+        document.getElementById("sel-adj").value = String(prefs.hijriAdj);
+      }
+
+      function renderCalendarGrid() {
+        populateMonthYearSelectors();
+        var wdNames = isAr ? T.WEEKDAYS_AR_SHORT : T.WEEKDAYS_EN_SHORT;
+        document.getElementById("weekdays-row").innerHTML = wdNames.map(function (w, i) {
+          return '<div class="weekday-lbl' + (i === 5 ? ' is-fri' : '') + '">' + w + '</div>';
+        }).join("");
+
+        var cells = [];
+        var firstWd = 0;
+
+        if (calMode === "hijri") {
+          var len = T.hijriMonthLength(viewHy, viewHm, prefs.hijriAdj);
+          var firstG = T.hijriToGregorian(viewHy, viewHm, 1, prefs.hijriAdj);
+          var lastG = T.hijriToGregorian(viewHy, viewHm, len, prefs.hijriAdj);
+          firstWd = T.getWeekday(firstG.y, firstG.m, firstG.d);
+          document.getElementById("cal-span-range").textContent =
+            T.formatGregorianDate(firstG.y, firstG.m, firstG.d, isAr) + " — " + T.formatGregorianDate(lastG.y, lastG.m, lastG.d, isAr);
+
+          for (var hd = 1; hd <= len; hd++) {
+            var g = T.hijriToGregorian(viewHy, viewHm, hd, prefs.hijriAdj);
+            cells.push({ y: g.y, m: g.m, d: g.d, hy: viewHy, hm: viewHm, hd: hd, main: hd, alt: g.d + " " + (isAr ? T.GREG_MONTHS_AR[g.m - 1] : T.GREG_MONTHS_EN[g.m - 1].slice(0, 3)) });
+          }
+        } else {
+          var glen = T.gregorianMonthLength(viewGy, viewGm);
+          firstWd = T.getWeekday(viewGy, viewGm, 1);
+          var firstH = T.gregorianToHijri(viewGy, viewGm, 1, prefs.hijriAdj);
+          var lastH = T.gregorianToHijri(viewGy, viewGm, glen, prefs.hijriAdj);
+          document.getElementById("cal-span-range").textContent =
+            T.formatHijriDate(firstH, isAr) + " — " + T.formatHijriDate(lastH, isAr);
+
+          for (var gd = 1; gd <= glen; gd++) {
+            var h = T.gregorianToHijri(viewGy, viewGm, gd, prefs.hijriAdj);
+            cells.push({ y: viewGy, m: viewGm, d: gd, hy: h.hy, hm: h.hm, hd: h.hd, main: gd, alt: T.fmtNum(h.hd, isAr) + " " + (isAr ? T.HIJRI_MONTHS_AR[h.hm - 1] : T.HIJRI_MONTHS_EN[h.hm - 1].slice(0, 4)) });
+          }
+        }
+
+        var html = "";
+        for (var p = 0; p < firstWd; p++) html += '<div class="day-cell is-pad"></div>';
+
+        cells.forEach(function (c) {
+          var wd = T.getWeekday(c.y, c.m, c.d);
+          var isToday = (c.y === today.y && c.m === today.m && c.d === today.d);
+          var isSel = (c.y === selDate.y && c.m === selDate.m && c.d === selDate.d);
+          var occ = T.getIslamicOccasion(c.hm, c.hd);
+          var white = T.isWhiteDay(c.hm, c.hd);
+          var conj = T.getConjunctionOnLocalDate(prefs.city, c.y, c.m, c.d, prefs.hijriAdj, prefs.method, prefs.madhab);
+          var cls = "day-cell"
+            + (wd === 5 ? " is-fri" : "")
+            + (white ? " is-white" : "")
+            + (occ ? " is-occ" : "")
+            + (conj ? " is-newmoon" : "")
+            + (isToday ? " is-today" : "")
+            + (isSel ? " is-selected" : "");
+          var nmTitle = conj ? (isAr ? "ولادة هلال " + T.HIJRI_MONTHS_AR[conj.targetHm - 1] : "New Moon: " + T.HIJRI_MONTHS_EN[conj.targetHm - 1]) : "";
+          var dots = (conj ? '<span class="dot-newmoon" title="' + nmTitle + '"></span>' : '')
+                   + (white ? '<span class="dot-white" title="الأيام البيض"></span>' : '')
+                   + (occ ? '<span class="dot-occ" title="' + (isAr ? occ.ar : occ.en) + '"></span>' : '');
+          html += '<button type="button" class="' + cls + '" data-y="' + c.y + '" data-m="' + c.m + '" data-d="' + c.d + '">'
+            + '<span class="day-cell__main">' + T.fmtNum(c.main, isAr) + '</span>'
+            + '<span class="day-cell__alt">' + (calMode === "hijri" ? T.fmtNum(c.alt, isAr) : c.alt) + '</span>'
+            + '<span class="day-cell__dots">' + dots + '</span>'
+            + '</button>';
+        });
+
+        var grid = document.getElementById("days-grid");
+        grid.innerHTML = html;
+        grid.querySelectorAll(".day-cell:not(.is-pad)").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selDate = { y: Number(btn.dataset.y), m: Number(btn.dataset.m), d: Number(btn.dataset.d) };
+            renderCalendarGrid();
+            renderDayPanel();
+          });
+        });
+      }
+
+      function renderDayPanel() {
+        var panel = document.getElementById("day-panel");
+        var h = T.gregorianToHijri(selDate.y, selDate.m, selDate.d, prefs.hijriAdj);
+        var wd = T.getWeekday(selDate.y, selDate.m, selDate.d);
+        var isToday = (selDate.y === today.y && selDate.m === today.m && selDate.d === today.d);
+        var occ = T.getIslamicOccasion(h.hm, h.hd);
+        var white = T.isWhiteDay(h.hm, h.hd);
+        var conj = T.getConjunctionOnLocalDate(prefs.city, selDate.y, selDate.m, selDate.d, prefs.hijriAdj, prefs.method, prefs.madhab);
+        var mt = T.getMoonTimesInCity(prefs.city, selDate.y, selDate.m, selDate.d);
+
+        var badges = "";
+        if (isToday) badges += '<span class="day-badge day-badge--today">' + (isAr ? "اليوم" : "Today") + '</span>';
+        if (conj) badges += '<span class="day-badge day-badge--today">' + (isAr ? "يوم ولادة القمر" : "New Moon Day") + '</span>';
+        if (occ) badges += '<span class="day-badge day-badge--occ">' + (isAr ? occ.ar : occ.en) + '</span>';
+        if (white) badges += '<span class="day-badge day-badge--white">' + (isAr ? "من الأيام البيض" : "White Day (Sunnah Fast)") + '</span>';
+
+        var pt = T.computePrayerTimes(prefs.city, selDate.y, selDate.m, selDate.d, prefs.method, prefs.madhab);
+        var pNames = [
+          ["fajr", "الفجر", "Fajr"],
+          ["sunrise", "الشروق", "Sunrise"],
+          ["dhuhr", "الظهر", "Dhuhr"],
+          ["asr", "العصر", "Asr"],
+          ["maghrib", "المغرب", "Maghrib"],
+          ["isha", "العشاء", "Isha"]
+        ];
+
+        var moonSection = "";
+        if (conj) {
+          var targetM = isAr ? T.HIJRI_MONTHS_AR[conj.targetHm - 1] : T.HIJRI_MONTHS_EN[conj.targetHm - 1];
+          moonSection = '<div class="moon-birth-box">'
+            + '<span class="moon-birth-box__kicker">' + (isAr ? "يوم ولادة القمر · تحرّي الهلال" : "New Moon Birth · Crescent Watch") + '</span>'
+            + '<div class="moon-birth-box__title">' + (isAr ? "ولادة هلال " + targetM + " " + T.toArDigits(conj.targetHy) + " هـ" : targetM + " " + conj.targetHy + " AH Conjunction") + '</div>'
+            + '<div class="moon-grid">'
+            + '<div class="moon-stat"><span class="moon-stat__lbl">' + (isAr ? "وقت الولادة" : "Conjunction") + '</span><span class="moon-stat__val">' + T.formatTime(conj.birthDate, prefs.city.tz, isAr, prefs.use24) + '</span></div>'
+            + '<div class="moon-stat"><span class="moon-stat__lbl">' + (isAr ? "غروب الشمس" : "Sunset") + '</span><span class="moon-stat__val">' + T.formatTime(conj.sunset, prefs.city.tz, isAr, prefs.use24) + '</span></div>'
+            + '<div class="moon-stat"><span class="moon-stat__lbl">' + (isAr ? "شروق القمر" : "Moonrise") + '</span><span class="moon-stat__val">' + T.formatTime(conj.moonrise, prefs.city.tz, isAr, prefs.use24) + '</span></div>'
+            + '<div class="moon-stat"><span class="moon-stat__lbl">' + (isAr ? "غروب القمر" : "Moonset") + '</span><span class="moon-stat__val">' + T.formatTime(conj.moonset, prefs.city.tz, isAr, prefs.use24) + '</span></div>'
+            + '</div>'
+            + '<div class="moon-birth-box__lag">' + T.formatLagLabel(conj, isAr) + ' · ' + (isAr ? "عمر الهلال عند الغروب: " : "Age at sunset: ") + T.formatAgeAtSunset(conj.ageAtSunsetMin, isAr) + '</div>'
+            + '</div>';
+        } else {
+          var illumPct = Math.round(mt.fraction * 100);
+          moonSection = '<div class="moon-box">'
+            + '<div class="moon-box__head">'
+            + T.moonPhaseSvg(mt.phase, 36)
+            + '<div>'
+            + '<div class="moon-box__phase">' + (isAr ? mt.phaseLabelAr : mt.phaseLabelEn) + '</div>'
+            + '<div class="moon-box__illum">' + (isAr ? "نسبة الإضاءة: " + T.toArDigits(illumPct) + "٪" : "Illumination: " + illumPct + "%") + '</div>'
+            + '</div></div>'
+            + '<div class="moon-grid">'
+            + '<div class="moon-stat"><span class="moon-stat__lbl">' + (isAr ? "شروق القمر" : "Moonrise") + '</span><span class="moon-stat__val">' + T.formatTime(mt.rise, prefs.city.tz, isAr, prefs.use24) + '</span></div>'
+            + '<div class="moon-stat"><span class="moon-stat__lbl">' + (isAr ? "غروب القمر" : "Moonset") + '</span><span class="moon-stat__val">' + T.formatTime(mt.set, prefs.city.tz, isAr, prefs.use24) + '</span></div>'
+            + '</div></div>';
+        }
+
+        var cityLabel = isAr ? prefs.city.ar : prefs.city.en;
+        panel.innerHTML =
+          '<div class="day-panel__wd">' + (isAr ? T.WEEKDAYS_AR[wd] : T.WEEKDAYS_EN[wd]) + '</div>'
+          + '<div class="day-panel__hijri">' + T.formatHijriDate(h, isAr) + '</div>'
+          + '<div class="day-panel__greg">' + T.formatGregorianDate(selDate.y, selDate.m, selDate.d, isAr) + '</div>'
+          + (badges ? '<div class="day-badges">' + badges + '</div>' : '')
+          + moonSection
+          + '<div class="mini-pt-head" style="margin-top:14px">'
+          + '<span>' + (isAr ? "مواقيت الصلاة — " + cityLabel : "Prayer Times — " + cityLabel) + '</span>'
+          + '<a href="/prayer-times/">' + (isAr ? "تغيير المدينة ←" : "Change city →") + '</a>'
+          + '</div>'
+          + '<div class="mini-pt-list">' + pNames.map(function (p) {
+            return '<div class="mini-pt-row"><span>' + (isAr ? p[1] : p[2]) + '</span><span>'
+              + T.formatTime(pt[p[0]], prefs.city.tz, isAr, prefs.use24) + '</span></div>';
+          }).join("") + '</div>';
+      }
+
+      function renderNewMoonsTable() {
+        var selY = document.getElementById("sel-nm-year");
+        var yHtml = "";
+        for (var y = 1444; y <= 1455; y++) {
+          yHtml += '<option value="' + y + '">' + (isAr ? "سنة " + T.toArDigits(y) + " هـ" : "Year " + y + " AH") + '</option>';
+        }
+        selY.innerHTML = yHtml;
+        selY.value = String(nmYear);
+
+        var cityLabel = isAr ? prefs.city.ar : prefs.city.en;
+        document.getElementById("nm-sub").textContent = isAr
+          ? "بتوقيت " + cityLabel + " — ولادة هلال كل شهر ومواقيت شروق وغروب القمر والشمس يوم الولادة"
+          : "Local times for " + cityLabel + " — exact conjunction, moonrise, sunset, and moonset on birth day";
+
+        var list = T.getNewMoonsForHijriYear(prefs.city, nmYear, prefs.hijriAdj, prefs.method, prefs.madhab);
+        var tbody = document.getElementById("nm-tbody");
+        tbody.innerHTML = list.map(function (r, idx) {
+          var isKey = (r.targetHm === 9 || r.targetHm === 10 || r.targetHm === 12);
+          var mName = isAr ? T.HIJRI_MONTHS_AR[r.targetHm - 1] : T.HIJRI_MONTHS_EN[r.targetHm - 1];
+          var bWd = T.getWeekday(r.birthLocal.y, r.birthLocal.m, r.birthLocal.d);
+          var bDateStr = (isAr ? T.WEEKDAYS_AR_SHORT[bWd] : T.WEEKDAYS_EN_SHORT[bWd]) + " · " + T.formatGregorianDate(r.birthLocal.y, r.birthLocal.m, r.birthLocal.d, isAr);
+          var isPos = (r.ageAtSunsetMin !== null && r.ageAtSunsetMin > 0 && r.lagMin !== null && r.lagMin > 0);
+          return '<tr class="' + (isKey ? 'is-key-month' : '') + '" data-idx="' + idx + '">'
+            + '<td class="nm-month-cell">' + mName + (isKey ? '<span class="nm-star" aria-hidden="true">★</span>' : '') + '</td>'
+            + '<td><span class="nm-birth-time">' + T.formatTime(r.birthDate, prefs.city.tz, isAr, prefs.use24) + '</span><span class="nm-birth-date">' + bDateStr + '</span></td>'
+            + '<td>' + T.formatTime(r.moonrise, prefs.city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(r.sunset, prefs.city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(r.moonset, prefs.city.tz, isAr, prefs.use24) + '</td>'
+            + '<td><span class="lag-pill ' + (isPos ? 'lag-pill--pos' : 'lag-pill--neg') + '">' + T.formatLagLabel(r, isAr) + '</span></td>'
+            + '<td>' + T.formatGregorianDate(r.monthStartGreg.y, r.monthStartGreg.m, r.monthStartGreg.d, isAr) + '</td>'
+            + '</tr>';
+        }).join("");
+
+        tbody.querySelectorAll("tr").forEach(function (tr) {
+          tr.addEventListener("click", function () {
+            var r = list[Number(tr.dataset.idx)];
+            jumpToGregorian(r.birthLocal.y, r.birthLocal.m, r.birthLocal.d);
+          });
+        });
+      }
+
+      // Converter
+      function populateConverterInputs() {
+        var hdSel = document.getElementById("conv-hd");
+        var hmSel = document.getElementById("conv-hm");
+        var hySel = document.getElementById("conv-hy");
+        var curH = T.gregorianToHijri(selDate.y, selDate.m, selDate.d, prefs.hijriAdj);
+        var prevD = hdSel.value || String(curH.hd);
+        var prevM = hmSel.value || String(curH.hm);
+        var prevY = hySel.value || String(curH.hy);
+
+        var dHtml = "";
+        for (var d = 1; d <= 30; d++) dHtml += '<option value="' + d + '">' + T.fmtNum(d, isAr) + '</option>';
+        hdSel.innerHTML = dHtml;
+        hdSel.value = prevD;
+
+        var mNames = isAr ? T.HIJRI_MONTHS_AR : T.HIJRI_MONTHS_EN;
+        hmSel.innerHTML = mNames.map(function (n, i) { return '<option value="' + (i + 1) + '">' + n + '</option>'; }).join("");
+        hmSel.value = prevM;
+
+        var yHtml = "";
+        for (var y = 1360; y <= 1495; y++) yHtml += '<option value="' + y + '">' + T.fmtNum(y, isAr) + '</option>';
+        hySel.innerHTML = yHtml;
+        hySel.value = prevY;
+
+        var gInp = document.getElementById("conv-gdate");
+        if (!gInp.value) {
+          gInp.value = today.y + "-" + (today.m < 10 ? "0" : "") + today.m + "-" + (today.d < 10 ? "0" : "") + today.d;
+        }
+      }
+
+      function updateConverterResult() {
+        if (convMode === "h2g") {
+          var hy = Number(document.getElementById("conv-hy").value);
+          var hm = Number(document.getElementById("conv-hm").value);
+          var maxD = T.hijriMonthLength(hy, hm, prefs.hijriAdj);
+          var hd = Math.min(maxD, Number(document.getElementById("conv-hd").value));
+          var g = T.hijriToGregorian(hy, hm, hd, prefs.hijriAdj);
+          var wd = T.getWeekday(g.y, g.m, g.d);
+          lastConvTarget = g;
+          document.getElementById("conv-wd").textContent = isAr ? T.WEEKDAYS_AR[wd] : T.WEEKDAYS_EN[wd];
+          document.getElementById("conv-out").textContent = T.formatGregorianDate(g.y, g.m, g.d, isAr);
+        } else {
+          var val = document.getElementById("conv-gdate").value;
+          if (!val) return;
+          var parts = val.split("-").map(Number);
+          var h = T.gregorianToHijri(parts[0], parts[1], parts[2], prefs.hijriAdj);
+          var wd2 = T.getWeekday(parts[0], parts[1], parts[2]);
+          lastConvTarget = { y: parts[0], m: parts[1], d: parts[2] };
+          document.getElementById("conv-wd").textContent = isAr ? T.WEEKDAYS_AR[wd2] : T.WEEKDAYS_EN[wd2];
+          document.getElementById("conv-out").textContent = T.formatHijriDate(h, isAr);
+        }
+      }
+
+      function jumpToGregorian(y, m, d) {
+        selDate = { y: y, m: m, d: d };
+        var h = T.gregorianToHijri(y, m, d, prefs.hijriAdj);
+        viewHy = h.hy; viewHm = h.hm;
+        viewGy = y; viewGm = m;
+        renderCalendarGrid();
+        renderDayPanel();
+        window.scrollTo({ top: 180, behavior: "smooth" });
+      }
+
+      function renderAll() {
+        renderHeroAndOccasions();
+        renderCalendarGrid();
+        renderDayPanel();
+        populateConverterInputs();
+        updateConverterResult();
+        renderNewMoonsTable();
+      }
+
+      document.getElementById("sel-nm-year").addEventListener("change", function () {
+        nmYear = Number(this.value);
+        renderNewMoonsTable();
+      });
+
+      // Bindings
+      document.querySelectorAll("#seg-mode .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          calMode = b.dataset.val;
+          document.querySelectorAll("#seg-mode .seg-btn").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+          var h = T.gregorianToHijri(selDate.y, selDate.m, selDate.d, prefs.hijriAdj);
+          viewHy = h.hy; viewHm = h.hm; viewGy = selDate.y; viewGm = selDate.m;
+          renderCalendarGrid();
+        });
+      });
+
+      document.getElementById("sel-month").addEventListener("change", function () {
+        if (calMode === "hijri") viewHm = Number(this.value); else viewGm = Number(this.value);
+        renderCalendarGrid();
+      });
+      document.getElementById("sel-year").addEventListener("change", function () {
+        if (calMode === "hijri") viewHy = Number(this.value); else viewGy = Number(this.value);
+        renderCalendarGrid();
+      });
+      document.getElementById("btn-prev-m").addEventListener("click", function () {
+        if (calMode === "hijri") { viewHm--; if (viewHm < 1) { viewHm = 12; viewHy--; } }
+        else { viewGm--; if (viewGm < 1) { viewGm = 12; viewGy--; } }
+        renderCalendarGrid();
+      });
+      document.getElementById("btn-next-m").addEventListener("click", function () {
+        if (calMode === "hijri") { viewHm++; if (viewHm > 12) { viewHm = 1; viewHy++; } }
+        else { viewGm++; if (viewGm > 12) { viewGm = 1; viewGy++; } }
+        renderCalendarGrid();
+      });
+      document.getElementById("btn-today").addEventListener("click", function () {
+        syncToToday(); renderCalendarGrid(); renderDayPanel();
+      });
+      document.getElementById("sel-adj").addEventListener("change", function () {
+        prefs.hijriAdj = Number(this.value); T.savePrefs(prefs); renderAll();
+      });
+
+      document.querySelectorAll("#seg-conv .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          convMode = b.dataset.val;
+          document.querySelectorAll("#seg-conv .seg-btn").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+          document.getElementById("conv-h2g-fields").style.display = convMode === "h2g" ? "grid" : "none";
+          document.getElementById("conv-g2h-fields").style.display = convMode === "g2h" ? "grid" : "none";
+          updateConverterResult();
+        });
+      });
+      ["conv-hd", "conv-hm", "conv-hy", "conv-gdate"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", updateConverterResult);
+      });
+      document.getElementById("conv-jump").addEventListener("click", function () {
+        jumpToGregorian(lastConvTarget.y, lastConvTarget.m, lastConvTarget.d);
+      });
+
+      syncToToday();
+      var toggleLang = T.initLang(function (ar) {
+        isAr = ar;
+        renderAll();
+      });
+      document.getElementById("lang-btn").addEventListener("click", toggleLang);
+    })();
+    </script>
+</body>
+</html>

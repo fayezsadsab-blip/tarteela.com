@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مواقيت الصلاة — ترتيلا | Prayer Times — Tarteela</title>
+    <meta name="description" content="مواقيت الصلاة الدقيقة حسب تقويم أم القرى والهيئات الإسلامية المعتمدة، مع العدّاد التنازلي للصلاة القادمة وإمساكية الشهر واتجاه القبلة — محلياً وبخصوصية تامة من ترتيلا.">
+    <meta name="theme-color" content="#091F3F">
+    <link rel="canonical" href="https://tarteela.com/prayer-times/">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta property="og:title" content="مواقيت الصلاة — ترتيلا | Prayer Times — Tarteela">
+    <meta property="og:description" content="مواقيت الصلاة الدقيقة والعدّاد التنازلي وإمساكية الشهر حسب تقويم أم القرى.">
+    <meta property="og:image" content="https://tarteela.com/og-image.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #FBF6E9;
+            --paper-elevated: #FFFDF8;
+            --paper-on-navy: #FAF4E8;
+            --ink: #2D3436;
+            --muted: #6B7280;
+            --accent: #0F3460;
+            --accent-soft: #E6ECF5;
+            --navy: #091F3F;
+            --navy-deep: #071832;
+            --gold: #B8860B;
+            --gold-soft: #F3E6C3;
+            --icon-gold: #F9CD81;
+            --success: #1A7F5A;
+            --success-soft: #E5F3EC;
+            --brown: #6B4A1A;
+            --border: #E3DDD0;
+            --shadow-sm: 0 2px 10px rgba(9, 31, 63, 0.05);
+            --shadow-md: 0 10px 30px rgba(9, 31, 63, 0.08);
+            --max-w: 1120px;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { background: var(--navy); scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans', -apple-system, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.en {
+            font-family: 'IBM Plex Sans', 'Cairo', -apple-system, sans-serif;
+            direction: ltr;
+        }
+        [data-lang-en] { display: none; }
+        body.en [data-lang-ar] { display: none; }
+        body.en [data-lang-en] { display: block; }
+        span[data-lang-en], a[data-lang-en] { display: none; }
+        body.en span[data-lang-en], body.en a[data-lang-en] { display: inline; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Sticky Nav */
+        .site-nav {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(9, 31, 63, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(249, 205, 129, 0.16);
+        }
+        .site-nav__inner {
+            max-width: var(--max-w); margin: 0 auto; padding: 11px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            color: var(--paper-on-navy); font-weight: 700; font-size: 1.15rem;
+        }
+        .brand__icon {
+            width: 34px; height: 34px; border-radius: 9px;
+            border: 1px solid rgba(249, 205, 129, 0.32); object-fit: cover;
+        }
+        .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+        .nav-links a { color: rgba(250, 244, 232, 0.8); font-size: 0.9rem; font-weight: 500; transition: color 0.15s; }
+        .nav-links a:hover, .nav-links a.is-current { color: var(--icon-gold); font-weight: 700; }
+        .lang-toggle {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(250, 244, 232, 0.22);
+            border-radius: 999px; padding: 6px 14px;
+            font-family: inherit; font-size: 0.84rem; font-weight: 600;
+            color: var(--paper-on-navy); cursor: pointer;
+        }
+        .lang-toggle:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(249, 205, 129, 0.48); }
+
+        .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+        /* Hero Banner */
+        .pt-hero {
+            position: relative;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 20%, rgba(249, 205, 129, 0.14) 0%, rgba(15, 52, 96, 0.35) 50%, transparent 80%),
+                linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 58%, var(--accent) 100%);
+            color: var(--paper-on-navy);
+            padding: 36px 24px 68px;
+        }
+        .pt-hero::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 34px;
+            background: var(--paper); border-radius: 34px 34px 0 0;
+        }
+        .pt-hero__grid {
+            position: relative; z-index: 2; max-width: var(--max-w); margin: 0 auto;
+            display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center;
+        }
+        .pt-hero__kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.82rem; font-weight: 700; color: var(--icon-gold);
+            background: rgba(249, 205, 129, 0.12); border: 1px solid rgba(249, 205, 129, 0.28);
+            padding: 4px 13px; border-radius: 999px; margin-bottom: 12px;
+        }
+        .pt-hero__city {
+            font-size: clamp(1.85rem, 4vw, 2.65rem); font-weight: 800;
+            color: var(--paper-on-navy); line-height: 1.2; margin-bottom: 8px;
+        }
+        .pt-hero__dates {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+            font-size: 0.98rem; color: rgba(250, 244, 232, 0.86); margin-bottom: 18px;
+        }
+        .pt-hero__hijri { color: var(--icon-gold); font-weight: 700; }
+        .pt-hero__dot { opacity: 0.45; }
+
+        /* City Search & Geolocation */
+        .city-bar {
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;
+        }
+        .city-search { position: relative; flex: 1 1 240px; max-width: 340px; }
+        .city-search input {
+            width: 100%; padding: 10px 38px 10px 14px; border-radius: 12px;
+            border: 1px solid rgba(249, 205, 129, 0.32);
+            background: rgba(7, 24, 50, 0.65); color: var(--paper-on-navy);
+            font-family: inherit; font-size: 0.92rem;
+        }
+        body.en .city-search input { padding: 10px 14px 10px 38px; }
+        .city-search input::placeholder { color: rgba(250, 244, 232, 0.56); }
+        .city-search input:focus { outline: 2px solid rgba(249, 205, 129, 0.5); border-color: var(--icon-gold); }
+        .city-search svg {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            inset-inline-start: 12px; width: 16px; height: 16px; color: var(--icon-gold); pointer-events: none;
+        }
+        .city-dropdown {
+            position: absolute; top: calc(100% + 6px); inset-inline: 0;
+            background: var(--paper-elevated); color: var(--ink);
+            border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: 0 16px 38px rgba(7, 24, 50, 0.32);
+            max-height: 280px; overflow-y: auto; z-index: 40; display: none;
+        }
+        .city-dropdown.is-open { display: block; }
+        .city-opt {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 9px 14px; cursor: pointer; font-size: 0.92rem;
+            border-bottom: 1px solid rgba(227, 221, 208, 0.5);
+        }
+        .city-opt:last-child { border-bottom: none; }
+        .city-opt:hover { background: var(--accent-soft); }
+        .city-opt__name { font-weight: 700; color: var(--accent); }
+        .city-opt__country { font-size: 0.8rem; color: var(--muted); }
+
+        .geo-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 10px 16px; border-radius: 12px;
+            border: 1px solid rgba(249, 205, 129, 0.36);
+            background: rgba(249, 205, 129, 0.14); color: var(--icon-gold);
+            font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+            transition: background 0.15s, transform 0.15s;
+        }
+        .geo-btn:hover { background: rgba(249, 205, 129, 0.24); transform: translateY(-1px); }
+        .geo-btn svg { width: 16px; height: 16px; }
+
+        .quick-cities {
+            display: flex; flex-wrap: wrap; gap: 6px;
+        }
+        .quick-chip {
+            border: 1px solid rgba(250, 244, 232, 0.18);
+            background: rgba(250, 244, 232, 0.06);
+            color: rgba(250, 244, 232, 0.82);
+            font-family: inherit; font-size: 0.78rem; font-weight: 600;
+            padding: 4px 11px; border-radius: 999px; cursor: pointer;
+            transition: all 0.15s;
+        }
+        .quick-chip:hover, .quick-chip.is-active {
+            background: rgba(249, 205, 129, 0.2); border-color: var(--icon-gold); color: var(--icon-gold);
+        }
+
+        /* Countdown Card */
+        .countdown-card {
+            background: rgba(7, 24, 50, 0.56);
+            border: 1px solid rgba(249, 205, 129, 0.3);
+            border-radius: 22px; padding: 24px 26px; text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(10px);
+        }
+        .countdown-card__label {
+            font-size: 0.85rem; color: rgba(250, 244, 232, 0.74); margin-bottom: 4px;
+        }
+        .countdown-card__name {
+            font-size: 1.65rem; font-weight: 800; color: var(--icon-gold); line-height: 1.25;
+        }
+        .countdown-card__at {
+            font-size: 0.92rem; color: rgba(250, 244, 232, 0.82); margin-bottom: 12px;
+        }
+        .countdown-card__timer {
+            font-size: clamp(2rem, 4.5vw, 2.7rem); font-weight: 800;
+            letter-spacing: 0.04em; color: var(--paper-on-navy);
+            font-variant-numeric: tabular-nums; direction: ltr;
+            background: rgba(249, 205, 129, 0.1);
+            border: 1px solid rgba(249, 205, 129, 0.22);
+            border-radius: 14px; padding: 8px 16px; display: inline-block; min-width: 210px;
+        }
+        .countdown-card__meta {
+            margin-top: 14px; padding-top: 12px;
+            border-top: 1px solid rgba(249, 205, 129, 0.16);
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
+            font-size: 0.8rem; color: rgba(250, 244, 232, 0.78);
+        }
+        .countdown-card__meta strong { color: var(--icon-gold); }
+
+        /* Main Content */
+        .main-sec { padding: 12px 0 56px; }
+
+        /* Day Switcher & Today Grid */
+        .day-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 16px;
+        }
+        .day-bar__title { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+        .day-nav { display: inline-flex; align-items: center; gap: 6px; }
+        .day-btn {
+            border: 1px solid var(--border); background: var(--paper-elevated); color: var(--accent);
+            font-family: inherit; font-size: 0.84rem; font-weight: 700;
+            padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+        }
+        .day-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+        .prayer-grid {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 24px;
+        }
+        .prayer-card {
+            background: var(--paper-elevated);
+            border: 1px solid var(--border); border-radius: 18px;
+            padding: 20px 14px; text-align: center;
+            box-shadow: var(--shadow-sm); transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .prayer-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .prayer-card__icon {
+            width: 38px; height: 38px; margin: 0 auto 10px;
+            border-radius: 11px; background: var(--accent-soft); color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .prayer-card__icon svg { width: 20px; height: 20px; }
+        .prayer-card__name { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+        .prayer-card__time {
+            font-size: 1.25rem; font-weight: 800; color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .prayer-card__tag {
+            display: inline-block; margin-top: 6px; font-size: 0.72rem; font-weight: 700;
+            padding: 2px 9px; border-radius: 999px; background: transparent; color: transparent;
+        }
+        .prayer-card.is-next {
+            background: linear-gradient(155deg, var(--navy-deep) 0%, var(--accent) 100%);
+            border-color: var(--gold); color: var(--paper-on-navy);
+            box-shadow: 0 12px 28px rgba(9, 31, 63, 0.22);
+        }
+        .prayer-card.is-next .prayer-card__icon { background: rgba(249, 205, 129, 0.18); color: var(--icon-gold); }
+        .prayer-card.is-next .prayer-card__name { color: var(--icon-gold); }
+        .prayer-card.is-next .prayer-card__time { color: var(--paper-on-navy); }
+        .prayer-card.is-next .prayer-card__tag {
+            background: rgba(249, 205, 129, 0.2); color: var(--icon-gold);
+        }
+
+        /* Lunar & Next New Moon Strip */
+        .lunar-strip {
+            display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px;
+            margin-bottom: 24px;
+        }
+        .lunar-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+        }
+        .lunar-card--birth {
+            background: linear-gradient(155deg, var(--navy-deep) 0%, var(--accent) 100%);
+            border-color: rgba(249, 205, 129, 0.42); color: var(--paper-on-navy);
+            box-shadow: 0 12px 28px rgba(7, 24, 50, 0.18);
+        }
+        .lunar-card__head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .lunar-card__title-wrap { display: flex; align-items: center; gap: 12px; }
+        .lunar-card__kicker {
+            font-size: 0.74rem; font-weight: 700; color: var(--gold); display: block;
+        }
+        .lunar-card--birth .lunar-card__kicker { color: var(--icon-gold); }
+        .lunar-card__title {
+            font-size: 1.05rem; font-weight: 800; color: var(--accent); line-height: 1.25;
+        }
+        .lunar-card--birth .lunar-card__title { color: var(--paper-on-navy); }
+        .lunar-card__link {
+            font-size: 0.78rem; font-weight: 700; color: var(--icon-gold);
+            border: 1px solid rgba(249, 205, 129, 0.34); padding: 4px 11px; border-radius: 999px;
+            white-space: nowrap;
+        }
+        .lunar-card__link:hover { background: rgba(249, 205, 129, 0.16); }
+        .lunar-metrics {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        }
+        .lunar-metrics--4 { grid-template-columns: repeat(4, 1fr); }
+        .lunar-metric {
+            background: var(--paper); border: 1px solid var(--border);
+            border-radius: 11px; padding: 8px 8px; text-align: center;
+        }
+        .lunar-card--birth .lunar-metric {
+            background: rgba(7, 24, 50, 0.45); border-color: rgba(249, 205, 129, 0.22);
+        }
+        .lunar-metric__lbl { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+        .lunar-card--birth .lunar-metric__lbl { color: rgba(250, 244, 232, 0.72); }
+        .lunar-metric__val { display: block; font-size: 0.92rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .lunar-card--birth .lunar-metric__val { color: var(--icon-gold); }
+        .lunar-card__foot {
+            font-size: 0.8rem; color: rgba(250, 244, 232, 0.86);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+        }
+        .lunar-lag-badge {
+            display: inline-block; padding: 2px 10px; border-radius: 999px;
+            background: rgba(249, 205, 129, 0.18); color: var(--icon-gold); font-weight: 700;
+        }
+
+        /* Extra Info + Settings Strip */
+        .settings-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 18px; padding: 18px 20px; margin-bottom: 30px;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        .setting-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .setting-item label { font-size: 0.84rem; font-weight: 700; color: var(--brown); }
+        .setting-select {
+            padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--paper); color: var(--ink); font-family: inherit; font-size: 0.86rem; font-weight: 600;
+        }
+        .seg-pills {
+            display: inline-flex; background: var(--paper); border: 1px solid var(--border);
+            border-radius: 999px; padding: 2px;
+        }
+        .seg-btn {
+            border: none; background: transparent; color: var(--muted);
+            font-family: inherit; font-size: 0.8rem; font-weight: 700;
+            padding: 4px 11px; border-radius: 999px; cursor: pointer;
+        }
+        .seg-btn.is-active { background: var(--accent); color: var(--paper-on-navy); }
+        .privacy-note {
+            margin-inline-start: auto; font-size: 0.8rem; color: var(--success);
+            background: var(--success-soft); padding: 4px 12px; border-radius: 999px; font-weight: 700;
+        }
+
+        /* Monthly Timetable */
+        .month-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 22px; padding: 24px 22px; box-shadow: var(--shadow-sm);
+            margin-bottom: 32px;
+        }
+        .month-head {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 16px;
+        }
+        .month-head__title { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+        .month-head__sub { font-size: 0.86rem; color: var(--muted); }
+        .month-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .print-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid var(--border); background: var(--paper); color: var(--accent);
+            font-family: inherit; font-size: 0.82rem; font-weight: 700;
+            padding: 6px 13px; border-radius: 999px; cursor: pointer;
+        }
+        .print-btn:hover { background: var(--accent); color: var(--paper-on-navy); border-color: var(--accent); }
+
+        .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+        table.pt-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
+        table.pt-table thead th {
+            background: var(--navy); color: var(--icon-gold);
+            padding: 11px 10px; font-weight: 700; text-align: center; white-space: nowrap;
+        }
+        table.pt-table tbody td {
+            padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+        }
+        table.pt-table tbody tr:last-child td { border-bottom: none; }
+        table.pt-table tbody tr:nth-child(even) { background: rgba(251, 246, 233, 0.55); }
+        table.pt-table tbody tr.is-friday { background: rgba(243, 230, 195, 0.35); }
+        table.pt-table tbody tr.is-today {
+            background: var(--accent-soft) !important; font-weight: 800; color: var(--accent);
+        }
+        table.pt-table td.col-date { text-align: start; font-weight: 700; white-space: nowrap; }
+        table.pt-table td.col-alt { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+
+        /* Cross-link + App Banner */
+        .promo-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+        }
+        .promo-box {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+        }
+        .promo-box--navy {
+            background: linear-gradient(155deg, var(--navy-deep), var(--accent));
+            border-color: rgba(249, 205, 129, 0.26); color: var(--paper-on-navy);
+        }
+        .promo-box h3 { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+        .promo-box--navy h3 { color: var(--icon-gold); }
+        .promo-box p { font-size: 0.9rem; color: var(--muted); }
+        .promo-box--navy p { color: rgba(250, 244, 232, 0.82); }
+        .promo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn-gold {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+            background: linear-gradient(135deg, #F9CD81, #C69220); color: var(--navy-deep);
+        }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+            border: 1px solid var(--accent); color: var(--accent);
+        }
+        .btn-outline:hover { background: var(--accent); color: var(--paper-on-navy); }
+        .promo-box--navy .btn-outline { border-color: rgba(249, 205, 129, 0.45); color: var(--icon-gold); }
+
+        .site-footer {
+            background: var(--navy-deep); color: rgba(250, 244, 232, 0.72);
+            padding: 28px 24px; text-align: center; font-size: 0.86rem;
+            border-top: 1px solid rgba(249, 205, 129, 0.14);
+        }
+        .site-footer a { color: var(--icon-gold); }
+
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .pt-hero__grid { grid-template-columns: 1fr; }
+            .prayer-grid { grid-template-columns: repeat(3, 1fr); }
+            .lunar-strip { grid-template-columns: 1fr; }
+            .promo-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .prayer-grid { grid-template-columns: repeat(2, 1fr); }
+            .lunar-metrics--4 { grid-template-columns: repeat(2, 1fr); }
+            .privacy-note { margin-inline-start: 0; }
+        }
+        @media print {
+            .site-nav, .city-bar, .quick-cities, .settings-card, .day-bar, .prayer-grid, .month-controls, .promo-row, .site-footer, .countdown-card { display: none !important; }
+            .pt-hero { background: #fff !important; color: #000 !important; padding: 12px 0 !important; }
+            .pt-hero::after { display: none; }
+            .pt-hero__city, .pt-hero__dates, .pt-hero__hijri { color: #000 !important; }
+            body { background: #fff !important; }
+            .month-card { border: none; box-shadow: none; padding: 0; }
+            table.pt-table thead th { background: #eee !important; color: #000 !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary">
+        <div class="site-nav__inner">
+            <a class="brand" href="/">
+                <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="34" height="34">
+                <span data-lang-ar>ترتيلا</span>
+                <span data-lang-en>Tarteela</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span></a></li>
+                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span></a></li>
+                <li><a href="/prayer-times/" class="is-current"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span></a></li>
+                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span></a></li>
+                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span></a></li>
+                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span></a></li>
+            </ul>
+            <button class="lang-toggle" id="lang-btn" type="button">
+                <span data-lang-ar>English</span>
+                <span data-lang-en>عربي</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="pt-hero">
+        <div class="pt-hero__grid">
+            <div>
+                <span class="pt-hero__kicker">
+                    <span data-lang-ar>مواقيت الصلاة الدقيقة · حساب محلي ١٠٠٪</span>
+                    <span data-lang-en>Accurate Prayer Times · 100% Local Calculation</span>
+                </span>
+                <h1 class="pt-hero__city" id="hero-city">مكة المكرمة</h1>
+                <div class="pt-hero__dates">
+                    <span class="pt-hero__hijri" id="hero-hijri"></span>
+                    <span class="pt-hero__dot">•</span>
+                    <span id="hero-greg"></span>
+                </div>
+
+                <div class="city-bar">
+                    <div class="city-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input id="city-input" type="search" autocomplete="off" placeholder="ابحث عن مدينة (مكة، الرياض، القاهرة…)">
+                        <div class="city-dropdown" id="city-dropdown"></div>
+                    </div>
+                    <button class="geo-btn" id="geo-btn" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                        <span data-lang-ar>موقعي الحالي</span>
+                        <span data-lang-en>My Location</span>
+                    </button>
+                </div>
+
+                <div class="quick-cities" id="quick-cities"></div>
+            </div>
+
+            <div class="countdown-card">
+                <div class="countdown-card__label" id="cd-label">الصلاة القادمة</div>
+                <div class="countdown-card__name" id="cd-name">—</div>
+                <div class="countdown-card__at" id="cd-at"></div>
+                <div class="countdown-card__timer" id="cd-timer">--:--:--</div>
+                <div class="countdown-card__meta">
+                    <span><span data-lang-ar>اتجاه القبلة:</span><span data-lang-en>Qibla:</span> <strong id="meta-qibla">—</strong></span>
+                    <span><span data-lang-ar>منتصف الليل:</span><span data-lang-en>Midnight:</span> <strong id="meta-mid">—</strong></span>
+                    <span><span data-lang-ar>الثلث الأخير:</span><span data-lang-en>Last 3rd:</span> <strong id="meta-third">—</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-sec">
+        <div class="wrap">
+            <div class="day-bar">
+                <h2 class="day-bar__title" id="day-heading">مواقيت اليوم</h2>
+                <div class="day-nav">
+                    <button class="day-btn" id="btn-prev-day" type="button"><span data-lang-ar>اليوم السابق</span><span data-lang-en>Prev Day</span></button>
+                    <button class="day-btn" id="btn-today" type="button"><span data-lang-ar>اليوم</span><span data-lang-en>Today</span></button>
+                    <button class="day-btn" id="btn-next-day" type="button"><span data-lang-ar>اليوم التالي</span><span data-lang-en>Next Day</span></button>
+                </div>
+            </div>
+
+            <div class="prayer-grid" id="prayer-grid"></div>
+
+            <div class="lunar-strip" id="lunar-strip"></div>
+
+            <div class="settings-card">
+                <div class="setting-item">
+                    <label for="sel-method"><span data-lang-ar>طريقة الحساب:</span><span data-lang-en>Method:</span></label>
+                    <select class="setting-select" id="sel-method"></select>
+                </div>
+                <div class="setting-item">
+                    <label><span data-lang-ar>مذهب العصر:</span><span data-lang-en>Asr:</span></label>
+                    <div class="seg-pills" id="seg-madhab">
+                        <button class="seg-btn" data-val="shafi" type="button"><span data-lang-ar>الجمهور</span><span data-lang-en>Standard</span></button>
+                        <button class="seg-btn" data-val="hanafi" type="button"><span data-lang-ar>الحنفي</span><span data-lang-en>Hanafi</span></button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label><span data-lang-ar>الوقت:</span><span data-lang-en>Clock:</span></label>
+                    <div class="seg-pills" id="seg-clock">
+                        <button class="seg-btn" data-val="12" type="button"><span data-lang-ar>١٢ ساعة</span><span data-lang-en>12h</span></button>
+                        <button class="seg-btn" data-val="24" type="button"><span data-lang-ar>٢٤ ساعة</span><span data-lang-en>24h</span></button>
+                    </div>
+                </div>
+                <span class="privacy-note">
+                    <span data-lang-ar>حساب محلي داخل المتصفح · لا تتبّع للموقع</span>
+                    <span data-lang-en>Computed locally · No location tracking</span>
+                </span>
+            </div>
+
+            <!-- Monthly Timetable -->
+            <section class="month-card">
+                <div class="month-head">
+                    <div>
+                        <h2 class="month-head__title" id="month-title">—</h2>
+                        <div class="month-head__sub" id="month-sub">—</div>
+                    </div>
+                    <div class="month-controls">
+                        <div class="seg-pills" id="seg-calmode">
+                            <button class="seg-btn is-active" data-val="hijri" type="button"><span data-lang-ar>هجري</span><span data-lang-en>Hijri</span></button>
+                            <button class="seg-btn" data-val="greg" type="button"><span data-lang-ar>ميلادي</span><span data-lang-en>Gregorian</span></button>
+                        </div>
+                        <button class="day-btn" id="btn-prev-month" type="button">‹</button>
+                        <button class="day-btn" id="btn-cur-month" type="button"><span data-lang-ar>الحالي</span><span data-lang-en>Current</span></button>
+                        <button class="day-btn" id="btn-next-month" type="button">›</button>
+                        <button class="print-btn" id="btn-print" type="button">
+                            <span data-lang-ar>طباعة الجدول</span>
+                            <span data-lang-en>Print</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="pt-table">
+                        <thead>
+                            <tr>
+                                <th><span data-lang-ar>اليوم والتاريخ</span><span data-lang-en>Day &amp; Date</span></th>
+                                <th><span data-lang-ar>الموافق</span><span data-lang-en>Corresponding</span></th>
+                                <th><span data-lang-ar>الفجر</span><span data-lang-en>Fajr</span></th>
+                                <th><span data-lang-ar>الشروق</span><span data-lang-en>Sunrise</span></th>
+                                <th><span data-lang-ar>الظهر</span><span data-lang-en>Dhuhr</span></th>
+                                <th><span data-lang-ar>العصر</span><span data-lang-en>Asr</span></th>
+                                <th><span data-lang-ar>المغرب</span><span data-lang-en>Maghrib</span></th>
+                                <th><span data-lang-ar>العشاء</span><span data-lang-en>Isha</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="month-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Calendar Cross-link & App Promo -->
+            <div class="promo-row">
+                <div class="promo-box">
+                    <div>
+                        <h3><span data-lang-ar>التقويم الهجري والميلادي</span><span data-lang-en>Hijri &amp; Gregorian Calendar</span></h3>
+                        <p data-lang-ar>تصفّح تقويم أم القرى الرسمي مع الأيام البيض والمناسبات الإسلامية ومحوّل التاريخ الفوري بين الهجري والميلادي.</p>
+                        <p data-lang-en>Explore the official Umm Al-Qura calendar with White Days, Islamic occasions, and an instant Hijri ↔ Gregorian converter.</p>
+                    </div>
+                    <div class="promo-actions">
+                        <a class="btn-outline" href="/calendar/"><span data-lang-ar>افتح التقويم ←</span><span data-lang-en>Open Calendar →</span></a>
+                    </div>
+                </div>
+
+                <div class="promo-box promo-box--navy">
+                    <div>
+                        <h3><span data-lang-ar>تطبيق ترتيلا للقرآن الكريم</span><span data-lang-en>Tarteela Quran App</span></h3>
+                        <p data-lang-ar>مصحف المدينة ١٤٤١هـ، أكثر من ٣٠ قارئًا، خطط الحفظ والمراجعة، ومعاني الكلمات — مجانًا وبلا إعلانات على iOS وAndroid.</p>
+                        <p data-lang-en>Madinah Mushaf (1441H), 30+ reciters, memorization plans, and classical word meanings — free and ad-free on iOS &amp; Android.</p>
+                    </div>
+                    <div class="promo-actions">
+                        <a class="btn-gold" href="https://apps.apple.com/app/id6765689039" target="_blank" rel="noopener noreferrer">App Store</a>
+                        <a class="btn-gold" href="https://play.google.com/store/apps/details?id=com.tarteela.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span data-lang-ar>© ٢٠٢٦ <a href="/">ترتيلا</a> — جميع الحقوق محفوظة · <a href="/privacy-policy.html">سياسة الخصوصية</a></span>
+        <span data-lang-en>© 2026 <a href="/">Tarteela</a> — All rights reserved · <a href="/privacy-policy.html">Privacy Policy</a></span>
+    </footer>
+
+    <script src="/assets/js/adhan.umd.min.js"></script>
+    <script src="/assets/js/suncalc.js"></script>
+    <script src="/assets/js/islamic-core.js"></script>
+    <script>
+    (function () {
+      "use strict";
+      var T = window.TarteelaIslamic;
+      var prefs = T.loadPrefs();
+      var isAr = true;
+
+      // Selected day offset from city's today
+      var dayOffset = 0;
+      // Monthly table state
+      var tableMode = "hijri"; // "hijri" | "greg"
+      var viewHy = 1448, viewHm = 1, viewGy = 2026, viewGm = 12;
+
+      var QUICK_IDS = ["makkah", "madinah", "riyadh", "jeddah", "dammam", "cairo", "dubai", "kuwait", "doha", "amman", "istanbul", "london"];
+
+      var PRAYER_DEFS = [
+        { key: "fajr",    ar: "الفجر",   en: "Fajr",    icon: '<path d="M12 3v3M5.6 7.6l2.1 2.1M18.4 7.6l-2.1 2.1M3 16h18M7 16a5 5 0 0 1 10 0"/>' },
+        { key: "sunrise", ar: "الشروق",  en: "Sunrise", icon: '<path d="M12 2v4M4.9 8.9l2.8 2.8M19.1 8.9l-2.8 2.8M2 17h20M6 17a6 6 0 0 1 12 0"/><path d="M8 21h8"/>' },
+        { key: "dhuhr",   ar: "الظهر",   en: "Dhuhr",   icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>' },
+        { key: "asr",     ar: "العصر",   en: "Asr",     icon: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2m14 0h2"/>' },
+        { key: "maghrib", ar: "المغرب",  en: "Maghrib", icon: '<path d="M3 16h18M7 16a5 5 0 0 1 10 0M12 5v4m-2-2 2 2 2-2"/>' },
+        { key: "isha",    ar: "العشاء",  en: "Isha",    icon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>' }
+      ];
+
+      function syncMonthToToday() {
+        var td = T.getCityToday(prefs.city.tz);
+        var h = T.gregorianToHijri(td.y, td.m, td.d, prefs.hijriAdj);
+        viewHy = h.hy; viewHm = h.hm;
+        viewGy = td.y; viewGm = td.m;
+      }
+
+      function addDays(base, delta) {
+        var dt = new Date(Date.UTC(base.y, base.m - 1, base.d + delta, 12));
+        return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+      }
+
+      function populateMethodSelect() {
+        var sel = document.getElementById("sel-method");
+        var cityMethodName = T.getMethodLabel(prefs.city.method || "UmmAlQura", isAr);
+        var html = '<option value="auto">' + (isAr ? "تلقائي (" + cityMethodName + ")" : "Auto (" + cityMethodName + ")") + '</option>';
+        T.METHODS.forEach(function (m) {
+          html += '<option value="' + m.key + '">' + (isAr ? m.ar : m.en) + '</option>';
+        });
+        sel.innerHTML = html;
+        sel.value = prefs.method || "auto";
+      }
+
+      function renderQuickCities() {
+        var wrap = document.getElementById("quick-cities");
+        wrap.innerHTML = QUICK_IDS.map(function (id) {
+          var c = T.getCityById(id);
+          var active = prefs.city.id === id ? " is-active" : "";
+          return '<button type="button" class="quick-chip' + active + '" data-id="' + id + '">' + (isAr ? c.ar : c.en) + '</button>';
+        }).join("");
+        wrap.querySelectorAll(".quick-chip").forEach(function (b) {
+          b.addEventListener("click", function () { selectCity(T.getCityById(b.dataset.id)); });
+        });
+      }
+
+      function selectCity(city) {
+        prefs.city = city;
+        dayOffset = 0;
+        T.savePrefs(prefs);
+        syncMonthToToday();
+        renderAll();
+      }
+
+      function getNextPrayerInfo() {
+        var now = new Date();
+        var td = T.getCityToday(prefs.city.tz);
+        var ptToday = T.computePrayerTimes(prefs.city, td.y, td.m, td.d, prefs.method, prefs.madhab);
+        var order = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
+        for (var i = 0; i < order.length; i++) {
+          var k = order[i];
+          if (ptToday[k] && ptToday[k].getTime() > now.getTime()) {
+            return { key: k, time: ptToday[k], ptToday: ptToday, isTomorrow: false };
+          }
+        }
+        var tom = addDays(td, 1);
+        var ptTom = T.computePrayerTimes(prefs.city, tom.y, tom.m, tom.d, prefs.method, prefs.madhab);
+        return { key: "fajr", time: ptTom.fajr, ptToday: ptToday, isTomorrow: true };
+      }
+
+      function renderCountdown() {
+        var info = getNextPrayerInfo();
+        var def = PRAYER_DEFS.find(function (p) { return p.key === info.key; }) || PRAYER_DEFS[0];
+        var ms = info.time.getTime() - Date.now();
+        document.getElementById("cd-label").textContent = isAr
+          ? (info.isTomorrow ? "الصلاة القادمة (غداً)" : "الصلاة القادمة")
+          : (info.isTomorrow ? "Next Prayer (Tomorrow)" : "Next Prayer");
+        document.getElementById("cd-name").textContent = isAr ? def.ar : def.en;
+        document.getElementById("cd-at").textContent = (isAr ? "عند الساعة " : "at ")
+          + T.formatTime(info.time, prefs.city.tz, isAr, prefs.use24);
+        document.getElementById("cd-timer").textContent = T.formatCountdown(ms, isAr);
+
+        // Qibla & night markers
+        var qEl = document.getElementById("meta-qibla");
+        if (prefs.city.id === "makkah") {
+          qEl.textContent = isAr ? "قبلة المسلمين" : "Al-Ka'bah";
+        } else {
+          qEl.textContent = T.fmtNum(info.ptToday.qibla.toFixed(1), isAr) + "°";
+        }
+        document.getElementById("meta-mid").textContent = T.formatTime(info.ptToday.middleOfTheNight, prefs.city.tz, isAr, prefs.use24);
+        document.getElementById("meta-third").textContent = T.formatTime(info.ptToday.lastThirdOfTheNight, prefs.city.tz, isAr, prefs.use24);
+      }
+
+      function renderHeroAndDay() {
+        var city = prefs.city;
+        var td = T.getCityToday(city.tz);
+        var sel = addDays(td, dayOffset);
+        var h = T.gregorianToHijri(sel.y, sel.m, sel.d, prefs.hijriAdj);
+        var wd = T.getWeekday(sel.y, sel.m, sel.d);
+
+        var cityTitle = isAr
+          ? city.ar + (city.cAr ? " — " + city.cAr : "")
+          : city.en + (city.cEn ? " — " + city.cEn : "");
+        document.getElementById("hero-city").textContent = cityTitle;
+
+        var tdH = T.gregorianToHijri(td.y, td.m, td.d, prefs.hijriAdj);
+        var tdWd = T.getWeekday(td.y, td.m, td.d);
+        document.getElementById("hero-hijri").textContent = (isAr ? T.WEEKDAYS_AR[tdWd] : T.WEEKDAYS_EN[tdWd]) + "، " + T.formatHijriDate(tdH, isAr);
+        document.getElementById("hero-greg").textContent = T.formatGregorianDate(td.y, td.m, td.d, isAr);
+
+        document.getElementById("city-input").placeholder = isAr
+          ? "ابحث عن مدينة (مكة، الرياض، القاهرة…)"
+          : "Search a city (Makkah, Riyadh, London…)";
+
+        var heading = dayOffset === 0
+          ? (isAr ? "مواقيت الصلاة اليوم" : "Today's Prayer Times")
+          : (isAr ? T.WEEKDAYS_AR[wd] + " — " + T.formatHijriDate(h, true) : T.WEEKDAYS_EN[wd] + " — " + T.formatGregorianDate(sel.y, sel.m, sel.d, false));
+        document.getElementById("day-heading").textContent = heading;
+
+        var pt = T.computePrayerTimes(city, sel.y, sel.m, sel.d, prefs.method, prefs.madhab);
+        var nextInfo = (dayOffset === 0) ? getNextPrayerInfo() : null;
+        var nextKey = (nextInfo && !nextInfo.isTomorrow) ? nextInfo.key : null;
+
+        document.getElementById("prayer-grid").innerHTML = PRAYER_DEFS.map(function (p) {
+          var isNext = (p.key === nextKey);
+          return '<div class="prayer-card' + (isNext ? ' is-next' : '') + '">'
+            + '<div class="prayer-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p.icon + '</svg></div>'
+            + '<div class="prayer-card__name">' + (isAr ? p.ar : p.en) + '</div>'
+            + '<div class="prayer-card__time">' + T.formatTime(pt[p.key], city.tz, isAr, prefs.use24) + '</div>'
+            + '<span class="prayer-card__tag">' + (isNext ? (isAr ? "القادمة" : "Next") : "&nbsp;") + '</span>'
+            + '</div>';
+        }).join("");
+
+        renderLunarStrip(city, sel, pt);
+      }
+
+      function renderLunarStrip(city, sel, pt) {
+        var strip = document.getElementById("lunar-strip");
+        if (!strip) return;
+        var mt = T.getMoonTimesInCity(city, sel.y, sel.m, sel.d);
+        var illumPct = Math.round(mt.fraction * 100);
+        var dayConj = T.getConjunctionOnLocalDate(city, sel.y, sel.m, sel.d, prefs.hijriAdj, prefs.method, prefs.madhab);
+        var nm = dayConj || T.getNextNewMoonReport(city, prefs.hijriAdj, prefs.method, prefs.madhab);
+        var nmMonth = isAr ? T.HIJRI_MONTHS_AR[nm.targetHm - 1] : T.HIJRI_MONTHS_EN[nm.targetHm - 1];
+        var nmWd = T.getWeekday(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d);
+        var nmDateLabel = (isAr ? T.WEEKDAYS_AR[nmWd] : T.WEEKDAYS_EN[nmWd]) + " · " + T.formatGregorianDate(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d, isAr);
+
+        strip.innerHTML =
+          '<div class="lunar-card">'
+            + '<div class="lunar-card__head">'
+              + '<div class="lunar-card__title-wrap">'
+                + T.moonPhaseSvg(mt.phase, 40)
+                + '<div>'
+                  + '<span class="lunar-card__kicker">' + (isAr ? "القمر والشمس لهذا اليوم" : "Moon & Sun Today") + '</span>'
+                  + '<div class="lunar-card__title">' + (isAr ? mt.phaseLabelAr : mt.phaseLabelEn) + '</div>'
+                + '</div>'
+              + '</div>'
+              + '<span style="font-size:0.8rem;font-weight:700;color:var(--brown);background:var(--gold-soft);padding:3px 10px;border-radius:999px;">'
+                + (isAr ? "إضاءة " + T.toArDigits(illumPct) + "٪" : illumPct + "% lit")
+              + '</span>'
+            + '</div>'
+            + '<div class="lunar-metrics">'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "شروق القمر" : "Moonrise") + '</span><span class="lunar-metric__val">' + T.formatTime(mt.rise, city.tz, isAr, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب القمر" : "Moonset") + '</span><span class="lunar-metric__val">' + T.formatTime(mt.set, city.tz, isAr, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب الشمس" : "Sunset") + '</span><span class="lunar-metric__val">' + T.formatTime(pt.maghrib, city.tz, isAr, prefs.use24) + '</span></div>'
+            + '</div>'
+          + '</div>'
+
+          + '<div class="lunar-card lunar-card--birth">'
+            + '<div class="lunar-card__head">'
+              + '<div>'
+                + '<span class="lunar-card__kicker">' + (dayConj ? (isAr ? "يوم ولادة القمر (اليوم)" : "New Moon Conjunction (Today)") : (isAr ? "ولادة الهلال القادم · تحرّي الشهر" : "Next New Moon · Month Watch")) + '</span>'
+                + '<div class="lunar-card__title">' + (isAr ? "هلال " + nmMonth + " " + T.toArDigits(nm.targetHy) + " هـ" : nmMonth + " " + nm.targetHy + " AH New Moon") + '</div>'
+              + '</div>'
+              + '<a class="lunar-card__link" href="/calendar/#new-moons">' + (isAr ? "جدول السنة ←" : "Year Table →") + '</a>'
+            + '</div>'
+            + '<div class="lunar-metrics lunar-metrics--4">'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "الولادة" : "Birth") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.birthDate, city.tz, isAr, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "شروق القمر" : "Moonrise") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.moonrise, city.tz, isAr, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب الشمس" : "Sunset") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.sunset, city.tz, isAr, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب القمر" : "Moonset") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.moonset, city.tz, isAr, prefs.use24) + '</span></div>'
+            + '</div>'
+            + '<div class="lunar-card__foot">'
+              + '<span>' + nmDateLabel + '</span>'
+              + '<span class="lunar-lag-badge">' + T.formatLagLabel(nm, isAr) + '</span>'
+            + '</div>'
+          + '</div>';
+      }
+
+      function renderMonthlyTable() {
+        var city = prefs.city;
+        var td = T.getCityToday(city.tz);
+        var rows = [];
+
+        if (tableMode === "hijri") {
+          var len = T.hijriMonthLength(viewHy, viewHm, prefs.hijriAdj);
+          var firstG = T.hijriToGregorian(viewHy, viewHm, 1, prefs.hijriAdj);
+          var lastG = T.hijriToGregorian(viewHy, viewHm, len, prefs.hijriAdj);
+          document.getElementById("month-title").textContent = isAr
+            ? "إمساكية شهر " + T.HIJRI_MONTHS_AR[viewHm - 1] + " " + T.toArDigits(viewHy) + " هـ"
+            : T.HIJRI_MONTHS_EN[viewHm - 1] + " " + viewHy + " AH Timetable";
+          document.getElementById("month-sub").textContent =
+            T.formatGregorianDate(firstG.y, firstG.m, firstG.d, isAr) + " — " + T.formatGregorianDate(lastG.y, lastG.m, lastG.d, isAr);
+
+          for (var hd = 1; hd <= len; hd++) {
+            var g = T.hijriToGregorian(viewHy, viewHm, hd, prefs.hijriAdj);
+            rows.push({ y: g.y, m: g.m, d: g.d, hy: viewHy, hm: viewHm, hd: hd, primary: "hijri" });
+          }
+        } else {
+          var glen = T.gregorianMonthLength(viewGy, viewGm);
+          var firstH = T.gregorianToHijri(viewGy, viewGm, 1, prefs.hijriAdj);
+          var lastH = T.gregorianToHijri(viewGy, viewGm, glen, prefs.hijriAdj);
+          document.getElementById("month-title").textContent = isAr
+            ? "مواقيت شهر " + T.GREG_MONTHS_AR[viewGm - 1] + " " + T.toArDigits(viewGy) + " م"
+            : T.GREG_MONTHS_EN[viewGm - 1] + " " + viewGy + " Timetable";
+          document.getElementById("month-sub").textContent =
+            T.formatHijriDate(firstH, isAr) + " — " + T.formatHijriDate(lastH, isAr);
+
+          for (var gd = 1; gd <= glen; gd++) {
+            var h = T.gregorianToHijri(viewGy, viewGm, gd, prefs.hijriAdj);
+            rows.push({ y: viewGy, m: viewGm, d: gd, hy: h.hy, hm: h.hm, hd: h.hd, primary: "greg" });
+          }
+        }
+
+        var html = rows.map(function (r) {
+          var wd = T.getWeekday(r.y, r.m, r.d);
+          var isToday = (r.y === td.y && r.m === td.m && r.d === td.d);
+          var isFri = (wd === 5);
+          var pt = T.computePrayerTimes(city, r.y, r.m, r.d, prefs.method, prefs.madhab);
+          var wdStr = isAr ? T.WEEKDAYS_AR_SHORT[wd] : T.WEEKDAYS_EN_SHORT[wd];
+          var mainCol = r.primary === "hijri"
+            ? wdStr + " " + T.fmtNum(r.hd, isAr)
+            : wdStr + " " + T.fmtNum(r.d, isAr);
+          var altCol = r.primary === "hijri"
+            ? T.fmtNum(r.d, isAr) + " " + (isAr ? T.GREG_MONTHS_AR[r.m - 1] : T.GREG_MONTHS_EN[r.m - 1].slice(0, 3))
+            : T.fmtNum(r.hd, isAr) + " " + (isAr ? T.HIJRI_MONTHS_AR[r.hm - 1] : T.HIJRI_MONTHS_EN[r.hm - 1]);
+          var cls = (isToday ? "is-today" : "") + (isFri ? " is-friday" : "");
+          return '<tr class="' + cls.trim() + '">'
+            + '<td class="col-date">' + mainCol + '</td>'
+            + '<td class="col-alt">' + altCol + '</td>'
+            + '<td>' + T.formatTime(pt.fajr, city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.sunrise, city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.dhuhr, city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.asr, city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.maghrib, city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.isha, city.tz, isAr, prefs.use24) + '</td>'
+            + '</tr>';
+        }).join("");
+        document.getElementById("month-tbody").innerHTML = html;
+      }
+
+      function syncSettingsUI() {
+        populateMethodSelect();
+        document.querySelectorAll("#seg-madhab .seg-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.val === prefs.madhab);
+        });
+        document.querySelectorAll("#seg-clock .seg-btn").forEach(function (b) {
+          b.classList.toggle("is-active", (b.dataset.val === "24") === prefs.use24);
+        });
+        document.querySelectorAll("#seg-calmode .seg-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.val === tableMode);
+        });
+      }
+
+      function renderAll() {
+        syncSettingsUI();
+        renderQuickCities();
+        renderHeroAndDay();
+        renderCountdown();
+        renderMonthlyTable();
+      }
+
+      // Bindings
+      var cityInput = document.getElementById("city-input");
+      var dropdown = document.getElementById("city-dropdown");
+      function showCityResults() {
+        var res = T.searchCities(cityInput.value);
+        dropdown.innerHTML = res.map(function (c) {
+          return '<div class="city-opt" data-id="' + c.id + '">'
+            + '<span class="city-opt__name">' + (isAr ? c.ar : c.en) + '</span>'
+            + '<span class="city-opt__country">' + (isAr ? c.cAr : c.cEn) + '</span>'
+            + '</div>';
+        }).join("");
+        dropdown.classList.toggle("is-open", res.length > 0);
+        dropdown.querySelectorAll(".city-opt").forEach(function (el) {
+          el.addEventListener("click", function () {
+            cityInput.value = "";
+            dropdown.classList.remove("is-open");
+            selectCity(T.getCityById(el.dataset.id));
+          });
+        });
+      }
+      cityInput.addEventListener("input", showCityResults);
+      cityInput.addEventListener("focus", showCityResults);
+      document.addEventListener("click", function (ev) {
+        if (!ev.target.closest(".city-search")) dropdown.classList.remove("is-open");
+      });
+
+      document.getElementById("geo-btn").addEventListener("click", function () {
+        if (!navigator.geolocation) return;
+        var btn = this;
+        btn.disabled = true;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          btn.disabled = false;
+          selectCity(T.buildGeoCity(pos.coords.latitude, pos.coords.longitude));
+        }, function () {
+          btn.disabled = false;
+          alert(isAr ? "تعذّر الحصول على موقعك. تأكد من السماح للموقع بالوصول للموقع (يعمل على HTTPS)، أو اختر مدينتك من القائمة." : "Could not access your location. Ensure location permission is granted (requires HTTPS), or choose your city from the list.");
+        }, { enableHighAccuracy: true, timeout: 10000 });
+      });
+
+      document.getElementById("sel-method").addEventListener("change", function () {
+        prefs.method = this.value; T.savePrefs(prefs); renderAll();
+      });
+      document.querySelectorAll("#seg-madhab .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () { prefs.madhab = b.dataset.val; T.savePrefs(prefs); renderAll(); });
+      });
+      document.querySelectorAll("#seg-clock .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () { prefs.use24 = (b.dataset.val === "24"); T.savePrefs(prefs); renderAll(); });
+      });
+      document.querySelectorAll("#seg-calmode .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () { tableMode = b.dataset.val; syncSettingsUI(); renderMonthlyTable(); });
+      });
+      document.getElementById("btn-prev-day").addEventListener("click", function () { dayOffset--; renderHeroAndDay(); });
+      document.getElementById("btn-today").addEventListener("click", function () { dayOffset = 0; renderHeroAndDay(); });
+      document.getElementById("btn-next-day").addEventListener("click", function () { dayOffset++; renderHeroAndDay(); });
+
+      document.getElementById("btn-prev-month").addEventListener("click", function () {
+        if (tableMode === "hijri") { viewHm--; if (viewHm < 1) { viewHm = 12; viewHy--; } }
+        else { viewGm--; if (viewGm < 1) { viewGm = 12; viewGy--; } }
+        renderMonthlyTable();
+      });
+      document.getElementById("btn-next-month").addEventListener("click", function () {
+        if (tableMode === "hijri") { viewHm++; if (viewHm > 12) { viewHm = 1; viewHy++; } }
+        else { viewGm++; if (viewGm > 12) { viewGm = 1; viewGy++; } }
+        renderMonthlyTable();
+      });
+      document.getElementById("btn-cur-month").addEventListener("click", function () {
+        syncMonthToToday(); renderMonthlyTable();
+      });
+      document.getElementById("btn-print").addEventListener("click", function () { window.print(); });
+
+      syncMonthToToday();
+      var toggleLang = T.initLang(function (ar) {
+        isAr = ar;
+        renderAll();
+      });
+      document.getElementById("lang-btn").addEventListener("click", toggleLang);
+      setInterval(renderCountdown, 1000);
+    })();
+    </script>
+</body>
+</html>
