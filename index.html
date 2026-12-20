@@ -439,7 +439,7 @@
         .hero-cal__prayers {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            gap: 7px;
         }
 
         .hero-cal__method {
@@ -447,14 +447,14 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 0.69rem;
-            color: rgba(250, 244, 232, 0.64);
+            font-size: 0.72rem;
+            color: rgba(250, 244, 232, 0.68);
             padding: 0 2px;
-            margin-top: -4px;
+            margin-top: -3px;
         }
 
         .hero-cal__method strong {
-            color: rgba(249, 205, 129, 0.88);
+            color: rgba(249, 205, 129, 0.9);
             font-weight: 700;
         }
 
@@ -462,7 +462,7 @@
             color: var(--icon-gold);
             font-weight: 700;
             white-space: nowrap;
-            opacity: 0.85;
+            opacity: 0.88;
         }
 
         .hero-cal__method a:hover {
@@ -471,39 +471,42 @@
         }
 
         .hero-cal__p {
-            padding: 6px 5px;
-            border-radius: 10px;
-            background: rgba(250, 244, 232, 0.05);
-            border: 1px solid rgba(249, 205, 129, 0.13);
+            padding: 10px 4px;
+            border-radius: 12px;
+            background: rgba(250, 244, 232, 0.06);
+            border: 1px solid rgba(249, 205, 129, 0.16);
             text-align: center;
             line-height: 1.25;
             transition: border-color 0.15s ease, background 0.15s ease;
         }
 
         .hero-cal__p.is-next {
-            background: rgba(249, 205, 129, 0.16);
-            border-color: rgba(249, 205, 129, 0.55);
+            background: rgba(249, 205, 129, 0.18);
+            border-color: rgba(249, 205, 129, 0.65);
+            box-shadow: 0 4px 14px rgba(249, 205, 129, 0.12);
         }
 
         .hero-cal__p-name {
             display: block;
-            font-size: 0.68rem;
-            color: rgba(250, 244, 232, 0.72);
-            font-weight: 600;
+            font-size: clamp(1.06rem, 3.4vw, 1.22rem);
+            color: var(--paper-on-navy);
+            font-weight: 800;
+            line-height: 1.2;
         }
 
         .hero-cal__p.is-next .hero-cal__p-name {
             color: var(--icon-gold);
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .hero-cal__p-time {
             display: block;
-            font-size: 0.82rem;
+            font-size: clamp(1.04rem, 3.2vw, 1.2rem);
             font-weight: 800;
-            color: var(--paper-on-navy);
+            color: rgba(250, 244, 232, 0.9);
             font-variant-numeric: tabular-nums;
-            margin-top: 1px;
+            white-space: nowrap;
+            margin-top: 4px;
         }
 
         .hero-cal__p.is-next .hero-cal__p-time {
