@@ -49,29 +49,45 @@
     if (theme === "navy") {
       return {
         isDark: true,
-        bg: "#081B36",
-        bgTop: "#06142B",
-        bgBot: "#0F3460",
-        card: "rgba(250, 244, 232, 0.06)",
-        cardAlt: "rgba(250, 244, 232, 0.10)",
-        cardStrong: "rgba(4, 14, 32, 0.55)",
+        bg: "#071730",
+        bgTop: "#051124",
+        bgMid: "#091F3F",
+        bgBot: "#0E2D59",
+        glow: "rgba(249, 205, 129, 0.14)",
+        pattern: "rgba(249, 205, 129, 0.042)",
+        card: "rgba(8, 25, 52, 0.78)",
+        cardAlt: "rgba(15, 42, 82, 0.62)",
+        cardStrong: "rgba(4, 13, 29, 0.72)",
+        cardShadow: "rgba(0, 0, 0, 0.28)",
+        mastTop: "#040E20",
+        mastBot: "#0B2447",
+        mastTitle: "#F9CD81",
+        mastSub: "rgba(250, 244, 232, 0.80)",
+        mastKicker: "#FAF4E8",
         ink: "#FAF4E8",
         muted: "rgba(250, 244, 232, 0.72)",
         accent: "#F9CD81",
         gold: "#F9CD81",
-        goldBorder: "rgba(249, 205, 129, 0.34)",
-        border: "rgba(249, 205, 129, 0.18)",
-        headBg: "rgba(249, 205, 129, 0.16)",
+        goldRich: "#D9A438",
+        goldBorder: "rgba(249, 205, 129, 0.42)",
+        goldSoftBorder: "rgba(249, 205, 129, 0.22)",
+        border: "rgba(249, 205, 129, 0.20)",
+        headGrad1: "#14376A",
+        headGrad2: "#0B2347",
+        keyHeadGrad1: "#453314",
+        keyHeadGrad2: "#261B0A",
+        headBg: "rgba(249, 205, 129, 0.15)",
         headInk: "#F9CD81",
         friBg: "rgba(249, 205, 129, 0.11)",
         whiteDot: "#4ADE80",
-        occBg: "rgba(249, 205, 129, 0.18)",
-        nmBg: "rgba(56, 189, 248, 0.16)",
+        occBg: "rgba(249, 205, 129, 0.20)",
+        nmBg: "rgba(56, 189, 248, 0.18)",
         nmBorder: "#93C5FD",
         posBg: "rgba(34, 197, 94, 0.22)",
         posInk: "#86EFAC",
         negBg: "rgba(249, 205, 129, 0.18)",
         negInk: "#F9CD81",
+        footBg: "rgba(4, 14, 32, 0.72)",
         qrBg: "#FFFFFF",
         qrFg: "#071832"
       };
@@ -79,28 +95,44 @@
     return {
       isDark: false,
       bg: "#FBF6E9",
-      bgTop: "#FFFDF8",
-      bgBot: "#F5ECD8",
-      card: "#FFFDF8",
-      cardAlt: "#F5EEDB",
-      cardStrong: "#F3EAD4",
-      ink: "#2D3436",
-      muted: "#6B7280",
+      bgTop: "#FEFBF3",
+      bgMid: "#FAF3E4",
+      bgBot: "#F3E8D0",
+      glow: "rgba(217, 164, 56, 0.12)",
+      pattern: "rgba(184, 134, 11, 0.048)",
+      card: "#FFFDF9",
+      cardAlt: "#F7F0DF",
+      cardStrong: "#F3E9D2",
+      cardShadow: "rgba(9, 31, 63, 0.065)",
+      mastTop: "#071832",
+      mastBot: "#103563",
+      mastTitle: "#FAF4E8",
+      mastSub: "rgba(249, 205, 129, 0.88)",
+      mastKicker: "#F9CD81",
+      ink: "#222A2E",
+      muted: "#646C74",
       accent: "#0F3460",
-      gold: "#B8860B",
-      goldBorder: "rgba(184, 134, 11, 0.42)",
-      border: "#E3DDD0",
+      gold: "#A87809",
+      goldRich: "#D4A136",
+      goldBorder: "rgba(184, 134, 11, 0.52)",
+      goldSoftBorder: "rgba(184, 134, 11, 0.26)",
+      border: "#DFD5C0",
+      headGrad1: "#071832",
+      headGrad2: "#103665",
+      keyHeadGrad1: "#091F3F",
+      keyHeadGrad2: "#1B4375",
       headBg: "#091F3F",
       headInk: "#F9CD81",
-      friBg: "rgba(243, 230, 195, 0.52)",
-      whiteDot: "#1A7F5A",
-      occBg: "#FEF6DF",
-      nmBg: "#E6ECF5",
+      friBg: "rgba(243, 229, 192, 0.52)",
+      whiteDot: "#167954",
+      occBg: "#FEF4D6",
+      nmBg: "#E6EEF8",
       nmBorder: "#0F3460",
-      posBg: "#E5F3EC",
-      posInk: "#1A7F5A",
-      negBg: "#F3E6C3",
+      posBg: "#E4F4EC",
+      posInk: "#167954",
+      negBg: "#F4E7C5",
       negInk: "#6B4A1A",
+      footBg: "#FFFDF8",
       qrBg: "#FFFFFF",
       qrFg: "#091F3F"
     };
@@ -116,13 +148,82 @@
     ctx.closePath();
   }
 
+  function drawRubElHizb(ctx, cx, cy, r, strokeColor, lw) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = lw || 1;
+    var side = r * 1.414;
+    ctx.strokeRect(-side / 2, -side / 2, side, side);
+    ctx.rotate(Math.PI / 4);
+    ctx.strokeRect(-side / 2, -side / 2, side, side);
+    ctx.restore();
+  }
+
+  function drawCornerRosette(ctx, cx, cy, r, p) {
+    ctx.save();
+    // Outer ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = p.isDark ? "#071730" : "#FDF9EE";
+    ctx.fill();
+    ctx.strokeStyle = p.goldRich;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Inner 8-point star
+    drawRubElHizb(ctx, cx, cy, r * 0.62, p.goldRich, 1.1);
+
+    // Center gold dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.18, 0, Math.PI * 2);
+    ctx.fillStyle = p.goldRich;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGoldDiamondRule(ctx, x1, x2, y, p) {
+    var mid = (x1 + x2) / 2;
+    ctx.save();
+    var lg = ctx.createLinearGradient(x1, y, x2, y);
+    lg.addColorStop(0, "transparent");
+    lg.addColorStop(0.18, p.goldBorder);
+    lg.addColorStop(0.5, p.goldRich);
+    lg.addColorStop(0.82, p.goldBorder);
+    lg.addColorStop(1, "transparent");
+    ctx.strokeStyle = lg;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(x1, y);
+    ctx.lineTo(mid - 16, y);
+    ctx.moveTo(mid + 16, y);
+    ctx.lineTo(x2, y);
+    ctx.stroke();
+
+    // Center diamond + flanking dots
+    ctx.fillStyle = p.goldRich;
+    ctx.beginPath();
+    ctx.moveTo(mid, y - 5.5);
+    ctx.lineTo(mid + 5.5, y);
+    ctx.lineTo(mid, y + 5.5);
+    ctx.lineTo(mid - 5.5, y);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(mid - 12, y, 2, 0, Math.PI * 2);
+    ctx.arc(mid + 12, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawQrOnCanvas(ctx, x, y, size, p) {
-    var pad = Math.round(size * 0.1);
-    roundRect(ctx, x, y, size, size, 10);
+    var pad = Math.round(size * 0.09);
+    roundRect(ctx, x, y, size, size, 11);
     ctx.fillStyle = p.qrBg;
     ctx.fill();
-    ctx.strokeStyle = p.goldBorder;
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = p.goldRich;
+    ctx.lineWidth = 1.8;
     ctx.stroke();
 
     var n = QR_ROWS.length;
@@ -153,116 +254,220 @@
   }
 
   function drawFrameAndBackdrop(ctx, W, H, p) {
+    // Rich tri-stop manuscript backdrop
     var grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, p.bgTop);
+    grad.addColorStop(0.5, p.bgMid);
     grad.addColorStop(1, p.bgBot);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle illuminated double frame
-    roundRect(ctx, 22, 22, W - 44, H - 44, 24);
-    ctx.strokeStyle = p.goldBorder;
-    ctx.lineWidth = 2.2;
+    // Subtle top warm radial halo
+    var rad = ctx.createRadialGradient(W / 2, 120, 40, W / 2, 180, W * 0.72);
+    rad.addColorStop(0, p.glow);
+    rad.addColorStop(1, "transparent");
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, W, H * 0.55);
+
+    // Delicate Islamic 8-point star geometric watermark lattice
+    ctx.save();
+    roundRect(ctx, 32, 32, W - 64, H - 64, 18);
+    ctx.clip();
+    var step = 112;
+    for (var gy = 56; gy < H; gy += step) {
+      for (var gx = 56; gx < W; gx += step) {
+        drawRubElHizb(ctx, gx, gy, 24, p.pattern, 1);
+      }
+    }
+    ctx.restore();
+
+    // Illuminated double manuscript frame
+    roundRect(ctx, 20, 20, W - 40, H - 40, 24);
+    ctx.strokeStyle = p.goldRich;
+    ctx.lineWidth = 2.4;
     ctx.stroke();
 
-    roundRect(ctx, 32, 32, W - 64, H - 64, 18);
-    ctx.strokeStyle = p.border;
-    ctx.lineWidth = 1;
+    roundRect(ctx, 30, 30, W - 60, H - 60, 18);
+    ctx.strokeStyle = p.goldSoftBorder;
+    ctx.lineWidth = 1.1;
     ctx.stroke();
+
+    // Four corner illuminated rosettes
+    drawCornerRosette(ctx, 30, 30, 12, p);
+    drawCornerRosette(ctx, W - 30, 30, 12, p);
+    drawCornerRosette(ctx, 30, H - 30, 12, p);
+    drawCornerRosette(ctx, W - 30, H - 30, 12, p);
   }
 
   function drawBrandHeader(ctx, W, title, subtitle, badge, p, isAr) {
-    var padX = 56;
-    var topY = 58;
-    var iconS = 54;
+    var padX = 52;
+    var topY = 48;
+    var mh = 104;
+    var mw = W - padX * 2;
 
+    // Signature Royal Tarteela Masthead Plaque
+    ctx.save();
+    roundRect(ctx, padX, topY, mw, mh, 18);
+    var mg = ctx.createLinearGradient(padX, topY, padX + mw, topY + mh);
+    mg.addColorStop(0, p.mastTop);
+    mg.addColorStop(1, p.mastBot);
+    ctx.fillStyle = mg;
+    ctx.shadowColor = p.cardShadow;
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 4;
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle geometric filigree inside masthead
+    ctx.save();
+    roundRect(ctx, padX, topY, mw, mh, 18);
+    ctx.clip();
+    for (var sx = padX + 46; sx < padX + mw; sx += 92) {
+      drawRubElHizb(ctx, sx, topY + mh / 2, 22, "rgba(249, 205, 129, 0.06)", 1);
+    }
+    // Delicate gold shimmer bar along bottom edge of masthead
+    ctx.fillStyle = p.goldRich;
+    ctx.fillRect(padX, topY + mh - 3, mw, 3);
+    ctx.restore();
+
+    roundRect(ctx, padX, topY, mw, mh, 18);
+    ctx.strokeStyle = p.goldRich;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Tarteela Icon in gilded double frame
+    var iconS = 68;
+    var ix = isAr ? (padX + mw - 18 - iconS) : (padX + 18);
+    var iy = topY + (mh - iconS) / 2 - 1;
     if (iconImg) {
       ctx.save();
-      var ix = isAr ? W - padX - iconS : padX;
-      roundRect(ctx, ix, topY, iconS, iconS, 13);
+      roundRect(ctx, ix, iy, iconS, iconS, 16);
       ctx.clip();
-      ctx.drawImage(iconImg, ix, topY, iconS, iconS);
+      ctx.drawImage(iconImg, ix, iy, iconS, iconS);
       ctx.restore();
-      roundRect(ctx, ix, topY, iconS, iconS, 13);
-      ctx.strokeStyle = p.goldBorder;
-      ctx.lineWidth = 1.5;
+      roundRect(ctx, ix, iy, iconS, iconS, 16);
+      ctx.strokeStyle = "#F9CD81";
+      ctx.lineWidth = 2;
       ctx.stroke();
     }
 
+    // Prestige Badge on opposite side
+    var bw = 0;
+    if (badge) {
+      ctx.font = "700 16px Cairo, 'IBM Plex Sans', sans-serif";
+      bw = Math.max(150, ctx.measureText(badge).width + 44);
+      var bx = isAr ? (padX + 20) : (padX + mw - 20 - bw);
+      var by = topY + (mh - 42) / 2 - 1;
+      roundRect(ctx, bx, by, bw, 42, 21);
+      ctx.fillStyle = "rgba(249, 205, 129, 0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(249, 205, 129, 0.55)";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      ctx.direction = isAr ? "rtl" : "ltr";
+      ctx.fillStyle = "#F9CD81";
+      ctx.textAlign = "center";
+      ctx.fillText("✦  " + badge + "  ✦", bx + bw / 2, by + 27);
+    }
+
+    // Brand Kicker + Title + Subtitle
     ctx.direction = isAr ? "rtl" : "ltr";
     ctx.textAlign = isAr ? "right" : "left";
-    var tx = isAr ? W - padX - iconS - 16 : padX + iconS + 16;
+    var tx = isAr ? (ix - 18) : (ix + iconS + 18);
+    var maxTxtW = mw - iconS - bw - 82;
 
-    ctx.fillStyle = p.accent;
-    ctx.font = "800 34px Cairo, 'IBM Plex Sans', sans-serif";
-    ctx.fillText(title, tx, topY + 26, W - padX * 2 - iconS - 210);
+    ctx.fillStyle = p.mastKicker;
+    ctx.font = "700 14.5px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(
+      isAr ? "ترتيلا  ✦  tarteela.com" : "TARTEELA  ✦  tarteela.com",
+      tx, topY + 27, maxTxtW
+    );
 
-    ctx.fillStyle = p.muted;
-    ctx.font = "600 18px Cairo, 'IBM Plex Sans', sans-serif";
-    ctx.fillText(subtitle, tx, topY + 54, W - padX * 2 - iconS - 210);
+    ctx.fillStyle = p.mastTitle;
+    ctx.font = "800 32px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(title, tx, topY + 62, maxTxtW);
 
-    if (badge) {
-      ctx.font = "700 17px Cairo, 'IBM Plex Sans', sans-serif";
-      var bw = Math.max(130, ctx.measureText(badge).width + 32);
-      var bx = isAr ? padX : W - padX - bw;
-      roundRect(ctx, bx, topY + 10, bw, 38, 19);
-      ctx.fillStyle = p.headBg;
-      ctx.fill();
-      ctx.strokeStyle = p.goldBorder;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.fillStyle = p.headInk;
-      ctx.textAlign = "center";
-      ctx.fillText(badge, bx + bw / 2, topY + 35);
-    }
-
-    // Divider hairline
-    ctx.beginPath();
-    ctx.moveTo(padX, topY + 74);
-    ctx.lineTo(W - padX, topY + 74);
-    ctx.strokeStyle = p.border;
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
+    ctx.fillStyle = p.mastSub;
+    ctx.font = "600 16.5px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(subtitle, tx, topY + 89, maxTxtW);
   }
 
   function drawBrandFooter(ctx, W, H, noteText, p, isAr) {
-    var padX = 56;
-    var footH = 92;
-    var fy = H - 44 - footH;
+    var padX = 52;
+    var footH = 100;
+    var fy = H - 42 - footH;
+    var fw = W - padX * 2;
 
-    ctx.beginPath();
-    ctx.moveTo(padX, fy);
-    ctx.lineTo(W - padX, fy);
-    ctx.strokeStyle = p.border;
-    ctx.lineWidth = 1.2;
+    // Ornamental diamond divider above footer
+    drawGoldDiamondRule(ctx, padX + 20, W - padX - 20, fy - 7, p);
+
+    // Framed gilded footer plaque
+    ctx.save();
+    roundRect(ctx, padX, fy + 4, fw, footH - 6, 16);
+    ctx.fillStyle = p.footBg;
+    ctx.shadowColor = p.cardShadow;
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    ctx.fill();
+    ctx.restore();
+
+    roundRect(ctx, padX, fy + 4, fw, footH - 6, 16);
+    ctx.strokeStyle = p.goldBorder;
+    ctx.lineWidth = 1.3;
     ctx.stroke();
 
-    var qrS = 72;
-    var qrX = isAr ? padX : W - padX - qrS;
+    // QR Code Plaque
+    var qrS = 74;
+    var qrX = isAr ? (padX + 14) : (padX + fw - 14 - qrS);
     var qrY = fy + 14;
     drawQrOnCanvas(ctx, qrX, qrY, qrS, p);
 
-    // QR caption next to QR
+    // QR Caption
     ctx.direction = isAr ? "rtl" : "ltr";
     ctx.textAlign = isAr ? "left" : "right";
-    var qtx = isAr ? qrX + qrS + 14 : qrX - 14;
+    var qtx = isAr ? (qrX + qrS + 14) : (qrX - 14);
     ctx.fillStyle = p.accent;
-    ctx.font = "800 18px Cairo, 'IBM Plex Sans', sans-serif";
-    ctx.fillText("tarteela.com", qtx, qrY + 26);
-    ctx.fillStyle = p.muted;
-    ctx.font = "600 14px Cairo, 'IBM Plex Sans', sans-serif";
-    ctx.fillText(isAr ? "امسح الرمز لتحميل تطبيق ترتيلا" : "Scan to download Tarteela App", qtx, qrY + 50);
+    ctx.font = "800 18.5px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText("tarteela.com", qtx, qrY + 24);
 
-    // Brand credit on opposite side
+    ctx.fillStyle = p.ink;
+    ctx.font = "700 13.5px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(isAr ? "امسح الرمز لتحميل تطبيق ترتيلا" : "Scan to download Tarteela App", qtx, qrY + 46);
+
+    ctx.fillStyle = p.gold;
+    ctx.font = "700 12px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText("App Store  ·  Google Play", qtx, qrY + 66);
+
+    // Brand Identity on Opposite Side (with mini Tarteela emblem)
+    var miniS = 40;
+    var mx = isAr ? (padX + fw - 16 - miniS) : (padX + 16);
+    var my = fy + 26;
+    if (iconImg) {
+      ctx.save();
+      roundRect(ctx, mx, my, miniS, miniS, 10);
+      ctx.clip();
+      ctx.drawImage(iconImg, mx, my, miniS, miniS);
+      ctx.restore();
+      roundRect(ctx, mx, my, miniS, miniS, 10);
+      ctx.strokeStyle = p.goldRich;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+    }
+
     ctx.textAlign = isAr ? "right" : "left";
-    var bx = isAr ? W - padX : padX;
+    var bx = isAr ? (mx - 13) : (mx + miniS + 13);
+    var maxNoteW = fw - qrS - miniS - 290;
     ctx.fillStyle = p.accent;
-    ctx.font = "800 20px Cairo, 'IBM Plex Sans', sans-serif";
-    ctx.fillText(isAr ? "ترتيلا — القرآن الكريم · مواقيت الصلاة · التقويم" : "Tarteela — Quran · Prayer Times · Calendar", bx, qrY + 28);
+    ctx.font = "800 19.5px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(
+      isAr ? "ترتيلا — تطبيق القرآن الكريم والمصحف الشريف" : "Tarteela — The Noble Quran & Mushaf App",
+      bx, qrY + 26, Math.max(300, maxNoteW)
+    );
     if (noteText) {
       ctx.fillStyle = p.muted;
-      ctx.font = "600 14px Cairo, 'IBM Plex Sans', sans-serif";
-      ctx.fillText(noteText, bx, qrY + 54);
+      ctx.font = "600 13.5px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(noteText, bx, qrY + 54, Math.max(300, maxNoteW));
     }
   }
 
@@ -328,7 +533,7 @@
 
     drawBrandHeader(ctx, W, title, sub, isAr ? city.ar : city.en, p, isAr);
 
-    var gx = 56, gy = 152, gw = W - 112;
+    var gx = 52, gy = 166, gw = W - 104;
     var gap = 10, colW = (gw - gap * 6) / 7;
     var wdNames = isAr ? T.WEEKDAYS_AR : T.WEEKDAYS_EN;
     var headH = 44;
@@ -336,9 +541,19 @@
     for (var wi = 0; wi < 7; wi++) {
       var colIdx = isAr ? (6 - wi) : wi;
       var cx = gx + colIdx * (colW + gap);
-      roundRect(ctx, cx, gy, colW, headH, 10);
-      ctx.fillStyle = wi === 5 ? p.goldBorder : p.headBg;
+      roundRect(ctx, cx, gy, colW, headH, 11);
+      if (wi === 5) {
+        ctx.fillStyle = p.isDark ? "rgba(249, 205, 129, 0.28)" : "#F2E2B6";
+      } else {
+        var whg = ctx.createLinearGradient(cx, gy, cx, gy + headH);
+        whg.addColorStop(0, p.headGrad1);
+        whg.addColorStop(1, p.headGrad2);
+        ctx.fillStyle = whg;
+      }
       ctx.fill();
+      ctx.strokeStyle = wi === 5 ? p.goldRich : p.goldSoftBorder;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
       ctx.fillStyle = wi === 5 ? (p.isDark ? "#FFF4D2" : "#6B4A1A") : p.headInk;
       ctx.textAlign = "center";
       ctx.font = "800 18px Cairo, 'IBM Plex Sans', sans-serif";
@@ -348,7 +563,7 @@
     var totalSlots = firstWd + cells.length;
     var numRows = Math.ceil(totalSlots / 7);
     var gridTop = gy + headH + 10;
-    var gridH = H - 156 - gridTop;
+    var gridH = H - 166 - gridTop;
     var rowH = (gridH - gap * (numRows - 1)) / numRows;
 
     cells.forEach(function (c, i) {
@@ -423,10 +638,10 @@
 
     drawBrandHeader(ctx, W, title, sub, isAr ? "تقويم أم القرى" : "Umm Al-Qura", p, isAr);
 
-    var padX = 52, startY = 150;
+    var padX = 52, startY = 166;
     var cols = 3, rows = 4, gapX = 16, gapY = 16;
     var boxW = (W - padX * 2 - gapX * (cols - 1)) / cols;
-    var boxH = (H - 156 - startY - gapY * (rows - 1)) / rows;
+    var boxH = (H - 166 - startY - gapY * (rows - 1)) / rows;
     var wdFull = isAr ? T.WEEKDAYS_AR : T.WEEKDAYS_EN_SHORT;
 
     for (var m = 1; m <= 12; m++) {
@@ -436,18 +651,36 @@
       var cCol = isAr ? (cols - 1 - cRaw) : cRaw;
       var bx = padX + cCol * (boxW + gapX);
       var by = startY + r * (boxH + gapY);
+      var isKeyMon = (isHijri && (m === 9 || m === 10 || m === 12));
 
+      // Elevated manuscript month card with soft print shadow
+      ctx.save();
       roundRect(ctx, bx, by, boxW, boxH, 16);
       ctx.fillStyle = p.card;
+      ctx.shadowColor = p.cardShadow;
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 2.5;
       ctx.fill();
-      ctx.strokeStyle = (isHijri && (m === 9 || m === 10 || m === 12)) ? p.goldBorder : p.border;
-      ctx.lineWidth = (isHijri && (m === 9 || m === 10 || m === 12)) ? 1.8 : 1;
+      ctx.restore();
+
+      roundRect(ctx, bx, by, boxW, boxH, 16);
+      ctx.strokeStyle = isKeyMon ? p.goldRich : p.border;
+      ctx.lineWidth = isKeyMon ? 1.8 : 1.1;
       ctx.stroke();
 
-      // Mini-month header bar
-      roundRect(ctx, bx + 8, by + 8, boxW - 16, 38, 10);
-      ctx.fillStyle = p.headBg;
+      // Rich gilded gradient mini-month header bar
+      var hhBar = 40;
+      ctx.save();
+      roundRect(ctx, bx + 7, by + 7, boxW - 14, hhBar, 10);
+      var hg = ctx.createLinearGradient(bx + 7, by + 7, bx + boxW - 7, by + 7 + hhBar);
+      hg.addColorStop(0, isKeyMon ? p.keyHeadGrad1 : p.headGrad1);
+      hg.addColorStop(1, isKeyMon ? p.keyHeadGrad2 : p.headGrad2);
+      ctx.fillStyle = hg;
       ctx.fill();
+      ctx.clip();
+      ctx.fillStyle = p.goldRich;
+      ctx.fillRect(bx + 7, by + 7 + hhBar - 2.2, boxW - 14, 2.2);
+      ctx.restore();
 
       var mCells = [], mFirstWd = 0, mTitle = "", mSub = "";
       if (isHijri) {
@@ -455,7 +688,7 @@
         var fg = T.hijriToGregorian(cfg.viewHy, m, 1, cfg.prefs.hijriAdj);
         var lg = T.hijriToGregorian(cfg.viewHy, m, mLen, cfg.prefs.hijriAdj);
         mFirstWd = T.getWeekday(fg.y, fg.m, fg.d);
-        mTitle = T.fmtNum(m, isAr) + " — " + (isAr ? T.HIJRI_MONTHS_AR[m - 1] : T.HIJRI_MONTHS_EN[m - 1]);
+        mTitle = T.fmtNum(m, isAr) + " — " + (isAr ? T.HIJRI_MONTHS_AR[m - 1] : T.HIJRI_MONTHS_EN[m - 1]) + (isKeyMon ? " ✦" : "");
         var gSpan = isAr
           ? (fg.m === lg.m ? T.GREG_MONTHS_AR[fg.m - 1] : T.GREG_MONTHS_AR[fg.m - 1] + "–" + T.GREG_MONTHS_AR[lg.m - 1]) + " " + T.toArDigits(lg.y)
           : (fg.m === lg.m ? T.GREG_MONTHS_EN[fg.m - 1].slice(0, 3) : T.GREG_MONTHS_EN[fg.m - 1].slice(0, 3) + "–" + T.GREG_MONTHS_EN[lg.m - 1].slice(0, 3)) + " " + lg.y;
@@ -483,12 +716,12 @@
       ctx.fillStyle = p.headInk;
       ctx.font = "800 18px Cairo, 'IBM Plex Sans', sans-serif";
       ctx.textAlign = isAr ? "right" : "left";
-      ctx.fillText(mTitle, isAr ? bx + boxW - 16 : bx + 16, by + 33, boxW * 0.54);
+      ctx.fillText(mTitle, isAr ? bx + boxW - 16 : bx + 16, by + 33, boxW * 0.56);
 
-      ctx.fillStyle = p.isDark ? "rgba(250,244,232,0.78)" : "rgba(249,205,129,0.92)";
+      ctx.fillStyle = "rgba(250, 244, 232, 0.84)";
       ctx.font = "600 12.5px Cairo, 'IBM Plex Sans', sans-serif";
       ctx.textAlign = isAr ? "left" : "right";
-      ctx.fillText(mSub, isAr ? bx + 16 : bx + boxW - 16, by + 32, boxW * 0.42);
+      ctx.fillText(mSub, isAr ? bx + 16 : bx + boxW - 16, by + 32, boxW * 0.40);
 
       // Full weekday names row (no single-letter abbreviations in Arabic)
       var innerX = bx + 9, innerW = boxW - 18, cw = innerW / 7;
@@ -565,44 +798,49 @@
     var mName = isAr ? T.HIJRI_MONTHS_AR[rep.targetHm - 1] : T.HIJRI_MONTHS_EN[rep.targetHm - 1];
     var bWd = T.getWeekday(rep.birthLocal.y, rep.birthLocal.m, rep.birthLocal.d);
 
-    // Centered top emblem
+    // Centered top emblem with gilded double frame + Tarteela wordmark
     if (iconImg) {
       ctx.save();
-      roundRect(ctx, W / 2 - 44, 68, 88, 88, 22);
+      roundRect(ctx, W / 2 - 44, 58, 88, 88, 22);
       ctx.clip();
-      ctx.drawImage(iconImg, W / 2 - 44, 68, 88, 88);
+      ctx.drawImage(iconImg, W / 2 - 44, 58, 88, 88);
       ctx.restore();
-      roundRect(ctx, W / 2 - 44, 68, 88, 88, 22);
-      ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 2; ctx.stroke();
+      roundRect(ctx, W / 2 - 44, 58, 88, 88, 22);
+      ctx.strokeStyle = p.goldRich; ctx.lineWidth = 2.4; ctx.stroke();
     }
 
     ctx.direction = isAr ? "rtl" : "ltr";
     ctx.textAlign = "center";
 
+    ctx.fillStyle = p.gold;
+    ctx.font = "800 17px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(isAr ? "ترتيلا  ✦  tarteela.com" : "TARTEELA  ✦  tarteela.com", W / 2, 174);
+
     // Kicker pill
     var kicker = isAr ? "تحرّي الهلال · بتوقيت " + city.ar : "Crescent Watch · " + city.en + " Local Time";
-    ctx.font = "700 20px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.font = "700 19px Cairo, 'IBM Plex Sans', sans-serif";
     var kw = ctx.measureText(kicker).width + 44;
-    roundRect(ctx, W / 2 - kw / 2, 182, kw, 42, 21);
+    roundRect(ctx, W / 2 - kw / 2, 190, kw, 40, 20);
     ctx.fillStyle = p.headBg; ctx.fill();
-    ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 1.3; ctx.stroke();
     ctx.fillStyle = p.headInk;
-    ctx.fillText(kicker, W / 2, 210);
+    ctx.fillText(kicker, W / 2, 217);
 
     // Title
     ctx.fillStyle = p.accent;
-    ctx.font = "800 50px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.font = "800 48px Cairo, 'IBM Plex Sans', sans-serif";
     ctx.fillText(
       isAr ? "ولادة هلال " + mName + " " + T.toArDigits(rep.targetHy) + " هـ" : mName + " " + rep.targetHy + " AH New Moon",
       W / 2, 294
     );
 
-    // Date + Birth time pill
+    // Date line + diamond rule
     var dateLine = (isAr ? T.WEEKDAYS_AR[bWd] + " " : T.WEEKDAYS_EN[bWd] + ", ")
       + T.formatHijriDate(rep.birthHijri, isAr) + " (" + T.formatGregorianDate(rep.birthLocal.y, rep.birthLocal.m, rep.birthLocal.d, isAr) + ")";
     ctx.fillStyle = p.muted;
-    ctx.font = "700 24px Cairo, 'IBM Plex Sans', sans-serif";
-    ctx.fillText(dateLine, W / 2, 344);
+    ctx.font = "700 23px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(dateLine, W / 2, 338);
+    drawGoldDiamondRule(ctx, 180, W - 180, 362, p);
 
     // Big Birth Time Hero Box
     roundRect(ctx, 130, 382, W - 260, 128, 22);
@@ -715,7 +953,7 @@
     drawBrandHeader(ctx, W, title, sub, isAr ? city.ar : city.en, p, isAr);
 
     var list = T.getNewMoonsForHijriYear(city, cfg.nmYear, cfg.prefs.hijriAdj, cfg.prefs.method, cfg.prefs.madhab);
-    var tx = 56, ty = 152, tw = W - 112;
+    var tx = 52, ty = 166, tw = W - 104;
     var colFracs = [0.13, 0.21, 0.11, 0.11, 0.11, 0.18, 0.15];
     var headers = isAr
       ? ["هلال شهر", "ولادة القمر", "شروق القمر", "غروب الشمس", "غروب القمر", "مكث الهلال", "غرة الشهر"]
@@ -729,9 +967,18 @@
       acc += cw;
     }
 
-    // Header row
+    // Header row with gilded gradient
+    ctx.save();
     roundRect(ctx, tx, ty, tw, 48, 12);
-    ctx.fillStyle = p.headBg; ctx.fill();
+    var nmhg = ctx.createLinearGradient(tx, ty, tx + tw, ty + 48);
+    nmhg.addColorStop(0, p.headGrad1);
+    nmhg.addColorStop(1, p.headGrad2);
+    ctx.fillStyle = nmhg;
+    ctx.fill();
+    ctx.clip();
+    ctx.fillStyle = p.goldRich;
+    ctx.fillRect(tx, ty + 45.5, tw, 2.5);
+    ctx.restore();
     ctx.fillStyle = p.headInk;
     ctx.textAlign = "center";
     ctx.font = "800 17px Cairo, 'IBM Plex Sans', sans-serif";
@@ -740,7 +987,7 @@
     });
 
     var rowTop = ty + 54;
-    var rowH = (H - 154 - rowTop) / 12;
+    var rowH = (H - 166 - rowTop) / 12;
     list.forEach(function (r, idx) {
       var ry = rowTop + idx * rowH;
       var isKey = (r.targetHm === 9 || r.targetHm === 10 || r.targetHm === 12);
@@ -820,8 +1067,8 @@
 
     drawBrandHeader(ctx, W, title, sub, isAr ? city.ar : city.en, p, isAr);
 
-    var tx = 52, ty = 152, tw = W - 104;
-    var colFracs = [0.14, 0.14, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12];
+    var tx = 52, ty = 166, tw = W - 104;
+    var colFracs = [0.15, 0.13, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12];
     var headers = isAr
       ? ["اليوم", "الموافق", "الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"]
       : ["Day", "Date", "Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
@@ -834,15 +1081,24 @@
       acc += cw;
     }
 
+    ctx.save();
     roundRect(ctx, tx, ty, tw, 46, 11);
-    ctx.fillStyle = p.headBg; ctx.fill();
+    var imhg = ctx.createLinearGradient(tx, ty, tx + tw, ty + 46);
+    imhg.addColorStop(0, p.headGrad1);
+    imhg.addColorStop(1, p.headGrad2);
+    ctx.fillStyle = imhg;
+    ctx.fill();
+    ctx.clip();
+    ctx.fillStyle = p.goldRich;
+    ctx.fillRect(tx, ty + 43.5, tw, 2.5);
+    ctx.restore();
     ctx.fillStyle = p.headInk;
     ctx.textAlign = "center";
     ctx.font = "800 17px Cairo, 'IBM Plex Sans', sans-serif";
     headers.forEach(function (h, hi) { ctx.fillText(h, colXs[hi].x + colXs[hi].w / 2, ty + 30); });
 
     var rowTop = ty + 52;
-    var rowH = (H - 154 - rowTop) / rows.length;
+    var rowH = (H - 166 - rowTop) / rows.length;
     rows.forEach(function (r, idx) {
       var ry = rowTop + idx * rowH;
       var wd = T.getWeekday(r.y, r.m, r.d);
