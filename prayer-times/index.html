@@ -301,12 +301,19 @@
             font-size: 1.05rem; font-weight: 800; color: var(--accent); line-height: 1.25;
         }
         .lunar-card--birth .lunar-card__title { color: var(--paper-on-navy); }
+        .lunar-card__links {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
         .lunar-card__link {
+            display: inline-flex; align-items: center; gap: 5px;
             font-size: 0.78rem; font-weight: 700; color: var(--icon-gold);
             border: 1px solid rgba(249, 205, 129, 0.34); padding: 4px 11px; border-radius: 999px;
             white-space: nowrap;
         }
         .lunar-card__link:hover { background: rgba(249, 205, 129, 0.16); }
+        .lunar-card__link--gold {
+            background: rgba(249, 205, 129, 0.18); border-color: rgba(249, 205, 129, 0.55);
+        }
         .lunar-metrics {
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
         }
@@ -372,13 +379,46 @@
         .month-head__title { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
         .month-head__sub { font-size: 0.86rem; color: var(--muted); }
         .month-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-        .print-btn {
-            display: inline-flex; align-items: center; gap: 6px;
-            border: 1px solid var(--border); background: var(--paper); color: var(--accent);
-            font-family: inherit; font-size: 0.82rem; font-weight: 700;
-            padding: 6px 13px; border-radius: 999px; cursor: pointer;
+        .imsak-export-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 10px 14px; margin-bottom: 16px; padding: 12px 15px;
+            background: var(--paper); border: 1px solid var(--border); border-radius: 14px;
         }
-        .print-btn:hover { background: var(--accent); color: var(--paper-on-navy); border-color: var(--accent); }
+        .imsak-export-bar__left {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        }
+        .imsak-export-bar__lbl {
+            font-size: 0.82rem; font-weight: 800; color: var(--brown);
+        }
+        .imsak-export-bar__actions {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        }
+        .exp-mini-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: inherit; font-size: 0.82rem; font-weight: 800;
+            padding: 7px 14px; border-radius: 999px; cursor: pointer;
+            transition: all 0.15s ease; border: 1px solid transparent;
+        }
+        .exp-mini-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .exp-mini-btn--gold {
+            background: linear-gradient(135deg, #F9CD81, #C69220); color: var(--navy-deep);
+        }
+        .exp-mini-btn--gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
+        .exp-mini-btn--navy {
+            background: linear-gradient(145deg, var(--navy-deep), var(--accent)); color: var(--paper-on-navy);
+        }
+        .exp-mini-btn--navy:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .exp-mini-btn--outline {
+            background: var(--paper-elevated); color: var(--accent); border-color: var(--accent);
+        }
+        .exp-mini-btn--outline:hover { background: var(--accent); color: var(--paper-on-navy); }
+        .imsak-export-status {
+            font-size: 0.78rem; font-weight: 700; color: var(--success);
+        }
+        .imsak-more-link {
+            font-size: 0.78rem; font-weight: 700; color: var(--gold);
+            text-decoration: underline; text-underline-offset: 3px;
+        }
 
         .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
         table.pt-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px; }
@@ -449,7 +489,7 @@
             .privacy-note { margin-inline-start: 0; }
         }
         @media print {
-            .site-nav, .city-bar, .quick-cities, .settings-card, .day-bar, .prayer-grid, .month-controls, .promo-row, .site-footer, .countdown-card { display: none !important; }
+            .site-nav, .city-bar, .quick-cities, .settings-card, .day-bar, .prayer-grid, .lunar-strip, .month-controls, .imsak-export-bar, .promo-row, .site-footer, .countdown-card { display: none !important; }
             .pt-hero { background: #fff !important; color: #000 !important; padding: 12px 0 !important; }
             .pt-hero::after { display: none; }
             .pt-hero__city, .pt-hero__dates, .pt-hero__hijri { color: #000 !important; }
@@ -534,6 +574,7 @@
                     <button class="day-btn" id="btn-prev-day" type="button"><span data-lang-ar>اليوم السابق</span><span data-lang-en>Prev Day</span></button>
                     <button class="day-btn" id="btn-today" type="button"><span data-lang-ar>اليوم</span><span data-lang-en>Today</span></button>
                     <button class="day-btn" id="btn-next-day" type="button"><span data-lang-ar>اليوم التالي</span><span data-lang-en>Next Day</span></button>
+                    <a class="day-btn" href="#month-card" style="background:var(--gold-soft);border-color:rgba(184,134,11,0.45);color:var(--brown)"><span data-lang-ar>طباعة الإمساكية ↓</span><span data-lang-en>Print Timetable ↓</span></a>
                 </div>
             </div>
 
@@ -567,7 +608,7 @@
             </div>
 
             <!-- Monthly Timetable -->
-            <section class="month-card">
+            <section class="month-card" id="month-card">
                 <div class="month-head">
                     <div>
                         <h2 class="month-head__title" id="month-title">—</h2>
@@ -581,10 +622,42 @@
                         <button class="day-btn" id="btn-prev-month" type="button">‹</button>
                         <button class="day-btn" id="btn-cur-month" type="button"><span data-lang-ar>الحالي</span><span data-lang-en>Current</span></button>
                         <button class="day-btn" id="btn-next-month" type="button">›</button>
-                        <button class="print-btn" id="btn-print" type="button">
-                            <span data-lang-ar>طباعة الجدول</span>
-                            <span data-lang-en>Print</span>
+                    </div>
+                </div>
+
+                <!-- Inline Imsakiyah Export Bar (No Popups) -->
+                <div class="imsak-export-bar">
+                    <div class="imsak-export-bar__left">
+                        <span class="imsak-export-bar__lbl">
+                            <span data-lang-ar>تصدير الإمساكية (مع QR ترتيلا):</span>
+                            <span data-lang-en>Export Imsakiyah (with Tarteela QR):</span>
+                        </span>
+                        <div class="seg-pills" id="imsak-theme-pills">
+                            <button class="seg-btn is-active" data-theme="parchment" type="button"><span data-lang-ar>ورق المصحف</span><span data-lang-en>Parchment</span></button>
+                            <button class="seg-btn" data-theme="navy" type="button"><span data-lang-ar>كحلي مذهّب</span><span data-lang-en>Navy</span></button>
+                        </div>
+                        <span class="imsak-export-status" id="imsak-exp-status"></span>
+                    </div>
+                    <div class="imsak-export-bar__actions">
+                        <button class="exp-mini-btn exp-mini-btn--gold" id="imsak-btn-png" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span data-lang-ar>حفظ صورة PNG</span>
+                            <span data-lang-en>Save PNG</span>
                         </button>
+                        <button class="exp-mini-btn exp-mini-btn--navy" id="imsak-btn-share" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            <span data-lang-ar>مشاركة</span>
+                            <span data-lang-en>Share</span>
+                        </button>
+                        <button class="exp-mini-btn exp-mini-btn--outline" id="imsak-btn-pdf" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span data-lang-ar>حفظ PDF / طباعة</span>
+                            <span data-lang-en>Save PDF / Print</span>
+                        </button>
+                        <a class="imsak-more-link" href="/calendar/?export=year#export-studio">
+                            <span data-lang-ar>تقاويم السنة والهلال ←</span>
+                            <span data-lang-en>Year &amp; Crescent Cards →</span>
+                        </a>
                     </div>
                 </div>
 
@@ -617,6 +690,7 @@
                     </div>
                     <div class="promo-actions">
                         <a class="btn-outline" href="/calendar/"><span data-lang-ar>افتح التقويم ←</span><span data-lang-en>Open Calendar →</span></a>
+                        <a class="btn-gold" href="/calendar/?export=year#export-studio"><span data-lang-ar>طباعة تقويم السنة</span><span data-lang-en>Print Year Calendar</span></a>
                     </div>
                 </div>
 
@@ -643,6 +717,7 @@
     <script src="/assets/js/adhan.umd.min.js"></script>
     <script src="/assets/js/suncalc.js"></script>
     <script src="/assets/js/islamic-core.js"></script>
+    <script src="/assets/js/export-studio.js"></script>
     <script>
     (function () {
       "use strict";
@@ -830,7 +905,12 @@
                 + '<span class="lunar-card__kicker">' + (dayConj ? (isAr ? "يوم ولادة القمر (اليوم)" : "New Moon Conjunction (Today)") : (isAr ? "ولادة الهلال القادم · تحرّي الشهر" : "Next New Moon · Month Watch")) + '</span>'
                 + '<div class="lunar-card__title">' + (isAr ? "هلال " + nmMonth + " " + T.toArDigits(nm.targetHy) + " هـ" : nmMonth + " " + nm.targetHy + " AH New Moon") + '</div>'
               + '</div>'
+              + '<div class="lunar-card__links">'
+              + '<a class="lunar-card__link lunar-card__link--gold" href="/calendar/?export=crescent&hy=' + nm.targetHy + '&hm=' + nm.targetHm + '#export-studio">'
+              + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+              + (isAr ? "طباعة البطاقة" : "Print Card") + '</a>'
               + '<a class="lunar-card__link" href="/calendar/#new-moons">' + (isAr ? "جدول السنة ←" : "Year Table →") + '</a>'
+              + '</div>'
             + '</div>'
             + '<div class="lunar-metrics lunar-metrics--4">'
               + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "الولادة" : "Birth") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.birthDate, city.tz, isAr, prefs.use24) + '</span></div>'
@@ -996,7 +1076,53 @@
       document.getElementById("btn-cur-month").addEventListener("click", function () {
         syncMonthToToday(); renderMonthlyTable();
       });
-      document.getElementById("btn-print").addEventListener("click", function () { window.print(); });
+
+      // Inline Imsakiyah Export (PNG / Share / A4 PDF — no popups)
+      var imsakTheme = "parchment";
+      var imsakCanvas = document.createElement("canvas");
+      function getImsakExportCfg() {
+        return {
+          template: "imsakiyah",
+          theme: imsakTheme,
+          isAr: isAr,
+          prefs: prefs,
+          calMode: tableMode,
+          viewHy: viewHy,
+          viewHm: viewHm,
+          viewGy: viewGy,
+          viewGm: viewGm
+        };
+      }
+      function setImsakStatus(msg) {
+        var el = document.getElementById("imsak-exp-status");
+        el.textContent = msg;
+        if (msg) setTimeout(function () { if (el.textContent === msg) el.textContent = ""; }, 3000);
+      }
+      document.querySelectorAll("#imsak-theme-pills .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          imsakTheme = b.dataset.theme;
+          document.querySelectorAll("#imsak-theme-pills .seg-btn").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        });
+      });
+      document.getElementById("imsak-btn-png").addEventListener("click", function () {
+        if (!window.TarteelaExport) return;
+        setImsakStatus(isAr ? "جاري حفظ الصورة…" : "Saving PNG…");
+        window.TarteelaExport.downloadPng(imsakCanvas, getImsakExportCfg()).then(function () {
+          setImsakStatus(isAr ? "تم الحفظ ✓" : "Saved ✓");
+        });
+      });
+      document.getElementById("imsak-btn-share").addEventListener("click", function () {
+        if (!window.TarteelaExport) return;
+        setImsakStatus(isAr ? "جاري التجهيز…" : "Preparing…");
+        window.TarteelaExport.sharePng(imsakCanvas, getImsakExportCfg()).then(function (r) {
+          setImsakStatus(r === "cancelled" ? "" : (isAr ? "تم التجهيز ✓" : "Ready ✓"));
+        });
+      });
+      document.getElementById("imsak-btn-pdf").addEventListener("click", function () {
+        if (!window.TarteelaExport) return;
+        setImsakStatus(isAr ? "جاري فتح الطباعة…" : "Opening print…");
+        window.TarteelaExport.printPdf(imsakCanvas, getImsakExportCfg());
+      });
 
       syncMonthToToday();
       var toggleLang = T.initLang(function (ar) {

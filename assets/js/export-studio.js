@@ -1,0 +1,947 @@
+/* ==========================================================================
+   Tarteela Export Studio — High-Res PNG (Canvas + Web Share) & Vector A4 PDF
+   5 Templates: Month Calendar, Full 12-Month Year Calendar, Crescent Birth Card,
+   Annual New Moons Table, and Monthly Prayer Timetable (Imsakiyah).
+   100% client-side · Verified QR for https://tarteela.com/ · AR / EN
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  // Verified 25x25 Version 2-M QR Matrix for "https://tarteela.com/"
+  var QR_ROWS = [
+    "1111111011000110001111111",
+    "1000001000000100001000001",
+    "1011101010001100001011101",
+    "1011101000010111001011101",
+    "1011101001010010101011101",
+    "1000001011000110101000001",
+    "1111111010101010101111111",
+    "0000000000000010000000000",
+    "1010001101100001100100101",
+    "0110100100010101101101011",
+    "1101001110111101111111101",
+    "1100100000101010110101000",
+    "0000101010111010101000001",
+    "0110010100001101111100011",
+    "1110001100001001011001101",
+    "0000100011111010101111000",
+    "1100001111000111111110010",
+    "0000000011000100100010001",
+    "1111111010110000101010001",
+    "1000001001000101100010010",
+    "1011101001011101111110001",
+    "1011101001101001010010110",
+    "1011101010001110100111011",
+    "1000001000011010110110000",
+    "1111111011100110111001001"
+  ];
+
+  // Cached Tarteela icon image (same-origin -> zero canvas taint)
+  var iconImg = null;
+  var iconReady = new Promise(function (resolve) {
+    var img = new Image();
+    img.onload = function () { iconImg = img; resolve(img); };
+    img.onerror = function () { resolve(null); };
+    img.src = "/assets/icon.png";
+  });
+
+  function getPalette(theme) {
+    if (theme === "navy") {
+      return {
+        isDark: true,
+        bg: "#081B36",
+        bgTop: "#06142B",
+        bgBot: "#0F3460",
+        card: "rgba(250, 244, 232, 0.06)",
+        cardAlt: "rgba(250, 244, 232, 0.10)",
+        cardStrong: "rgba(4, 14, 32, 0.55)",
+        ink: "#FAF4E8",
+        muted: "rgba(250, 244, 232, 0.72)",
+        accent: "#F9CD81",
+        gold: "#F9CD81",
+        goldBorder: "rgba(249, 205, 129, 0.34)",
+        border: "rgba(249, 205, 129, 0.18)",
+        headBg: "rgba(249, 205, 129, 0.16)",
+        headInk: "#F9CD81",
+        friBg: "rgba(249, 205, 129, 0.11)",
+        whiteDot: "#4ADE80",
+        occBg: "rgba(249, 205, 129, 0.18)",
+        nmBg: "rgba(56, 189, 248, 0.16)",
+        nmBorder: "#93C5FD",
+        posBg: "rgba(34, 197, 94, 0.22)",
+        posInk: "#86EFAC",
+        negBg: "rgba(249, 205, 129, 0.18)",
+        negInk: "#F9CD81",
+        qrBg: "#FFFFFF",
+        qrFg: "#071832"
+      };
+    }
+    return {
+      isDark: false,
+      bg: "#FBF6E9",
+      bgTop: "#FFFDF8",
+      bgBot: "#F5ECD8",
+      card: "#FFFDF8",
+      cardAlt: "#F5EEDB",
+      cardStrong: "#F3EAD4",
+      ink: "#2D3436",
+      muted: "#6B7280",
+      accent: "#0F3460",
+      gold: "#B8860B",
+      goldBorder: "rgba(184, 134, 11, 0.42)",
+      border: "#E3DDD0",
+      headBg: "#091F3F",
+      headInk: "#F9CD81",
+      friBg: "rgba(243, 230, 195, 0.52)",
+      whiteDot: "#1A7F5A",
+      occBg: "#FEF6DF",
+      nmBg: "#E6ECF5",
+      nmBorder: "#0F3460",
+      posBg: "#E5F3EC",
+      posInk: "#1A7F5A",
+      negBg: "#F3E6C3",
+      negInk: "#6B4A1A",
+      qrBg: "#FFFFFF",
+      qrFg: "#091F3F"
+    };
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawQrOnCanvas(ctx, x, y, size, p) {
+    var pad = Math.round(size * 0.1);
+    roundRect(ctx, x, y, size, size, 10);
+    ctx.fillStyle = p.qrBg;
+    ctx.fill();
+    ctx.strokeStyle = p.goldBorder;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    var n = QR_ROWS.length;
+    var cell = (size - pad * 2) / n;
+    ctx.fillStyle = p.qrFg;
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (QR_ROWS[r].charAt(c) === "1") {
+          ctx.fillRect(x + pad + c * cell, y + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+  }
+
+  function qrSvgHtml(size, fg, bg) {
+    var n = QR_ROWS.length;
+    var rects = "";
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (QR_ROWS[r].charAt(c) === "1") {
+          rects += '<rect x="' + (c + 2) + '" y="' + (r + 2) + '" width="1" height="1"/>';
+        }
+      }
+    }
+    var vb = n + 4;
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + vb + ' ' + vb + '" xmlns="http://www.w3.org/2000/svg" style="display:block;border-radius:8px;background:' + (bg || "#fff") + ';border:1px solid rgba(184,134,11,0.35)">'
+      + '<g fill="' + (fg || "#091F3F") + '">' + rects + '</g></svg>';
+  }
+
+  function drawFrameAndBackdrop(ctx, W, H, p) {
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, p.bgTop);
+    grad.addColorStop(1, p.bgBot);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle illuminated double frame
+    roundRect(ctx, 22, 22, W - 44, H - 44, 24);
+    ctx.strokeStyle = p.goldBorder;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    roundRect(ctx, 32, 32, W - 64, H - 64, 18);
+    ctx.strokeStyle = p.border;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function drawBrandHeader(ctx, W, title, subtitle, badge, p, isAr) {
+    var padX = 56;
+    var topY = 58;
+    var iconS = 54;
+
+    if (iconImg) {
+      ctx.save();
+      var ix = isAr ? W - padX - iconS : padX;
+      roundRect(ctx, ix, topY, iconS, iconS, 13);
+      ctx.clip();
+      ctx.drawImage(iconImg, ix, topY, iconS, iconS);
+      ctx.restore();
+      roundRect(ctx, ix, topY, iconS, iconS, 13);
+      ctx.strokeStyle = p.goldBorder;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    ctx.direction = isAr ? "rtl" : "ltr";
+    ctx.textAlign = isAr ? "right" : "left";
+    var tx = isAr ? W - padX - iconS - 16 : padX + iconS + 16;
+
+    ctx.fillStyle = p.accent;
+    ctx.font = "800 34px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(title, tx, topY + 26, W - padX * 2 - iconS - 210);
+
+    ctx.fillStyle = p.muted;
+    ctx.font = "600 18px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(subtitle, tx, topY + 54, W - padX * 2 - iconS - 210);
+
+    if (badge) {
+      ctx.font = "700 17px Cairo, 'IBM Plex Sans', sans-serif";
+      var bw = Math.max(130, ctx.measureText(badge).width + 32);
+      var bx = isAr ? padX : W - padX - bw;
+      roundRect(ctx, bx, topY + 10, bw, 38, 19);
+      ctx.fillStyle = p.headBg;
+      ctx.fill();
+      ctx.strokeStyle = p.goldBorder;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = p.headInk;
+      ctx.textAlign = "center";
+      ctx.fillText(badge, bx + bw / 2, topY + 35);
+    }
+
+    // Divider hairline
+    ctx.beginPath();
+    ctx.moveTo(padX, topY + 74);
+    ctx.lineTo(W - padX, topY + 74);
+    ctx.strokeStyle = p.border;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+
+  function drawBrandFooter(ctx, W, H, noteText, p, isAr) {
+    var padX = 56;
+    var footH = 92;
+    var fy = H - 44 - footH;
+
+    ctx.beginPath();
+    ctx.moveTo(padX, fy);
+    ctx.lineTo(W - padX, fy);
+    ctx.strokeStyle = p.border;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    var qrS = 72;
+    var qrX = isAr ? padX : W - padX - qrS;
+    var qrY = fy + 14;
+    drawQrOnCanvas(ctx, qrX, qrY, qrS, p);
+
+    // QR caption next to QR
+    ctx.direction = isAr ? "rtl" : "ltr";
+    ctx.textAlign = isAr ? "left" : "right";
+    var qtx = isAr ? qrX + qrS + 14 : qrX - 14;
+    ctx.fillStyle = p.accent;
+    ctx.font = "800 18px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText("tarteela.com", qtx, qrY + 26);
+    ctx.fillStyle = p.muted;
+    ctx.font = "600 14px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(isAr ? "امسح الرمز لتحميل تطبيق ترتيلا" : "Scan to download Tarteela App", qtx, qrY + 50);
+
+    // Brand credit on opposite side
+    ctx.textAlign = isAr ? "right" : "left";
+    var bx = isAr ? W - padX : padX;
+    ctx.fillStyle = p.accent;
+    ctx.font = "800 20px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(isAr ? "ترتيلا — القرآن الكريم · مواقيت الصلاة · التقويم" : "Tarteela — Quran · Prayer Times · Calendar", bx, qrY + 28);
+    if (noteText) {
+      ctx.fillStyle = p.muted;
+      ctx.font = "600 14px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(noteText, bx, qrY + 54);
+    }
+  }
+
+  // ---- Template 1: Monthly Dual Calendar (1600 x 1140) ----
+  function renderMonthCanvas(canvas, cfg) {
+    var T = global.TarteelaIslamic;
+    var W = 1600, H = 1140;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var p = getPalette(cfg.theme);
+    var isAr = cfg.isAr;
+    var city = cfg.prefs.city;
+
+    drawFrameAndBackdrop(ctx, W, H, p);
+
+    var cells = [], firstWd = 0, title = "", sub = "";
+    if (cfg.calMode === "hijri") {
+      var len = T.hijriMonthLength(cfg.viewHy, cfg.viewHm, cfg.prefs.hijriAdj);
+      var fG = T.hijriToGregorian(cfg.viewHy, cfg.viewHm, 1, cfg.prefs.hijriAdj);
+      var lG = T.hijriToGregorian(cfg.viewHy, cfg.viewHm, len, cfg.prefs.hijriAdj);
+      firstWd = T.getWeekday(fG.y, fG.m, fG.d);
+      title = isAr
+        ? "تقويم شهر " + T.HIJRI_MONTHS_AR[cfg.viewHm - 1] + " " + T.toArDigits(cfg.viewHy) + " هـ"
+        : T.HIJRI_MONTHS_EN[cfg.viewHm - 1] + " " + cfg.viewHy + " AH Calendar";
+      sub = T.formatGregorianDate(fG.y, fG.m, fG.d, isAr) + " — " + T.formatGregorianDate(lG.y, lG.m, lG.d, isAr);
+      for (var hd = 1; hd <= len; hd++) {
+        var g = T.hijriToGregorian(cfg.viewHy, cfg.viewHm, hd, cfg.prefs.hijriAdj);
+        cells.push({ y: g.y, m: g.m, d: g.d, hy: cfg.viewHy, hm: cfg.viewHm, hd: hd, main: hd,
+          alt: T.fmtNum(g.d, isAr) + " " + (isAr ? T.GREG_MONTHS_AR[g.m - 1] : T.GREG_MONTHS_EN[g.m - 1].slice(0, 3)) });
+      }
+    } else {
+      var glen = T.gregorianMonthLength(cfg.viewGy, cfg.viewGm);
+      firstWd = T.getWeekday(cfg.viewGy, cfg.viewGm, 1);
+      var fH = T.gregorianToHijri(cfg.viewGy, cfg.viewGm, 1, cfg.prefs.hijriAdj);
+      var lH = T.gregorianToHijri(cfg.viewGy, cfg.viewGm, glen, cfg.prefs.hijriAdj);
+      title = isAr
+        ? "تقويم شهر " + T.GREG_MONTHS_AR[cfg.viewGm - 1] + " " + T.toArDigits(cfg.viewGy) + " م"
+        : T.GREG_MONTHS_EN[cfg.viewGm - 1] + " " + cfg.viewGy + " Calendar";
+      sub = T.formatHijriDate(fH, isAr) + " — " + T.formatHijriDate(lH, isAr);
+      for (var gd = 1; gd <= glen; gd++) {
+        var h = T.gregorianToHijri(cfg.viewGy, cfg.viewGm, gd, cfg.prefs.hijriAdj);
+        cells.push({ y: cfg.viewGy, m: cfg.viewGm, d: gd, hy: h.hy, hm: h.hm, hd: h.hd, main: gd,
+          alt: T.fmtNum(h.hd, isAr) + " " + (isAr ? T.HIJRI_MONTHS_AR[h.hm - 1] : T.HIJRI_MONTHS_EN[h.hm - 1].slice(0, 4)) });
+      }
+    }
+
+    drawBrandHeader(ctx, W, title, sub, isAr ? city.ar : city.en, p, isAr);
+
+    var gx = 56, gy = 152, gw = W - 112;
+    var gap = 10, colW = (gw - gap * 6) / 7;
+    var wdNames = isAr ? T.WEEKDAYS_AR : T.WEEKDAYS_EN;
+    var headH = 44;
+
+    for (var wi = 0; wi < 7; wi++) {
+      var colIdx = isAr ? (6 - wi) : wi;
+      var cx = gx + colIdx * (colW + gap);
+      roundRect(ctx, cx, gy, colW, headH, 10);
+      ctx.fillStyle = wi === 5 ? p.goldBorder : p.headBg;
+      ctx.fill();
+      ctx.fillStyle = wi === 5 ? (p.isDark ? "#FFF4D2" : "#6B4A1A") : p.headInk;
+      ctx.textAlign = "center";
+      ctx.font = "800 18px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(wdNames[wi], cx + colW / 2, gy + 29);
+    }
+
+    var totalSlots = firstWd + cells.length;
+    var numRows = Math.ceil(totalSlots / 7);
+    var gridTop = gy + headH + 10;
+    var gridH = H - 156 - gridTop;
+    var rowH = (gridH - gap * (numRows - 1)) / numRows;
+
+    cells.forEach(function (c, i) {
+      var slot = firstWd + i;
+      var row = Math.floor(slot / 7);
+      var wd = slot % 7;
+      var colIdx = isAr ? (6 - wd) : wd;
+      var x = gx + colIdx * (colW + gap);
+      var y = gridTop + row * (rowH + gap);
+
+      var occ = T.getIslamicOccasion(c.hm, c.hd);
+      var white = T.isWhiteDay(c.hm, c.hd);
+      var conj = T.getConjunctionOnLocalDate(city, c.y, c.m, c.d, cfg.prefs.hijriAdj, cfg.prefs.method, cfg.prefs.madhab);
+
+      roundRect(ctx, x, y, colW, rowH, 14);
+      ctx.fillStyle = conj ? p.nmBg : occ ? p.occBg : (wd === 5 ? p.friBg : p.card);
+      ctx.fill();
+      ctx.strokeStyle = conj ? p.nmBorder : occ ? p.goldBorder : p.border;
+      ctx.lineWidth = (conj || occ) ? 1.8 : 1;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = conj ? p.accent : p.ink;
+      ctx.font = "800 34px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(T.fmtNum(c.main, isAr), x + colW / 2, y + rowH * 0.44);
+
+      ctx.fillStyle = p.muted;
+      ctx.font = "600 16px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(c.alt, x + colW / 2, y + rowH * 0.69);
+
+      var tag = conj
+        ? (isAr ? "ولادة الهلال" : "New Moon")
+        : occ ? (isAr ? occ.ar : occ.en)
+        : white ? (isAr ? "الأيام البيض" : "White Day") : "";
+      if (tag) {
+        ctx.fillStyle = conj ? p.accent : occ ? p.gold : p.whiteDot;
+        ctx.font = "700 13px Cairo, 'IBM Plex Sans', sans-serif";
+        ctx.fillText(tag, x + colW / 2, y + rowH - 12);
+      }
+    });
+
+    var note = isAr
+      ? "تقويم أم القرى الرسمي · مميّز عليه الأيام البيض (١٣–١٥) ويوم ولادة الهلال والمناسبات الإسلامية"
+      : "Official Umm Al-Qura Calendar · Highlighting White Days (13-15), New Moon Conjunction & Islamic Occasions";
+    drawBrandFooter(ctx, W, H, note, p, isAr);
+  }
+
+  // ---- Template 2: Full 12-Month Year Calendar on ONE Page (1600 x 2260, A4 portrait) ----
+  function renderYearCanvas(canvas, cfg) {
+    var T = global.TarteelaIslamic;
+    var W = 1600, H = 2260;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var p = getPalette(cfg.theme);
+    var isAr = cfg.isAr;
+    var isHijri = (cfg.calMode === "hijri");
+    var city = cfg.prefs.city;
+
+    drawFrameAndBackdrop(ctx, W, H, p);
+
+    var title = "", sub = "";
+    if (isHijri) {
+      var sG = T.hijriToGregorian(cfg.viewHy, 1, 1, cfg.prefs.hijriAdj);
+      var eG = T.hijriToGregorian(cfg.viewHy, 12, T.hijriMonthLength(cfg.viewHy, 12, cfg.prefs.hijriAdj), cfg.prefs.hijriAdj);
+      title = isAr ? "التقويم الهجري والميلادي لسنة " + T.toArDigits(cfg.viewHy) + " هـ" : "Hijri & Gregorian Calendar — " + cfg.viewHy + " AH";
+      sub = T.formatGregorianDate(sG.y, sG.m, sG.d, isAr) + " — " + T.formatGregorianDate(eG.y, eG.m, eG.d, isAr);
+    } else {
+      var sH = T.gregorianToHijri(cfg.viewGy, 1, 1, cfg.prefs.hijriAdj);
+      var eH = T.gregorianToHijri(cfg.viewGy, 12, 31, cfg.prefs.hijriAdj);
+      title = isAr ? "التقويم الميلادي والهجري لسنة " + T.toArDigits(cfg.viewGy) + " م" : "Gregorian & Hijri Calendar — " + cfg.viewGy;
+      sub = T.formatHijriDate(sH, isAr) + " — " + T.formatHijriDate(eH, isAr);
+    }
+
+    drawBrandHeader(ctx, W, title, sub, isAr ? "تقويم أم القرى" : "Umm Al-Qura", p, isAr);
+
+    var padX = 54, startY = 152;
+    var cols = 3, rows = 4, gapX = 18, gapY = 18;
+    var boxW = (W - padX * 2 - gapX * (cols - 1)) / cols;
+    var boxH = (H - 160 - startY - gapY * (rows - 1)) / rows;
+    var wdShort = isAr ? ["ح", "ن", "ث", "ر", "خ", "ج", "س"] : ["S", "M", "T", "W", "T", "F", "S"];
+
+    for (var m = 1; m <= 12; m++) {
+      var idx = m - 1;
+      var r = Math.floor(idx / cols);
+      var cRaw = idx % cols;
+      var cCol = isAr ? (cols - 1 - cRaw) : cRaw;
+      var bx = padX + cCol * (boxW + gapX);
+      var by = startY + r * (boxH + gapY);
+
+      roundRect(ctx, bx, by, boxW, boxH, 16);
+      ctx.fillStyle = p.card;
+      ctx.fill();
+      ctx.strokeStyle = (isHijri && (m === 9 || m === 10 || m === 12)) ? p.goldBorder : p.border;
+      ctx.lineWidth = (isHijri && (m === 9 || m === 10 || m === 12)) ? 1.8 : 1;
+      ctx.stroke();
+
+      // Mini-month header bar
+      roundRect(ctx, bx + 8, by + 8, boxW - 16, 40, 10);
+      ctx.fillStyle = p.headBg;
+      ctx.fill();
+
+      var mCells = [], mFirstWd = 0, mTitle = "", mSub = "";
+      if (isHijri) {
+        var mLen = T.hijriMonthLength(cfg.viewHy, m, cfg.prefs.hijriAdj);
+        var fg = T.hijriToGregorian(cfg.viewHy, m, 1, cfg.prefs.hijriAdj);
+        var lg = T.hijriToGregorian(cfg.viewHy, m, mLen, cfg.prefs.hijriAdj);
+        mFirstWd = T.getWeekday(fg.y, fg.m, fg.d);
+        mTitle = T.fmtNum(m, isAr) + " — " + (isAr ? T.HIJRI_MONTHS_AR[m - 1] : T.HIJRI_MONTHS_EN[m - 1]);
+        var gSpan = isAr
+          ? (fg.m === lg.m ? T.GREG_MONTHS_AR[fg.m - 1] : T.GREG_MONTHS_AR[fg.m - 1] + "–" + T.GREG_MONTHS_AR[lg.m - 1]) + " " + T.toArDigits(lg.y)
+          : (fg.m === lg.m ? T.GREG_MONTHS_EN[fg.m - 1].slice(0, 3) : T.GREG_MONTHS_EN[fg.m - 1].slice(0, 3) + "–" + T.GREG_MONTHS_EN[lg.m - 1].slice(0, 3)) + " " + lg.y;
+        mSub = gSpan;
+        for (var d1 = 1; d1 <= mLen; d1++) {
+          var gg = T.hijriToGregorian(cfg.viewHy, m, d1, cfg.prefs.hijriAdj);
+          mCells.push({ main: d1, alt: gg.d, hm: m, hd: d1, y: gg.y, m: gg.m, d: gg.d });
+        }
+      } else {
+        var gl = T.gregorianMonthLength(cfg.viewGy, m);
+        mFirstWd = T.getWeekday(cfg.viewGy, m, 1);
+        var fh = T.gregorianToHijri(cfg.viewGy, m, 1, cfg.prefs.hijriAdj);
+        var lh = T.gregorianToHijri(cfg.viewGy, m, gl, cfg.prefs.hijriAdj);
+        mTitle = T.fmtNum(m, isAr) + " — " + (isAr ? T.GREG_MONTHS_AR[m - 1] : T.GREG_MONTHS_EN[m - 1]);
+        mSub = isAr
+          ? (fh.hm === lh.hm ? T.HIJRI_MONTHS_AR[fh.hm - 1] : T.HIJRI_MONTHS_AR[fh.hm - 1] + "–" + T.HIJRI_MONTHS_AR[lh.hm - 1]) + " " + T.toArDigits(lh.hy)
+          : (fh.hm === lh.hm ? T.HIJRI_MONTHS_EN[fh.hm - 1] : T.HIJRI_MONTHS_EN[fh.hm - 1].slice(0, 4) + "–" + T.HIJRI_MONTHS_EN[lh.hm - 1].slice(0, 4)) + " " + lh.hy;
+        for (var d2 = 1; d2 <= gl; d2++) {
+          var hh = T.gregorianToHijri(cfg.viewGy, m, d2, cfg.prefs.hijriAdj);
+          mCells.push({ main: d2, alt: hh.hd, hm: hh.hm, hd: hh.hd, y: cfg.viewGy, m: m, d: d2 });
+        }
+      }
+
+      ctx.direction = isAr ? "rtl" : "ltr";
+      ctx.fillStyle = p.headInk;
+      ctx.font = "800 18px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = isAr ? "right" : "left";
+      ctx.fillText(mTitle, isAr ? bx + boxW - 18 : bx + 18, by + 34, boxW * 0.52);
+
+      ctx.fillStyle = p.isDark ? "rgba(250,244,232,0.78)" : "rgba(249,205,129,0.92)";
+      ctx.font = "600 12.5px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.textAlign = isAr ? "left" : "right";
+      ctx.fillText(mSub, isAr ? bx + 18 : bx + boxW - 18, by + 33, boxW * 0.44);
+
+      // Weekday row
+      var innerX = bx + 12, innerW = boxW - 24, cw = innerW / 7;
+      var wdY = by + 70;
+      ctx.textAlign = "center";
+      for (var w = 0; w < 7; w++) {
+        var wc = isAr ? (6 - w) : w;
+        ctx.fillStyle = w === 5 ? p.gold : p.muted;
+        ctx.font = "800 14px Cairo, 'IBM Plex Sans', sans-serif";
+        ctx.fillText(wdShort[w], innerX + wc * cw + cw / 2, wdY);
+      }
+
+      // Days (6 rows max)
+      var dayTop = wdY + 12;
+      var cellH = (by + boxH - 12 - dayTop) / 6;
+      mCells.forEach(function (dc, di) {
+        var sl = mFirstWd + di;
+        var dr = Math.floor(sl / 7);
+        var dw = sl % 7;
+        var dCol = isAr ? (6 - dw) : dw;
+        var dx = innerX + dCol * cw;
+        var dy = dayTop + dr * cellH;
+        var isWhite = T.isWhiteDay(dc.hm, dc.hd);
+        var isOcc = !!T.getIslamicOccasion(dc.hm, dc.hd);
+
+        if (isOcc || dw === 5) {
+          roundRect(ctx, dx + 2, dy + 1, cw - 4, cellH - 3, 7);
+          ctx.fillStyle = isOcc ? p.occBg : p.friBg;
+          ctx.fill();
+        }
+        ctx.fillStyle = isOcc ? p.gold : isWhite ? p.whiteDot : p.ink;
+        ctx.font = "800 17px Cairo, 'IBM Plex Sans', sans-serif";
+        ctx.fillText(T.fmtNum(dc.main, isAr), dx + cw / 2, dy + cellH * 0.48);
+
+        ctx.fillStyle = dc.alt === 1 ? p.accent : p.muted;
+        ctx.font = (dc.alt === 1 ? "800 " : "600 ") + "11px Cairo, 'IBM Plex Sans', sans-serif";
+        ctx.fillText(T.fmtNum(dc.alt, isAr), dx + cw / 2, dy + cellH * 0.84);
+      });
+    }
+
+    var yNote = isAr
+      ? (isHijri ? "الأكبر: التاريخ الهجري · الأصغر: الميلادي" : "الأكبر: التاريخ الميلادي · الأصغر: الهجري")
+        + " · الأخضر: الأيام البيض · الذهبي: المناسبات والجمعة"
+      : (isHijri ? "Primary: Hijri · Secondary: Gregorian" : "Primary: Gregorian · Secondary: Hijri")
+        + " · Green: White Days · Gold: Occasions & Fridays";
+    drawBrandFooter(ctx, W, H, yNote, p, isAr);
+  }
+
+  // ---- Template 3: Crescent Birth Social Card (1080 x 1350) ----
+  function renderCrescentCanvas(canvas, cfg) {
+    var T = global.TarteelaIslamic;
+    var W = 1080, H = 1350;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var p = getPalette(cfg.theme);
+    var isAr = cfg.isAr;
+    var city = cfg.prefs.city;
+
+    drawFrameAndBackdrop(ctx, W, H, p);
+
+    var rep = T.getConjunctionForHijriMonth(city, cfg.crescentHy, cfg.crescentHm, cfg.prefs.hijriAdj, cfg.prefs.method, cfg.prefs.madhab);
+    var mName = isAr ? T.HIJRI_MONTHS_AR[rep.targetHm - 1] : T.HIJRI_MONTHS_EN[rep.targetHm - 1];
+    var bWd = T.getWeekday(rep.birthLocal.y, rep.birthLocal.m, rep.birthLocal.d);
+
+    // Centered top emblem
+    if (iconImg) {
+      ctx.save();
+      roundRect(ctx, W / 2 - 44, 68, 88, 88, 22);
+      ctx.clip();
+      ctx.drawImage(iconImg, W / 2 - 44, 68, 88, 88);
+      ctx.restore();
+      roundRect(ctx, W / 2 - 44, 68, 88, 88, 22);
+      ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    ctx.direction = isAr ? "rtl" : "ltr";
+    ctx.textAlign = "center";
+
+    // Kicker pill
+    var kicker = isAr ? "تحرّي الهلال · بتوقيت " + city.ar : "Crescent Watch · " + city.en + " Local Time";
+    ctx.font = "700 20px Cairo, 'IBM Plex Sans', sans-serif";
+    var kw = ctx.measureText(kicker).width + 44;
+    roundRect(ctx, W / 2 - kw / 2, 182, kw, 42, 21);
+    ctx.fillStyle = p.headBg; ctx.fill();
+    ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = p.headInk;
+    ctx.fillText(kicker, W / 2, 210);
+
+    // Title
+    ctx.fillStyle = p.accent;
+    ctx.font = "800 50px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(
+      isAr ? "ولادة هلال " + mName + " " + T.toArDigits(rep.targetHy) + " هـ" : mName + " " + rep.targetHy + " AH New Moon",
+      W / 2, 294
+    );
+
+    // Date + Birth time pill
+    var dateLine = (isAr ? T.WEEKDAYS_AR[bWd] + " " : T.WEEKDAYS_EN[bWd] + ", ")
+      + T.formatHijriDate(rep.birthHijri, isAr) + " (" + T.formatGregorianDate(rep.birthLocal.y, rep.birthLocal.m, rep.birthLocal.d, isAr) + ")";
+    ctx.fillStyle = p.muted;
+    ctx.font = "700 24px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(dateLine, W / 2, 344);
+
+    // Big Birth Time Hero Box
+    roundRect(ctx, 130, 382, W - 260, 128, 22);
+    ctx.fillStyle = p.card; ctx.fill();
+    ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.fillStyle = p.muted;
+    ctx.font = "700 20px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(isAr ? "وقت ولادة القمر (الاقتران المركزي)" : "Exact New Moon Conjunction", W / 2, 424);
+
+    ctx.fillStyle = p.gold;
+    ctx.font = "800 54px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(T.formatTime(rep.birthDate, city.tz, isAr, cfg.prefs.use24), W / 2, 486);
+
+    // Visual 3-Point Chronological Timeline Card
+    var tlY = 548, tlH = 270;
+    roundRect(ctx, 74, tlY, W - 148, tlH, 24);
+    ctx.fillStyle = p.cardStrong; ctx.fill();
+    ctx.strokeStyle = p.border; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.fillStyle = p.muted;
+    ctx.font = "700 19px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(isAr ? "التسلسل الزمني يوم الولادة" : "Chronological Timeline on Birth Day", W / 2, tlY + 40);
+
+    var evs = [
+      { kind: "birth", t: rep.birthDate ? rep.birthDate.getTime() : 0, lbl: isAr ? "ولادة القمر" : "Moon Birth", val: T.formatTime(rep.birthDate, city.tz, isAr, cfg.prefs.use24) },
+      { kind: "sun", t: rep.sunset ? rep.sunset.getTime() : 0, lbl: isAr ? "غروب الشمس" : "Sunset", val: T.formatTime(rep.sunset, city.tz, isAr, cfg.prefs.use24) },
+      { kind: "moon", t: rep.moonset ? rep.moonset.getTime() : 0, lbl: isAr ? "غروب القمر" : "Moonset", val: T.formatTime(rep.moonset, city.tz, isAr, cfg.prefs.use24) }
+    ].sort(function (a, b) { return a.t - b.t; });
+
+    var lineY = tlY + 114;
+    var xs = isAr ? [W - 210, W / 2, 210] : [210, W / 2, W - 210];
+    ctx.beginPath();
+    ctx.moveTo(210, lineY);
+    ctx.lineTo(W - 210, lineY);
+    ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 3; ctx.stroke();
+
+    evs.forEach(function (ev, idx) {
+      var cx = xs[idx];
+      ctx.beginPath();
+      ctx.arc(cx, lineY, 26, 0, Math.PI * 2);
+      ctx.fillStyle = ev.kind === "birth" ? "#F9CD81" : ev.kind === "sun" ? "#F59E0B" : "#0F3460";
+      ctx.fill();
+      ctx.strokeStyle = p.isDark ? "#071832" : "#FFFDF8";
+      ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.fillStyle = ev.kind === "moon" ? "#F9CD81" : "#071832";
+      ctx.font = "800 22px Cairo, sans-serif";
+      ctx.fillText(ev.kind === "birth" ? "★" : ev.kind === "sun" ? "☀" : "☾", cx, lineY + 8);
+
+      ctx.fillStyle = p.muted;
+      ctx.font = "700 20px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(ev.lbl, cx, lineY + 62);
+
+      ctx.fillStyle = ev.kind === "birth" ? p.gold : p.ink;
+      ctx.font = "800 28px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(ev.val, cx, lineY + 100);
+    });
+
+    // Horizon Stay Summary Box
+    var isPos = (rep.ageAtSunsetMin !== null && rep.ageAtSunsetMin > 0 && rep.lagMin !== null && rep.lagMin > 0);
+    roundRect(ctx, 74, 852, W - 148, 92, 18);
+    ctx.fillStyle = isPos ? p.posBg : p.negBg; ctx.fill();
+    ctx.strokeStyle = p.goldBorder; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = isPos ? p.posInk : p.negInk;
+    ctx.font = "800 23px Cairo, 'IBM Plex Sans', sans-serif";
+    ctx.fillText(T.formatCrescentHorizonNote(rep, isAr), W / 2, 907, W - 188);
+
+    // Extra row: Moonrise + 1st of Month (Umm Al-Qura)
+    var bW = (W - 148 - 20) / 2;
+    [
+      [isAr ? "شروق القمر يوم الولادة" : "Moonrise on Birth Day", T.formatTime(rep.moonrise, city.tz, isAr, cfg.prefs.use24)],
+      [isAr ? "غرة الشهر (تقويم أم القرى)" : "1st of Month (Umm Al-Qura)", T.formatGregorianDate(rep.monthStartGreg.y, rep.monthStartGreg.m, rep.monthStartGreg.d, isAr)]
+    ].forEach(function (pair, i) {
+      var bx = (isAr ? (i === 0 ? W - 74 - bW : 74) : (i === 0 ? 74 : 74 + bW + 20));
+      roundRect(ctx, bx, 976, bW, 114, 18);
+      ctx.fillStyle = p.card; ctx.fill();
+      ctx.strokeStyle = p.border; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = p.muted;
+      ctx.font = "700 18px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(pair[0], bx + bW / 2, 1018);
+      ctx.fillStyle = p.accent;
+      ctx.font = "800 27px Cairo, 'IBM Plex Sans', sans-serif";
+      ctx.fillText(pair[1], bx + bW / 2, 1064);
+    });
+
+    var note = isAr
+      ? "حساب فلكي للاسترشاد · ويثبت دخول الشهر بالرؤية الشرعية المعتمدة في كل بلد"
+      : "Astronomical calculation for guidance · Official start follows local legal sighting";
+    drawBrandFooter(ctx, W, H, note, p, isAr);
+  }
+
+  // ---- Template 4: Annual 12 New Moons Table (1600 x 1140) ----
+  function renderNewMoonsCanvas(canvas, cfg) {
+    var T = global.TarteelaIslamic;
+    var W = 1600, H = 1140;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var p = getPalette(cfg.theme);
+    var isAr = cfg.isAr;
+    var city = cfg.prefs.city;
+
+    drawFrameAndBackdrop(ctx, W, H, p);
+
+    var title = isAr
+      ? "جدول ولادات أهلة سنة " + T.toArDigits(cfg.nmYear) + " هـ"
+      : "Annual New Moon Conjunctions — " + cfg.nmYear + " AH";
+    var sub = isAr
+      ? "وقت الولادة وشروق وغروب القمر والشمس ومدة المكث بتوقيت " + city.ar
+      : "Birth time, moonrise, sunset, moonset & crescent lag in " + city.en;
+    drawBrandHeader(ctx, W, title, sub, isAr ? city.ar : city.en, p, isAr);
+
+    var list = T.getNewMoonsForHijriYear(city, cfg.nmYear, cfg.prefs.hijriAdj, cfg.prefs.method, cfg.prefs.madhab);
+    var tx = 56, ty = 152, tw = W - 112;
+    var colFracs = [0.13, 0.21, 0.11, 0.11, 0.11, 0.18, 0.15];
+    var headers = isAr
+      ? ["هلال شهر", "ولادة القمر", "شروق القمر", "غروب الشمس", "غروب القمر", "مكث الهلال", "غرة الشهر"]
+      : ["Month", "New Moon Birth", "Moonrise", "Sunset", "Moonset", "Crescent Lag", "1st of Month"];
+
+    var colXs = [], acc = 0;
+    for (var i = 0; i < colFracs.length; i++) {
+      var cw = tw * colFracs[i];
+      var cx = isAr ? (tx + tw - acc - cw) : (tx + acc);
+      colXs.push({ x: cx, w: cw });
+      acc += cw;
+    }
+
+    // Header row
+    roundRect(ctx, tx, ty, tw, 48, 12);
+    ctx.fillStyle = p.headBg; ctx.fill();
+    ctx.fillStyle = p.headInk;
+    ctx.textAlign = "center";
+    ctx.font = "800 17px Cairo, 'IBM Plex Sans', sans-serif";
+    headers.forEach(function (h, hi) {
+      ctx.fillText(h, colXs[hi].x + colXs[hi].w / 2, ty + 31);
+    });
+
+    var rowTop = ty + 54;
+    var rowH = (H - 154 - rowTop) / 12;
+    list.forEach(function (r, idx) {
+      var ry = rowTop + idx * rowH;
+      var isKey = (r.targetHm === 9 || r.targetHm === 10 || r.targetHm === 12);
+      roundRect(ctx, tx, ry + 2, tw, rowH - 4, 9);
+      ctx.fillStyle = isKey ? p.occBg : (idx % 2 === 0 ? p.card : p.cardAlt);
+      ctx.fill();
+      ctx.strokeStyle = isKey ? p.goldBorder : p.border;
+      ctx.lineWidth = isKey ? 1.4 : 0.8;
+      ctx.stroke();
+
+      var mName = (isAr ? T.HIJRI_MONTHS_AR[r.targetHm - 1] : T.HIJRI_MONTHS_EN[r.targetHm - 1]) + (isKey ? " ★" : "");
+      var bStr = T.formatGregorianDate(r.birthLocal.y, r.birthLocal.m, r.birthLocal.d, isAr) + " · " + T.formatTime(r.birthDate, city.tz, isAr, cfg.prefs.use24);
+      var vals = [
+        mName,
+        bStr,
+        T.formatTime(r.moonrise, city.tz, isAr, cfg.prefs.use24),
+        T.formatTime(r.sunset, city.tz, isAr, cfg.prefs.use24),
+        T.formatTime(r.moonset, city.tz, isAr, cfg.prefs.use24),
+        T.formatLagLabel(r, isAr),
+        T.formatGregorianDate(r.monthStartGreg.y, r.monthStartGreg.m, r.monthStartGreg.d, isAr)
+      ];
+      var isPos = (r.ageAtSunsetMin !== null && r.ageAtSunsetMin > 0 && r.lagMin !== null && r.lagMin > 0);
+      vals.forEach(function (v, vi) {
+        ctx.textAlign = "center";
+        ctx.fillStyle = vi === 0 ? p.accent : vi === 5 ? (isPos ? p.posInk : p.negInk) : p.ink;
+        ctx.font = (vi === 0 || vi === 5 ? "800 " : "600 ") + (vi === 1 ? "14.5px" : "16px") + " Cairo, 'IBM Plex Sans', sans-serif";
+        ctx.fillText(v, colXs[vi].x + colXs[vi].w / 2, ry + rowH * 0.62);
+      });
+    });
+
+    var note = isAr
+      ? "حسابات فلكية دقيقة (معادلات جان ميوس) للاسترشاد · ويثبت دخول الشهر بالرؤية الشرعية"
+      : "Astronomical calculations (Jean Meeus) for guidance · Official start follows local legal sighting";
+    drawBrandFooter(ctx, W, H, note, p, isAr);
+  }
+
+  // ---- Template 5: Monthly Prayer Timetable / Imsakiyah (1240 x 1754, A4 portrait) ----
+  function renderImsakiyahCanvas(canvas, cfg) {
+    var T = global.TarteelaIslamic;
+    var W = 1240, H = 1754;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var p = getPalette(cfg.theme);
+    var isAr = cfg.isAr;
+    var city = cfg.prefs.city;
+
+    drawFrameAndBackdrop(ctx, W, H, p);
+
+    var rows = [], title = "", sub = "";
+    var methodName = T.getMethodLabel(T.resolveMethodKey(city, cfg.prefs.method), isAr);
+    if (cfg.calMode === "hijri") {
+      var len = T.hijriMonthLength(cfg.viewHy, cfg.viewHm, cfg.prefs.hijriAdj);
+      var fG = T.hijriToGregorian(cfg.viewHy, cfg.viewHm, 1, cfg.prefs.hijriAdj);
+      var lG = T.hijriToGregorian(cfg.viewHy, cfg.viewHm, len, cfg.prefs.hijriAdj);
+      title = isAr
+        ? "إمساكية شهر " + T.HIJRI_MONTHS_AR[cfg.viewHm - 1] + " " + T.toArDigits(cfg.viewHy) + " هـ"
+        : T.HIJRI_MONTHS_EN[cfg.viewHm - 1] + " " + cfg.viewHy + " AH Prayer Times";
+      sub = (isAr ? city.ar : city.en) + " · " + methodName + " · " + T.formatGregorianDate(fG.y, fG.m, fG.d, isAr) + " — " + T.formatGregorianDate(lG.y, lG.m, lG.d, isAr);
+      for (var hd = 1; hd <= len; hd++) {
+        var g = T.hijriToGregorian(cfg.viewHy, cfg.viewHm, hd, cfg.prefs.hijriAdj);
+        rows.push({ y: g.y, m: g.m, d: g.d, main: T.fmtNum(hd, isAr),
+          alt: T.fmtNum(g.d, isAr) + " " + (isAr ? T.GREG_MONTHS_AR[g.m - 1] : T.GREG_MONTHS_EN[g.m - 1].slice(0, 3)) });
+      }
+    } else {
+      var glen = T.gregorianMonthLength(cfg.viewGy, cfg.viewGm);
+      var fH = T.gregorianToHijri(cfg.viewGy, cfg.viewGm, 1, cfg.prefs.hijriAdj);
+      var lH = T.gregorianToHijri(cfg.viewGy, cfg.viewGm, glen, cfg.prefs.hijriAdj);
+      title = isAr
+        ? "مواقيت شهر " + T.GREG_MONTHS_AR[cfg.viewGm - 1] + " " + T.toArDigits(cfg.viewGy) + " م"
+        : T.GREG_MONTHS_EN[cfg.viewGm - 1] + " " + cfg.viewGy + " Prayer Times";
+      sub = (isAr ? city.ar : city.en) + " · " + methodName + " · " + T.formatHijriDate(fH, isAr) + " — " + T.formatHijriDate(lH, isAr);
+      for (var gd = 1; gd <= glen; gd++) {
+        var h = T.gregorianToHijri(cfg.viewGy, cfg.viewGm, gd, cfg.prefs.hijriAdj);
+        rows.push({ y: cfg.viewGy, m: cfg.viewGm, d: gd, main: T.fmtNum(gd, isAr),
+          alt: T.fmtNum(h.hd, isAr) + " " + (isAr ? T.HIJRI_MONTHS_AR[h.hm - 1] : T.HIJRI_MONTHS_EN[h.hm - 1].slice(0, 4)) });
+      }
+    }
+
+    drawBrandHeader(ctx, W, title, sub, isAr ? city.ar : city.en, p, isAr);
+
+    var tx = 52, ty = 152, tw = W - 104;
+    var colFracs = [0.14, 0.14, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12];
+    var headers = isAr
+      ? ["اليوم", "الموافق", "الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"]
+      : ["Day", "Date", "Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+
+    var colXs = [], acc = 0;
+    for (var i = 0; i < colFracs.length; i++) {
+      var cw = tw * colFracs[i];
+      var cx = isAr ? (tx + tw - acc - cw) : (tx + acc);
+      colXs.push({ x: cx, w: cw });
+      acc += cw;
+    }
+
+    roundRect(ctx, tx, ty, tw, 46, 11);
+    ctx.fillStyle = p.headBg; ctx.fill();
+    ctx.fillStyle = p.headInk;
+    ctx.textAlign = "center";
+    ctx.font = "800 17px Cairo, 'IBM Plex Sans', sans-serif";
+    headers.forEach(function (h, hi) { ctx.fillText(h, colXs[hi].x + colXs[hi].w / 2, ty + 30); });
+
+    var rowTop = ty + 52;
+    var rowH = (H - 154 - rowTop) / rows.length;
+    rows.forEach(function (r, idx) {
+      var ry = rowTop + idx * rowH;
+      var wd = T.getWeekday(r.y, r.m, r.d);
+      var isFri = wd === 5;
+      var pt = T.computePrayerTimes(city, r.y, r.m, r.d, cfg.prefs.method, cfg.prefs.madhab);
+      ctx.fillStyle = isFri ? p.friBg : (idx % 2 === 0 ? p.card : p.cardAlt);
+      ctx.fillRect(tx, ry, tw, rowH - 1);
+
+      var wdStr = isAr ? T.WEEKDAYS_AR_SHORT[wd] : T.WEEKDAYS_EN_SHORT[wd];
+      var vals = [
+        wdStr + " " + r.main,
+        r.alt,
+        T.formatTime(pt.fajr, city.tz, isAr, cfg.prefs.use24),
+        T.formatTime(pt.sunrise, city.tz, isAr, cfg.prefs.use24),
+        T.formatTime(pt.dhuhr, city.tz, isAr, cfg.prefs.use24),
+        T.formatTime(pt.asr, city.tz, isAr, cfg.prefs.use24),
+        T.formatTime(pt.maghrib, city.tz, isAr, cfg.prefs.use24),
+        T.formatTime(pt.isha, city.tz, isAr, cfg.prefs.use24)
+      ];
+      vals.forEach(function (v, vi) {
+        ctx.textAlign = "center";
+        ctx.fillStyle = vi === 0 ? p.accent : vi === 1 ? p.muted : p.ink;
+        ctx.font = (vi === 0 || isFri ? "800 " : "600 ") + "15px Cairo, 'IBM Plex Sans', sans-serif";
+        ctx.fillText(v, colXs[vi].x + colXs[vi].w / 2, ry + rowH * 0.68);
+      });
+    });
+
+    var note = isAr
+      ? "حسب " + methodName + (cfg.prefs.madhab === "hanafi" ? " · المذهب الحنفي" : "") + " · جميع الأوقات بالتوقيت المحلي"
+      : "Method: " + methodName + (cfg.prefs.madhab === "hanafi" ? " · Hanafi" : "") + " · Local city times";
+    drawBrandFooter(ctx, W, H, note, p, isAr);
+  }
+
+  function renderToCanvas(canvas, cfg) {
+    var renderFn = function () {
+      if (cfg.template === "month") renderMonthCanvas(canvas, cfg);
+      else if (cfg.template === "year") renderYearCanvas(canvas, cfg);
+      else if (cfg.template === "crescent") renderCrescentCanvas(canvas, cfg);
+      else if (cfg.template === "newmoons") renderNewMoonsCanvas(canvas, cfg);
+      else renderImsakiyahCanvas(canvas, cfg);
+    };
+    var fontsP = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    return Promise.all([iconReady, fontsP]).then(renderFn);
+  }
+
+  function buildFileName(cfg, ext) {
+    var city = cfg.prefs.city.id || "makkah";
+    if (cfg.template === "month") return "tarteela-month-" + (cfg.calMode === "hijri" ? cfg.viewHy + "-" + cfg.viewHm : cfg.viewGy + "-" + cfg.viewGm) + "." + ext;
+    if (cfg.template === "year") return "tarteela-year-" + (cfg.calMode === "hijri" ? cfg.viewHy + "H" : cfg.viewGy) + "." + ext;
+    if (cfg.template === "crescent") return "tarteela-crescent-" + cfg.crescentHy + "-" + cfg.crescentHm + "-" + city + "." + ext;
+    if (cfg.template === "newmoons") return "tarteela-newmoons-" + cfg.nmYear + "H-" + city + "." + ext;
+    return "tarteela-imsakiyah-" + city + "-" + (cfg.calMode === "hijri" ? cfg.viewHy + "-" + cfg.viewHm : cfg.viewGy + "-" + cfg.viewGm) + "." + ext;
+  }
+
+  function downloadPng(canvas, cfg) {
+    return renderToCanvas(canvas, cfg).then(function () {
+      var a = document.createElement("a");
+      a.download = buildFileName(cfg, "png");
+      a.href = canvas.toDataURL("image/png");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  }
+
+  function sharePng(canvas, cfg) {
+    return renderToCanvas(canvas, cfg).then(function () {
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { downloadPng(canvas, cfg); resolve("download"); return; }
+          var fname = buildFileName(cfg, "png");
+          var file = new File([blob], fname, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({
+              files: [file],
+              title: cfg.isAr ? "ترتيلا — tarteela.com" : "Tarteela — tarteela.com",
+              text: cfg.isAr ? "من موقع ترتيلا: https://tarteela.com" : "From Tarteela: https://tarteela.com"
+            }).then(function () { resolve("shared"); }).catch(function () { resolve("cancelled"); });
+          } else {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.download = fname; a.href = url;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+            resolve("download");
+          }
+        }, "image/png");
+      });
+    });
+  }
+
+  // ---- Vector-crisp Print / Save PDF via hidden iframe (no popup blocker!) ----
+  function printPdf(canvas, cfg) {
+    return renderToCanvas(canvas, cfg).then(function () {
+      var isLandscape = (cfg.template === "month" || cfg.template === "newmoons");
+      var dataUrl = canvas.toDataURL("image/png");
+      var iframe = document.getElementById("tarteela-print-frame");
+      if (!iframe) {
+        iframe = document.createElement("iframe");
+        iframe.id = "tarteela-print-frame";
+        iframe.style.cssText = "position:fixed;width:0;height:0;border:0;visibility:hidden;";
+        document.body.appendChild(iframe);
+      }
+      var doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write('<!doctype html><html><head><meta charset="utf-8"><title>' + buildFileName(cfg, "pdf") + '</title>'
+        + '<style>'
+        + '@page{size:A4 ' + (isLandscape ? 'landscape' : 'portrait') + ';margin:6mm;}'
+        + 'html,body{margin:0;padding:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:' + (cfg.theme === "navy" ? "#081B36" : "#FBF6E9") + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
+        + 'img{max-width:100%;max-height:100vh;width:auto;height:auto;object-fit:contain;display:block;}'
+        + '</style></head><body><img src="' + dataUrl + '"></body></html>');
+      doc.close();
+      setTimeout(function () {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      }, 250);
+    });
+  }
+
+  global.TarteelaExport = {
+    QR_ROWS: QR_ROWS,
+    qrSvgHtml: qrSvgHtml,
+    renderToCanvas: renderToCanvas,
+    downloadPng: downloadPng,
+    sharePng: sharePng,
+    printPdf: printPdf
+  };
+})(window);

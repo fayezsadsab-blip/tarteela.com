@@ -250,7 +250,12 @@
             padding-top: 12px; border-top: 1px solid var(--border); margin-bottom: 10px;
             font-size: 0.84rem; font-weight: 700; color: var(--accent);
         }
-        .mini-pt-head a { color: var(--gold); font-size: 0.78rem; }
+        .mini-pt-head__links { display: inline-flex; align-items: center; gap: 10px; }
+        .mini-pt-head button {
+            border: none; background: transparent; color: var(--brown); font-family: inherit;
+            font-size: 0.76rem; font-weight: 800; cursor: pointer; padding: 0;
+            text-decoration: underline; text-underline-offset: 2px;
+        }
         .mini-pt-list { display: flex; flex-direction: column; gap: 6px; }
         .mini-pt-row {
             display: flex; align-items: center; justify-content: space-between;
@@ -351,6 +356,107 @@
             border-radius: 10px; padding: 9px 13px;
         }
 
+        /* Inline Export & Share Studio (Zero Modals) */
+        .export-card {
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 22px; padding: 24px 22px; box-shadow: var(--shadow-sm);
+            margin-bottom: 28px;
+        }
+        .export-head {
+            display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+            gap: 12px; margin-bottom: 16px;
+        }
+        .export-head h2 { font-size: 1.24rem; font-weight: 800; color: var(--accent); margin-bottom: 3px; }
+        .export-head__sub { font-size: 0.86rem; color: var(--muted); }
+        .export-templates {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+        }
+        .exp-tpl-btn {
+            border: 1px solid var(--border); background: var(--paper); color: var(--accent);
+            font-family: inherit; font-size: 0.84rem; font-weight: 700;
+            padding: 8px 14px; border-radius: 12px; cursor: pointer;
+            transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .exp-tpl-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+        .exp-tpl-btn.is-active {
+            background: linear-gradient(145deg, var(--navy-deep), var(--accent));
+            color: var(--icon-gold); border-color: var(--gold);
+            box-shadow: 0 6px 16px rgba(9, 31, 63, 0.18);
+        }
+        .export-body {
+            display: grid; grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.28fr);
+            gap: 20px; align-items: start;
+        }
+        .export-controls {
+            display: flex; flex-direction: column; gap: 14px;
+            background: var(--paper); border: 1px solid var(--border);
+            border-radius: 16px; padding: 16px;
+        }
+        .exp-group__lbl {
+            display: block; font-size: 0.78rem; font-weight: 800; color: var(--brown);
+            margin-bottom: 7px;
+        }
+        .exp-ctx-row {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        }
+        .exp-ctx-meta {
+            font-size: 0.82rem; font-weight: 700; color: var(--accent);
+            background: var(--paper-elevated); border: 1px solid var(--border);
+            border-radius: 10px; padding: 8px 12px; line-height: 1.5;
+        }
+        .exp-actions {
+            display: flex; flex-direction: column; gap: 9px; margin-top: 2px;
+        }
+        .exp-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 10px 16px; border-radius: 12px;
+            font-family: inherit; font-size: 0.9rem; font-weight: 800;
+            cursor: pointer; transition: all 0.15s ease; border: 1px solid transparent;
+        }
+        .exp-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+        .exp-btn--gold {
+            background: linear-gradient(135deg, #F9CD81, #C69220);
+            color: var(--navy-deep); box-shadow: 0 6px 16px rgba(184, 134, 11, 0.22);
+        }
+        .exp-btn--gold:hover { filter: brightness(1.04); transform: translateY(-1px); }
+        .exp-btn--navy {
+            background: linear-gradient(145deg, var(--navy-deep), var(--accent));
+            color: var(--paper-on-navy); border-color: rgba(249, 205, 129, 0.35);
+        }
+        .exp-btn--navy:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        .exp-btn--outline {
+            background: var(--paper-elevated); color: var(--accent); border-color: var(--accent);
+        }
+        .exp-btn--outline:hover { background: var(--accent); color: var(--paper-on-navy); }
+        .exp-status {
+            min-height: 18px; font-size: 0.78rem; font-weight: 700;
+            color: var(--success); text-align: center;
+        }
+        .exp-preview-box {
+            background: linear-gradient(145deg, rgba(9, 31, 63, 0.05), rgba(184, 134, 11, 0.06));
+            border: 1px dashed rgba(15, 52, 96, 0.24);
+            border-radius: 16px; padding: 14px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        #export-preview-canvas {
+            display: block; max-width: 100%; max-height: 540px; width: auto; height: auto;
+            border-radius: 12px; box-shadow: 0 12px 30px rgba(7, 24, 50, 0.16);
+        }
+        .exp-preview-cap {
+            margin-top: 9px; font-size: 0.76rem; color: var(--muted); text-align: center;
+        }
+        .cal-btn--gold {
+            background: var(--gold-soft); border-color: rgba(184, 134, 11, 0.45); color: var(--brown);
+        }
+        .cal-btn--gold:hover { background: #F9CD81; border-color: var(--gold); color: var(--navy-deep); }
+        .moon-birth-box__cta {
+            margin-top: 9px; width: 100%; padding: 7px 12px; border-radius: 10px;
+            border: 1px solid rgba(249, 205, 129, 0.45); background: rgba(249, 205, 129, 0.16);
+            color: var(--icon-gold); font-family: inherit; font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; transition: background 0.15s;
+        }
+        .moon-birth-box__cta:hover { background: rgba(249, 205, 129, 0.28); }
+
         /* Lower Section: Converter + Upcoming Occasions */
         .lower-grid {
             display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px;
@@ -406,7 +512,7 @@
 
         @media (max-width: 960px) {
             .nav-links { display: none; }
-            .cal-grid-layout, .lower-grid { grid-template-columns: 1fr; }
+            .cal-grid-layout, .lower-grid, .export-body { grid-template-columns: 1fr; }
         }
         @media (max-width: 560px) {
             .day-cell { min-height: 62px; padding: 6px 3px 4px; }
@@ -478,6 +584,10 @@
                             <button class="seg-btn is-active" data-val="hijri" type="button"><span data-lang-ar>الشهر الهجري</span><span data-lang-en>Hijri Month</span></button>
                             <button class="seg-btn" data-val="greg" type="button"><span data-lang-ar>الشهر الميلادي</span><span data-lang-en>Gregorian</span></button>
                         </div>
+                        <button class="cal-btn cal-btn--gold" id="btn-jump-export" type="button">
+                            <span data-lang-ar>طباعة / صورة ↓</span>
+                            <span data-lang-en>Print / Image ↓</span>
+                        </button>
                     </div>
 
                     <div class="cal-subbar">
@@ -508,6 +618,111 @@
                 <!-- Selected Day Inspector + Prayer Times -->
                 <aside class="day-panel" id="day-panel"></aside>
             </div>
+
+            <!-- Inline Export & Share Studio (Zero Popups) -->
+            <section class="export-card" id="export-studio">
+                <div class="export-head">
+                    <div>
+                        <h2><span data-lang-ar>تصدير ومشاركة التقاويم <span dir="ltr" style="white-space:nowrap">(PNG / PDF)</span></span><span data-lang-en>Export &amp; Share Calendars (PNG / PDF)</span></h2>
+                        <div class="export-head__sub">
+                            <span data-lang-ar>اختر القالب والسنة (الحالية أو السنوات القادمة) واحفظ الصورة أو اطبع PDF مباشرةً مع شعار ترتيلا ورمز QR للتطبيق.</span>
+                            <span data-lang-en>Choose a template and year (current or upcoming) to save PNG, share, or print A4 PDF directly with Tarteela branding &amp; QR.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-templates" id="exp-templates">
+                    <button class="exp-tpl-btn is-active" data-tpl="year" type="button">
+                        <span data-lang-ar>تقويم السنة (١٢ شهراً)</span>
+                        <span data-lang-en>Full Year (12 Months)</span>
+                    </button>
+                    <button class="exp-tpl-btn" data-tpl="month" type="button">
+                        <span data-lang-ar>تقويم الشهر</span>
+                        <span data-lang-en>Monthly Calendar</span>
+                    </button>
+                    <button class="exp-tpl-btn" data-tpl="crescent" type="button">
+                        <span data-lang-ar>بطاقة ولادة الهلال</span>
+                        <span data-lang-en>Crescent Birth Card</span>
+                    </button>
+                    <button class="exp-tpl-btn" data-tpl="newmoons" type="button">
+                        <span data-lang-ar>جدول ولادات السنة</span>
+                        <span data-lang-en>Annual New Moons</span>
+                    </button>
+                    <button class="exp-tpl-btn" data-tpl="imsakiyah" type="button">
+                        <span data-lang-ar>إمساكية الشهر</span>
+                        <span data-lang-en>Monthly Imsakiyah</span>
+                    </button>
+                </div>
+
+                <div class="export-body">
+                    <div class="export-controls">
+                        <div>
+                            <span class="exp-group__lbl"><span data-lang-ar>المظهر والألوان</span><span data-lang-en>Theme Style</span></span>
+                            <div class="seg-pills" id="exp-theme-pills" style="width:100%">
+                                <button class="seg-btn is-active" data-theme="parchment" type="button" style="flex:1">
+                                    <span data-lang-ar>ورق المصحف (للطباعة)</span>
+                                    <span data-lang-en>Parchment (Print)</span>
+                                </button>
+                                <button class="seg-btn" data-theme="navy" type="button" style="flex:1">
+                                    <span data-lang-ar>كحلي مذهّب</span>
+                                    <span data-lang-en>Navy &amp; Gold</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="exp-caltype-opts">
+                            <span class="exp-group__lbl"><span data-lang-ar>التقويم الرئيسي (والثاني ثانوي)</span><span data-lang-en>Primary Calendar (Other Secondary)</span></span>
+                            <div class="seg-pills" id="exp-calmode-pills" style="width:100%">
+                                <button class="seg-btn is-active" data-mode="hijri" type="button" style="flex:1">
+                                    <span data-lang-ar>هجري (وميلادي ثانوي)</span>
+                                    <span data-lang-en>Hijri (Gregorian sub)</span>
+                                </button>
+                                <button class="seg-btn" data-mode="greg" type="button" style="flex:1">
+                                    <span data-lang-ar>ميلادي (وهجري ثانوي)</span>
+                                    <span data-lang-en>Gregorian (Hijri sub)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="exp-period-opts">
+                            <span class="exp-group__lbl" id="exp-period-lbl"><span data-lang-ar>اختر السنة</span><span data-lang-en>Select Year</span></span>
+                            <div class="exp-ctx-row">
+                                <select class="cal-select" id="exp-period-month" style="flex:1;display:none"></select>
+                                <select class="cal-select" id="exp-period-year" style="flex:1"></select>
+                            </div>
+                        </div>
+
+                        <div id="exp-mode-opts">
+                            <span class="exp-group__lbl"><span data-lang-ar>نطاق التصدير الحالي</span><span data-lang-en>Current Export Scope</span></span>
+                            <div class="exp-ctx-meta" id="exp-scope-summary">—</div>
+                        </div>
+
+                        <div class="exp-actions">
+                            <button class="exp-btn exp-btn--gold" id="exp-btn-png" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span data-lang-ar>حفظ صورة PNG عالية الدقة</span>
+                                <span data-lang-en>Save High-Res PNG</span>
+                            </button>
+                            <button class="exp-btn exp-btn--navy" id="exp-btn-share" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                <span data-lang-ar>مشاركة الصورة مباشرةً</span>
+                                <span data-lang-en>Share Image Directly</span>
+                            </button>
+                            <button class="exp-btn exp-btn--outline" id="exp-btn-pdf" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                <span data-lang-ar>حفظ PDF / طباعة A4</span>
+                                <span data-lang-en>Save PDF / Print A4</span>
+                            </button>
+                            <div class="exp-status" id="exp-status"></div>
+                        </div>
+                    </div>
+
+                    <div class="exp-preview-box">
+                        <canvas id="export-preview-canvas" width="1600" height="2260"></canvas>
+                        <div class="exp-preview-cap" id="exp-preview-cap">—</div>
+                    </div>
+                </div>
+            </section>
 
             <!-- Date Converter & Upcoming Occasions -->
             <div class="lower-grid">
@@ -559,6 +774,7 @@
                     </div>
                     <div class="nm-controls">
                         <select class="cal-select" id="sel-nm-year" aria-label="Hijri year"></select>
+                        <button class="cal-btn cal-btn--gold" id="btn-export-nm" type="button"><span data-lang-ar>طباعة / صورة الجدول ↓</span><span data-lang-en>Print / Image Table ↓</span></button>
                         <a class="cal-btn" href="/prayer-times/"><span data-lang-ar>تغيير المدينة</span><span data-lang-en>Change City</span></a>
                     </div>
                 </div>
@@ -594,6 +810,7 @@
     <script src="/assets/js/adhan.umd.min.js"></script>
     <script src="/assets/js/suncalc.js"></script>
     <script src="/assets/js/islamic-core.js"></script>
+    <script src="/assets/js/export-studio.js"></script>
     <script>
     (function () {
       "use strict";
@@ -608,6 +825,13 @@
       var viewHy = 1448, viewHm = 1, viewGy = today.y, viewGm = today.m;
       var nmYear = 1448;
       var lastConvTarget = { y: today.y, m: today.m, d: today.d };
+      var expTemplate = "year"; // "year" | "month" | "crescent" | "newmoons" | "imsakiyah"
+      var expTheme = "parchment"; // "parchment" | "navy"
+      var expMode = "hijri"; // "hijri" | "greg"
+      var expHy = 1448, expHm = 1, expGy = today.y, expGm = today.m;
+      var expNmYear = 1448;
+      var crescentHy = 1448, crescentHm = 1;
+      var expRenderSeq = 0;
 
       function syncToToday() {
         today = T.getCityToday(prefs.city.tz);
@@ -615,7 +839,12 @@
         viewHy = h.hy; viewHm = h.hm;
         nmYear = h.hy;
         viewGy = today.y; viewGm = today.m;
+        expHy = h.hy; expHm = h.hm;
+        expGy = today.y; expGm = today.m;
+        expNmYear = h.hy;
         selDate = { y: today.y, m: today.m, d: today.d };
+        var nextNm = T.getNextNewMoonReport(prefs.city, prefs.hijriAdj, prefs.method, prefs.madhab);
+        if (nextNm) { crescentHy = nextNm.targetHy; crescentHm = nextNm.targetHm; }
       }
 
       function computeUpcomingOccasions() {
@@ -823,6 +1052,7 @@
             + '<div class="moon-stat"><span class="moon-stat__lbl">' + (isAr ? "غروب القمر" : "Moonset") + '</span><span class="moon-stat__val">' + T.formatTime(conj.moonset, prefs.city.tz, isAr, prefs.use24) + '</span></div>'
             + '</div>'
             + '<div class="moon-birth-box__lag">' + T.formatLagLabel(conj, isAr) + ' · ' + (isAr ? "عمر الهلال عند الغروب: " : "Age at sunset: ") + T.formatAgeAtSunset(conj.ageAtSunsetMin, isAr) + '</div>'
+            + '<button type="button" class="moon-birth-box__cta" id="btn-export-this-crescent" data-hy="' + conj.targetHy + '" data-hm="' + conj.targetHm + '">' + (isAr ? "تصدير بطاقة هذا الهلال للمشاركة ↓" : "Export This Crescent Card ↓") + '</button>'
             + '</div>';
         } else {
           var illumPct = Math.round(mt.fraction * 100);
@@ -848,18 +1078,36 @@
           + moonSection
           + '<div class="mini-pt-head" style="margin-top:14px">'
           + '<span>' + (isAr ? "مواقيت الصلاة — " + cityLabel : "Prayer Times — " + cityLabel) + '</span>'
-          + '<a href="/prayer-times/">' + (isAr ? "تغيير المدينة ←" : "Change city →") + '</a>'
+          + '<span class="mini-pt-head__links">'
+          + '<button type="button" id="btn-export-day-imsak">' + (isAr ? "طباعة الإمساكية ↓" : "Print Timetable ↓") + '</button>'
+          + '<a href="/prayer-times/" style="color:var(--gold);font-size:0.78rem">' + (isAr ? "تغيير المدينة ←" : "Change city →") + '</a>'
+          + '</span>'
           + '</div>'
           + '<div class="mini-pt-list">' + pNames.map(function (p) {
             return '<div class="mini-pt-row"><span>' + (isAr ? p[1] : p[2]) + '</span><span>'
               + T.formatTime(pt[p[0]], prefs.city.tz, isAr, prefs.use24) + '</span></div>';
           }).join("") + '</div>';
+
+        var crBtn = document.getElementById("btn-export-this-crescent");
+        if (crBtn) {
+          crBtn.addEventListener("click", function () {
+            crescentHy = Number(crBtn.dataset.hy);
+            crescentHm = Number(crBtn.dataset.hm);
+            openInlineExport("crescent");
+          });
+        }
+        var imBtn = document.getElementById("btn-export-day-imsak");
+        if (imBtn) {
+          imBtn.addEventListener("click", function () {
+            openInlineExport("imsakiyah");
+          });
+        }
       }
 
       function renderNewMoonsTable() {
         var selY = document.getElementById("sel-nm-year");
         var yHtml = "";
-        for (var y = 1444; y <= 1455; y++) {
+        for (var y = 1444; y <= 1465; y++) {
           yHtml += '<option value="' + y + '">' + (isAr ? "سنة " + T.toArDigits(y) + " هـ" : "Year " + y + " AH") + '</option>';
         }
         selY.innerHTML = yHtml;
@@ -957,7 +1205,145 @@
         viewGy = y; viewGm = m;
         renderCalendarGrid();
         renderDayPanel();
+        renderExportStudio();
         window.scrollTo({ top: 180, behavior: "smooth" });
+      }
+
+      function getExportCfg() {
+        return {
+          template: expTemplate,
+          theme: expTheme,
+          isAr: isAr,
+          prefs: prefs,
+          calMode: expMode,
+          viewHy: expHy,
+          viewHm: expHm,
+          viewGy: expGy,
+          viewGm: expGm,
+          nmYear: expNmYear,
+          crescentHy: crescentHy,
+          crescentHm: crescentHm
+        };
+      }
+
+      function populateExportPeriodSelectors() {
+        var calTypeWrap = document.getElementById("exp-caltype-opts");
+        var lbl = document.getElementById("exp-period-lbl");
+        var mSel = document.getElementById("exp-period-month");
+        var ySel = document.getElementById("exp-period-year");
+
+        var supportsDualMode = (expTemplate === "year" || expTemplate === "month" || expTemplate === "imsakiyah");
+        calTypeWrap.style.display = supportsDualMode ? "block" : "none";
+
+        var showMonth = (expTemplate === "month" || expTemplate === "imsakiyah" || expTemplate === "crescent");
+        mSel.style.display = showMonth ? "block" : "none";
+
+        var isHijriPeriod = !supportsDualMode || expMode === "hijri";
+
+        if (expTemplate === "crescent") {
+          lbl.textContent = isAr ? "اختر شهر وسنة الهلال" : "Select Crescent Month & Year";
+        } else if (expTemplate === "newmoons") {
+          lbl.textContent = isAr ? "اختر السنة الهجرية" : "Select Hijri Year";
+        } else if (expTemplate === "year") {
+          lbl.textContent = isAr ? (isHijriPeriod ? "اختر السنة الهجرية (والسنوات القادمة)" : "اختر السنة الميلادية (والسنوات القادمة)") : (isHijriPeriod ? "Select Hijri Year" : "Select Gregorian Year");
+        } else {
+          lbl.textContent = isAr ? "اختر الشهر والسنة" : "Select Month & Year";
+        }
+
+        if (showMonth) {
+          var months = isHijriPeriod
+            ? (isAr ? T.HIJRI_MONTHS_AR : T.HIJRI_MONTHS_EN)
+            : (isAr ? T.GREG_MONTHS_AR : T.GREG_MONTHS_EN);
+          mSel.innerHTML = months.map(function (name, i) {
+            return '<option value="' + (i + 1) + '">' + T.fmtNum(i + 1, isAr) + ' — ' + name + '</option>';
+          }).join("");
+          mSel.value = String(expTemplate === "crescent" ? crescentHm : (isHijriPeriod ? expHm : expGm));
+        }
+
+        var yHtml = "";
+        if (isHijriPeriod) {
+          for (var hy = 1444; hy <= 1465; hy++) {
+            yHtml += '<option value="' + hy + '">' + (isAr ? "سنة " + T.toArDigits(hy) + " هـ" : hy + " AH") + '</option>';
+          }
+          ySel.innerHTML = yHtml;
+          ySel.value = String(expTemplate === "crescent" ? crescentHy : (expTemplate === "newmoons" ? expNmYear : expHy));
+        } else {
+          for (var gy = 2024; gy <= 2045; gy++) {
+            yHtml += '<option value="' + gy + '">' + (isAr ? "سنة " + T.toArDigits(gy) + " م" : String(gy)) + '</option>';
+          }
+          ySel.innerHTML = yHtml;
+          ySel.value = String(expGy);
+        }
+      }
+
+      function renderExportStudio() {
+        if (!window.TarteelaExport) return;
+        populateExportPeriodSelectors();
+        document.querySelectorAll("#exp-templates .exp-tpl-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.tpl === expTemplate);
+        });
+        document.querySelectorAll("#exp-theme-pills .seg-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.theme === expTheme);
+        });
+        document.querySelectorAll("#exp-calmode-pills .seg-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.mode === expMode);
+        });
+
+        var cityLbl = isAr ? prefs.city.ar : prefs.city.en;
+        var summary = "";
+        var cap = "";
+        if (expTemplate === "year") {
+          summary = expMode === "hijri"
+            ? (isAr ? "سنة " + T.toArDigits(expHy) + " هـ (١٢ شهراً هجرياً مع الميلادي ثانوي — صفحة A4 واحدة)" : "Year " + expHy + " AH (12 Hijri months + Gregorian secondary — 1 A4 page)")
+            : (isAr ? "سنة " + T.toArDigits(expGy) + " م (١٢ شهراً ميلادياً مع الهجري ثانوي — صفحة A4 واحدة)" : "Year " + expGy + " (12 Gregorian months + Hijri secondary — 1 A4 page)");
+          cap = isAr ? "معاينة فورية · دقة التصدير ١٦٠٠×٢٢٦٠ بكسل (مقاس A4 عمودي)" : "Live preview · Export resolution 1600×2260 px (A4 Portrait)";
+        } else if (expTemplate === "month") {
+          summary = expMode === "hijri"
+            ? (isAr ? "شهر " + T.HIJRI_MONTHS_AR[expHm - 1] + " " + T.toArDigits(expHy) + " هـ · " + cityLbl : T.HIJRI_MONTHS_EN[expHm - 1] + " " + expHy + " AH · " + cityLbl)
+            : (isAr ? "شهر " + T.GREG_MONTHS_AR[expGm - 1] + " " + T.toArDigits(expGy) + " م · " + cityLbl : T.GREG_MONTHS_EN[expGm - 1] + " " + expGy + " · " + cityLbl);
+          cap = isAr ? "معاينة فورية · دقة التصدير ١٦٠٠×١١٤٠ بكسل (مقاس A4 أفقي)" : "Live preview · Export resolution 1600×1140 px (A4 Landscape)";
+        } else if (expTemplate === "crescent") {
+          var cmName = isAr ? T.HIJRI_MONTHS_AR[crescentHm - 1] : T.HIJRI_MONTHS_EN[crescentHm - 1];
+          summary = isAr ? "هلال " + cmName + " " + T.toArDigits(crescentHy) + " هـ · بتوقيت " + cityLbl : cmName + " " + crescentHy + " AH Crescent · " + cityLbl;
+          cap = isAr ? "معاينة فورية · مقاس البطاقة ١٠٨٠×١٣٥٠ بكسل (مناسب لواتساب وإنستغرام وإكس)" : "Live preview · Social card 1080×1350 px (WhatsApp / Instagram / X)";
+        } else if (expTemplate === "newmoons") {
+          summary = isAr ? "جدول ولادات أهلة سنة " + T.toArDigits(expNmYear) + " هـ · بتوقيت " + cityLbl : "Annual New Moons " + expNmYear + " AH · " + cityLbl;
+          cap = isAr ? "معاينة فورية · دقة التصدير ١٦٠٠×١١٤٠ بكسل (مقاس A4 أفقي)" : "Live preview · Export resolution 1600×1140 px (A4 Landscape)";
+        } else {
+          summary = (expMode === "hijri"
+            ? (isAr ? "إمساكية " + T.HIJRI_MONTHS_AR[expHm - 1] + " " + T.toArDigits(expHy) + " هـ" : T.HIJRI_MONTHS_EN[expHm - 1] + " " + expHy + " AH Imsakiyah")
+            : (isAr ? "مواقيت " + T.GREG_MONTHS_AR[expGm - 1] + " " + T.toArDigits(expGy) + " م" : T.GREG_MONTHS_EN[expGm - 1] + " " + expGy + " Prayer Times"))
+            + " · " + cityLbl;
+          cap = isAr ? "معاينة فورية · دقة التصدير ١٢٤٠×١٧٥٤ بكسل (مقاس A4 عمودي)" : "Live preview · Export resolution 1240×1754 px (A4 Portrait)";
+        }
+        document.getElementById("exp-scope-summary").textContent = summary;
+        document.getElementById("exp-preview-cap").textContent = cap;
+
+        var seq = ++expRenderSeq;
+        var canvas = document.getElementById("export-preview-canvas");
+        window.TarteelaExport.renderToCanvas(canvas, getExportCfg()).then(function () {
+          if (seq !== expRenderSeq) return;
+        });
+      }
+
+      function openInlineExport(tpl) {
+        expTemplate = tpl;
+        if (tpl === "month" || tpl === "imsakiyah") {
+          expMode = calMode; expHy = viewHy; expHm = viewHm; expGy = viewGy; expGm = viewGm;
+        } else if (tpl === "newmoons") {
+          expNmYear = nmYear;
+        } else if (tpl === "crescent") {
+          expTheme = "navy";
+        }
+        renderExportStudio();
+        var sec = document.getElementById("export-studio");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function setExportStatus(msg) {
+        var el = document.getElementById("exp-status");
+        el.textContent = msg;
+        if (msg) setTimeout(function () { if (el.textContent === msg) el.textContent = ""; }, 3200);
       }
 
       function renderAll() {
@@ -967,11 +1353,78 @@
         populateConverterInputs();
         updateConverterResult();
         renderNewMoonsTable();
+        renderExportStudio();
       }
 
       document.getElementById("sel-nm-year").addEventListener("change", function () {
         nmYear = Number(this.value);
+        expNmYear = nmYear;
         renderNewMoonsTable();
+        if (expTemplate === "newmoons") renderExportStudio();
+      });
+
+      document.getElementById("btn-jump-export").addEventListener("click", function () {
+        openInlineExport("month");
+      });
+      document.getElementById("btn-export-nm").addEventListener("click", function () {
+        openInlineExport("newmoons");
+      });
+
+      document.querySelectorAll("#exp-templates .exp-tpl-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          expTemplate = b.dataset.tpl;
+          if (expTemplate === "crescent" && !b.dataset.keepTheme) expTheme = "navy";
+          renderExportStudio();
+        });
+      });
+      document.querySelectorAll("#exp-theme-pills .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          expTheme = b.dataset.theme;
+          renderExportStudio();
+        });
+      });
+      document.querySelectorAll("#exp-calmode-pills .seg-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          expMode = b.dataset.mode;
+          renderExportStudio();
+        });
+      });
+      document.getElementById("exp-period-month").addEventListener("change", function () {
+        var v = Number(this.value);
+        if (expTemplate === "crescent") crescentHm = v;
+        else if (expMode === "hijri") expHm = v;
+        else expGm = v;
+        renderExportStudio();
+      });
+      document.getElementById("exp-period-year").addEventListener("change", function () {
+        var v = Number(this.value);
+        if (expTemplate === "crescent") crescentHy = v;
+        else if (expTemplate === "newmoons") expNmYear = v;
+        else if (expMode === "hijri") expHy = v;
+        else expGy = v;
+        renderExportStudio();
+      });
+
+      document.getElementById("exp-btn-png").addEventListener("click", function () {
+        setExportStatus(isAr ? "جاري تجهيز الصورة…" : "Preparing PNG…");
+        var canvas = document.getElementById("export-preview-canvas");
+        window.TarteelaExport.downloadPng(canvas, getExportCfg()).then(function () {
+          setExportStatus(isAr ? "تم تنزيل الصورة بنجاح ✓" : "PNG downloaded ✓");
+        });
+      });
+      document.getElementById("exp-btn-share").addEventListener("click", function () {
+        setExportStatus(isAr ? "جاري تجهيز المشاركة…" : "Preparing share…");
+        var canvas = document.getElementById("export-preview-canvas");
+        window.TarteelaExport.sharePng(canvas, getExportCfg()).then(function (res) {
+          if (res === "shared") setExportStatus(isAr ? "تمت المشاركة ✓" : "Shared ✓");
+          else if (res === "download") setExportStatus(isAr ? "تم حفظ الصورة للمشاركة ✓" : "Saved image for sharing ✓");
+          else setExportStatus("");
+        });
+      });
+      document.getElementById("exp-btn-pdf").addEventListener("click", function () {
+        setExportStatus(isAr ? "جاري فتح نافذة حفظ PDF / الطباعة…" : "Opening Print / Save PDF…");
+        var canvas = document.getElementById("export-preview-canvas");
+        window.TarteelaExport.printPdf(canvas, getExportCfg());
       });
 
       // Bindings
@@ -1027,11 +1480,50 @@
       });
 
       syncToToday();
+
+      // Deep-link support from print/export links across all pages:
+      // e.g. /calendar/?export=crescent#export-studio or /calendar/?export=year&mode=greg#export-studio
+      var initialExportScroll = false;
+      (function applyExportQueryParams() {
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          var qTpl = sp.get("export");
+          if (qTpl && ["year", "month", "crescent", "newmoons", "imsakiyah"].indexOf(qTpl) !== -1) {
+            expTemplate = qTpl;
+            if (qTpl === "crescent") expTheme = "navy";
+            initialExportScroll = true;
+          }
+          var qMode = sp.get("mode");
+          if (qMode === "hijri" || qMode === "greg") expMode = qMode;
+          var qTheme = sp.get("theme");
+          if (qTheme === "parchment" || qTheme === "navy") expTheme = qTheme;
+          var qHy = Number(sp.get("hy"));
+          var qHm = Number(sp.get("hm"));
+          if (qHy >= 1444 && qHy <= 1465) {
+            expHy = qHy; expNmYear = qHy; crescentHy = qHy;
+          }
+          if (qHm >= 1 && qHm <= 12) {
+            expHm = qHm; crescentHm = qHm;
+          }
+          var qGy = Number(sp.get("gy"));
+          var qGm = Number(sp.get("gm"));
+          if (qGy >= 2024 && qGy <= 2045) expGy = qGy;
+          if (qGm >= 1 && qGm <= 12) expGm = qGm;
+        } catch (e) {}
+      })();
+
       var toggleLang = T.initLang(function (ar) {
         isAr = ar;
         renderAll();
       });
       document.getElementById("lang-btn").addEventListener("click", toggleLang);
+
+      if (initialExportScroll || window.location.hash === "#export-studio") {
+        setTimeout(function () {
+          var sec = document.getElementById("export-studio");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
     })();
     </script>
 </body>

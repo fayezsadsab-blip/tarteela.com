@@ -300,10 +300,12 @@
 
         .hero-cal__kicker {
             color: var(--icon-gold);
-            font-weight: 700;
+            font-size: 1.02rem;
+            font-weight: 800;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+            line-height: 1.2;
         }
 
         .hero-cal__loc-group {
@@ -523,14 +525,46 @@
             background: rgba(4, 14, 32, 0.74);
         }
 
+        .hero-cal__birth-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+
         .hero-cal__birth-title {
             font-size: 0.8rem;
             font-weight: 800;
             color: var(--icon-gold);
-            margin-bottom: 3px;
             display: flex;
             align-items: center;
             gap: 6px;
+        }
+
+        .hero-cal__print-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--icon-gold);
+            background: rgba(249, 205, 129, 0.12);
+            border: 1px solid rgba(249, 205, 129, 0.34);
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: background 0.15s ease;
+        }
+
+        .hero-cal__print-mini:hover {
+            background: rgba(249, 205, 129, 0.25);
+        }
+
+        .hero-cal__print-mini svg {
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0;
         }
 
         .hero-cal__birth-datetime {
@@ -650,8 +684,8 @@
 
         .hero-cal__actions {
             display: grid;
-            grid-template-columns: 1.25fr 0.85fr;
-            gap: 7px;
+            grid-template-columns: 0.95fr 1.25fr 0.8fr;
+            gap: 6px;
         }
 
         .hero-cal__cta {
@@ -962,6 +996,26 @@
         .suite-card__badge--green {
             background: var(--success-soft);
             color: var(--success);
+        }
+
+        .suite-card__print {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--brown);
+            background: var(--gold-soft);
+            border: 1px solid rgba(184, 134, 11, 0.35);
+            padding: 4px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .suite-card__print:hover {
+            background: #F9CD81;
+            color: var(--navy-deep);
         }
 
         .suite-card__arrow {
@@ -1696,7 +1750,7 @@
             <aside class="hero-cal" aria-label="Today's Calendar, Prayer Times and Crescent Watch">
                 <div class="hero-cal__top">
                     <span class="hero-cal__kicker">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                         <span id="hcal-wd">—</span>
                     </span>
                     <div class="hero-cal__loc-group">
@@ -1734,24 +1788,38 @@
                 </div>
 
                 <!-- Next New Moon Birth Details + Visual Timeline -->
-                <a class="hero-cal__birth" href="/calendar/#new-moons">
-                    <div class="hero-cal__birth-title" id="hcal-birth-title">—</div>
-                    <div class="hero-cal__birth-datetime">
-                        <span id="hcal-birth-dates">—</span>
-                        <span class="hero-cal__birth-time" id="hcal-birth-time">—</span>
+                <div class="hero-cal__birth">
+                    <div class="hero-cal__birth-top">
+                        <a class="hero-cal__birth-title" id="hcal-birth-title" href="/calendar/#new-moons">—</a>
+                        <a class="hero-cal__print-mini" href="/calendar/?export=crescent#export-studio" title="طباعة ومشاركة بطاقة الهلال">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span data-lang-ar>طباعة</span>
+                            <span data-lang-en>Print</span>
+                        </a>
                     </div>
-                    <div class="crescent-tl" id="hcal-birth-tl"></div>
-                    <div class="hero-cal__birth-note" id="hcal-birth-note">—</div>
-                </a>
+                    <a href="/calendar/#new-moons" style="display:block">
+                        <div class="hero-cal__birth-datetime">
+                            <span id="hcal-birth-dates">—</span>
+                            <span class="hero-cal__birth-time" id="hcal-birth-time">—</span>
+                        </div>
+                        <div class="crescent-tl" id="hcal-birth-tl"></div>
+                        <div class="hero-cal__birth-note" id="hcal-birth-note">—</div>
+                    </a>
+                </div>
 
                 <div class="hero-cal__actions">
                     <a class="hero-cal__cta" href="/calendar/">
-                        <span data-lang-ar>التفاصيل والتقويم ←</span>
-                        <span data-lang-en>Full Calendar →</span>
+                        <span data-lang-ar>التقويم</span>
+                        <span data-lang-en>Calendar</span>
                     </a>
                     <a class="hero-cal__cta hero-cal__cta--sub" href="/prayer-times/">
-                        <span data-lang-ar>المواقيت</span>
-                        <span data-lang-en>Prayers</span>
+                        <span data-lang-ar>مواقيت الصلاة</span>
+                        <span data-lang-en>Prayer Times</span>
+                    </a>
+                    <a class="hero-cal__cta hero-cal__cta--sub" href="/calendar/?export=year#export-studio" title="طباعة تقويم السنة والبطاقات">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        <span data-lang-ar>طباعة</span>
+                        <span data-lang-en>Print</span>
                     </a>
                 </div>
             </aside>
@@ -1826,7 +1894,7 @@
                 </div>
 
                 <div class="web-suite__grid web-suite__grid--two">
-                    <a class="suite-card" href="/prayer-times/">
+                    <div class="suite-card">
                         <div class="suite-card__head">
                             <div class="suite-card__badge suite-card__badge--navy" aria-hidden="true">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1834,21 +1902,27 @@
                                     <path d="M12 7v5l3 2"/>
                                 </svg>
                             </div>
-                            <span class="suite-card__arrow" aria-hidden="true">←</span>
+                            <a class="suite-card__print" href="/calendar/?export=imsakiyah#export-studio" title="طباعة إمساكية الشهر">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                <span data-lang-ar>طباعة الإمساكية</span>
+                                <span data-lang-en>Print Timetable</span>
+                            </a>
                         </div>
                         <h3>
-                            <span data-lang-ar>مواقيت الصلاة</span>
-                            <span data-lang-en>Prayer Times</span>
+                            <a href="/prayer-times/">
+                                <span data-lang-ar>مواقيت الصلاة</span>
+                                <span data-lang-en>Prayer Times</span>
+                            </a>
                         </h3>
                         <p data-lang-ar>مواقيت الصلاة الدقيقة حسب تقويم أم القرى والهيئات المعتمدة، مع العدّاد التنازلي للصلاة القادمة وإمساكية الشهر واتجاه القبلة.</p>
                         <p data-lang-en>Accurate local prayer times with live countdown, monthly timetable, and Qibla direction — computed privately in your browser.</p>
-                        <span class="suite-card__link">
-                            <span data-lang-ar>اعرض المواقيت</span>
-                            <span data-lang-en>View Prayer Times</span>
-                        </span>
-                    </a>
+                        <a class="suite-card__link" href="/prayer-times/">
+                            <span data-lang-ar>اعرض المواقيت ←</span>
+                            <span data-lang-en>View Prayer Times →</span>
+                        </a>
+                    </div>
 
-                    <a class="suite-card" href="/calendar/">
+                    <div class="suite-card">
                         <div class="suite-card__head">
                             <div class="suite-card__badge suite-card__badge--gold" aria-hidden="true">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1856,19 +1930,25 @@
                                     <path d="M16 2v4M8 2v4M3 10h18"/>
                                 </svg>
                             </div>
-                            <span class="suite-card__arrow" aria-hidden="true">←</span>
+                            <a class="suite-card__print" href="/calendar/?export=year#export-studio" title="طباعة تقويم السنة الهجرية والميلادية">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                <span data-lang-ar>طباعة التقويم</span>
+                                <span data-lang-en>Print Calendar</span>
+                            </a>
                         </div>
                         <h3>
-                            <span data-lang-ar>التقويم الهجري والميلادي</span>
-                            <span data-lang-en>Hijri &amp; Gregorian Calendar</span>
+                            <a href="/calendar/">
+                                <span data-lang-ar>التقويم الهجري والميلادي</span>
+                                <span data-lang-en>Hijri &amp; Gregorian Calendar</span>
+                            </a>
                         </h3>
                         <p data-lang-ar>تقويم أم القرى الرسمي مع محوّل التاريخ الفوري بين الهجري والميلادي، وإبراز الأيام البيض والمناسبات الإسلامية ومواقيت كل يوم.</p>
                         <p data-lang-en>Official Umm Al-Qura calendar with an instant Hijri ↔ Gregorian converter, White Days, Islamic occasions, and daily prayer times.</p>
-                        <span class="suite-card__link">
-                            <span data-lang-ar>افتح التقويم</span>
-                            <span data-lang-en>Open Calendar</span>
-                        </span>
-                    </a>
+                        <a class="suite-card__link" href="/calendar/">
+                            <span data-lang-ar>افتح التقويم ←</span>
+                            <span data-lang-en>Open Calendar →</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
