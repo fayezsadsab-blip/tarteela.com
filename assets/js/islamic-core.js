@@ -675,8 +675,8 @@
 
   function moonPhaseSvg(phase, size) {
     var s = size || 36;
-    // Clean geometric illuminated disc representing phase 0..1
-    var lit = "#F9CD81", dark = "#10284D";
+    // Illuminated part in luminous gold (#F9CD81), hidden/unlit part in deep black (#040812)
+    var lit = "#F9CD81", dark = "#040812";
     var waxing = phase <= 0.5;
     var k = Math.cos(phase * 2 * Math.PI); // 1 at new, 0 at quarter, -1 at full
     var rx = Math.abs(k) * 14;
@@ -686,7 +686,7 @@
     if (phase < 0.02 || phase > 0.98) path = "";
     else if (Math.abs(phase - 0.5) < 0.02) path = "M 18 4 A 14 14 0 1 1 17.99 4 Z";
     return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 36 36" aria-hidden="true">'
-      + '<circle cx="18" cy="18" r="14" fill="' + dark + '" stroke="rgba(249,205,129,0.45)" stroke-width="1.2"/>'
+      + '<circle cx="18" cy="18" r="14" fill="' + dark + '" stroke="rgba(249,205,129,0.55)" stroke-width="1.3"/>'
       + (path ? '<path d="' + path + '" fill="' + lit + '"/>' : '')
       + '</svg>';
   }
@@ -808,6 +808,34 @@
       : h + "h " + mn + "m";
   }
 
+  function formatCrescentHorizonNote(rep, isAr) {
+    if (rep.ageAtSunsetMin !== null && rep.ageAtSunsetMin <= 0) {
+      var ah = Math.floor(Math.abs(rep.ageAtSunsetMin) / 60);
+      var am = Math.abs(rep.ageAtSunsetMin) % 60;
+      var durAr = (ah > 0 ? toArDigits(ah) + " س " : "") + toArDigits(am) + " د";
+      var durEn = (ah > 0 ? ah + "h " : "") + am + "m";
+      if (rep.lagMin !== null && rep.lagMin < 0) {
+        return isAr
+          ? "يولد بعد غروب الشمس بـ " + durAr + " · ويغرب قبلها بـ " + toArDigits(Math.abs(rep.lagMin)) + " د"
+          : "Born " + durEn + " after sunset · Sets " + Math.abs(rep.lagMin) + "m before sunset";
+      }
+      return isAr
+        ? "يولد بعد غروب الشمس بـ " + durAr + " (تُتحرّى الرؤية مساء الغد)"
+        : "Born " + durEn + " after sunset (sighting next evening)";
+    }
+    if (rep.lagMin !== null && rep.lagMin > 0) {
+      return isAr
+        ? "يولد قبل الغروب · ويمكث بالأفق " + toArDigits(rep.lagMin) + " دقيقة بعد غروب الشمس"
+        : "Born before sunset · Stays " + rep.lagMin + "m above horizon after sunset";
+    }
+    if (rep.lagMin !== null && rep.lagMin < 0) {
+      return isAr
+        ? "يولد قبل الغروب · ويغرب قبل الشمس بـ " + toArDigits(Math.abs(rep.lagMin)) + " دقيقة"
+        : "Born before sunset · Sets " + Math.abs(rep.lagMin) + "m before sunset";
+    }
+    return isAr ? "يولد قبل الغروب ويغرب مع الشمس" : "Born before sunset · Sets with sunset";
+  }
+
   // Bilingual shared language controller (same localStorage key as index.html)
   function initLang(onChange) {
     function apply(lang) {
@@ -879,6 +907,7 @@
     getConjunctionOnLocalDate: getConjunctionOnLocalDate,
     formatLagLabel: formatLagLabel,
     formatAgeAtSunset: formatAgeAtSunset,
+    formatCrescentHorizonNote: formatCrescentHorizonNote,
     initLang: initLang
   };
 })(window);

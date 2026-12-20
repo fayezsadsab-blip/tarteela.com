@@ -223,7 +223,7 @@
                 radial-gradient(ellipse 68% 55% at 50% 28%, rgba(249, 205, 129, 0.14) 0%, rgba(15, 52, 96, 0.35) 45%, transparent 75%),
                 linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 52%, var(--accent) 100%);
             color: var(--paper-on-navy);
-            padding: 76px 24px 104px;
+            padding: 26px 24px 76px;
             text-align: center;
             overflow: hidden;
         }
@@ -259,29 +259,30 @@
             max-width: var(--max-w);
             margin: 0 auto;
             display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(295px, 0.72fr);
-            gap: 36px;
-            align-items: center;
+            grid-template-columns: minmax(0, 1.24fr) minmax(330px, 0.82fr);
+            gap: 32px;
+            align-items: start;
         }
 
         .hero__main {
             text-align: center;
+            padding-top: 24px;
         }
 
-        /* Live Today Calendar Widget (left of Hero in RTL) */
+        /* Compact Live Today Calendar, All 6 Prayers & Crescent Birth Widget (top-anchored left in RTL) */
         .hero-cal {
-            background: rgba(7, 24, 50, 0.56);
-            border: 1px solid rgba(249, 205, 129, 0.28);
-            border-radius: 22px;
-            padding: 22px 20px;
+            background: rgba(7, 24, 50, 0.62);
+            border: 1px solid rgba(249, 205, 129, 0.3);
+            border-radius: 20px;
+            padding: 16px 16px 14px;
             text-align: start;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            gap: 11px;
+            transition: border-color 0.2s ease;
         }
 
         .hero-cal:hover {
@@ -293,7 +294,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: rgba(250, 244, 232, 0.74);
         }
 
@@ -302,113 +303,388 @@
             font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
+        }
+
+        .hero-cal__loc-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .hero-cal__city {
             background: rgba(249, 205, 129, 0.12);
             border: 1px solid rgba(249, 205, 129, 0.26);
             color: var(--icon-gold);
-            padding: 2px 10px;
+            padding: 2px 9px;
             border-radius: 999px;
             font-weight: 700;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
+            max-width: 140px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .hero-cal__gps {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(250, 244, 232, 0.08);
+            border: 1px solid rgba(249, 205, 129, 0.34);
+            color: var(--paper-on-navy);
+            font-family: inherit;
+            font-size: 0.71rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .hero-cal__gps:hover {
+            background: rgba(249, 205, 129, 0.22);
+            border-color: var(--icon-gold);
+            color: var(--icon-gold);
+        }
+
+        .hero-cal__gps svg {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
         }
 
         .hero-cal__date {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding-bottom: 14px;
+            gap: 11px;
+            padding-bottom: 10px;
             border-bottom: 1px solid rgba(249, 205, 129, 0.16);
         }
 
         .hero-cal__daybox {
-            width: 58px;
-            height: 58px;
-            border-radius: 15px;
-            background: linear-gradient(145deg, rgba(249, 205, 129, 0.2), rgba(184, 134, 11, 0.12));
-            border: 1px solid rgba(249, 205, 129, 0.42);
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: linear-gradient(145deg, rgba(249, 205, 129, 0.22), rgba(184, 134, 11, 0.12));
+            border: 1px solid rgba(249, 205, 129, 0.44);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.75rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--icon-gold);
             flex-shrink: 0;
             line-height: 1;
         }
 
+        .hero-cal__date-text {
+            flex: 1;
+            min-width: 0;
+        }
+
         .hero-cal__hijri {
-            font-size: 1.08rem;
+            font-size: 1rem;
             font-weight: 800;
             color: var(--paper-on-navy);
-            line-height: 1.3;
+            line-height: 1.25;
         }
 
         .hero-cal__greg {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             color: rgba(250, 244, 232, 0.7);
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
-        .hero-cal__rows {
+        .hero-cal__moon-mini {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+            padding: 6px 9px;
+            border-radius: 12px;
+            background: rgba(4, 14, 32, 0.52);
+            border: 1px solid rgba(249, 205, 129, 0.28);
+            text-align: start;
+        }
+
+        .hero-cal__moon-meta {
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            line-height: 1.25;
         }
 
-        .hero-cal__row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 9px 12px;
-            border-radius: 12px;
-            background: rgba(250, 244, 232, 0.06);
-            border: 1px solid rgba(249, 205, 129, 0.14);
-            font-size: 0.84rem;
-            transition: background 0.15s ease, border-color 0.15s ease;
-        }
-
-        a.hero-cal__row:hover {
-            background: rgba(249, 205, 129, 0.12);
-            border-color: rgba(249, 205, 129, 0.34);
-        }
-
-        .hero-cal__row-lbl {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(250, 244, 232, 0.78);
+        .hero-cal__moon-kicker {
+            font-size: 0.62rem;
+            color: rgba(250, 244, 232, 0.62);
             font-weight: 600;
         }
 
-        .hero-cal__row-val {
+        .hero-cal__moon-cap {
+            font-size: 0.7rem;
+            color: var(--icon-gold);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .hero-cal__moon-pct {
+            font-size: 0.64rem;
+            color: rgba(250, 244, 232, 0.74);
+            font-weight: 600;
+        }
+
+        /* Compact 3x2 All 6 Prayers Grid */
+        .hero-cal__prayers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .hero-cal__method {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.69rem;
+            color: rgba(250, 244, 232, 0.64);
+            padding: 0 2px;
+            margin-top: -4px;
+        }
+
+        .hero-cal__method strong {
+            color: rgba(249, 205, 129, 0.88);
+            font-weight: 700;
+        }
+
+        .hero-cal__method a {
+            color: var(--icon-gold);
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0.85;
+        }
+
+        .hero-cal__method a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .hero-cal__p {
+            padding: 6px 5px;
+            border-radius: 10px;
+            background: rgba(250, 244, 232, 0.05);
+            border: 1px solid rgba(249, 205, 129, 0.13);
+            text-align: center;
+            line-height: 1.25;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .hero-cal__p.is-next {
+            background: rgba(249, 205, 129, 0.16);
+            border-color: rgba(249, 205, 129, 0.55);
+        }
+
+        .hero-cal__p-name {
+            display: block;
+            font-size: 0.68rem;
+            color: rgba(250, 244, 232, 0.72);
+            font-weight: 600;
+        }
+
+        .hero-cal__p.is-next .hero-cal__p-name {
+            color: var(--icon-gold);
+            font-weight: 700;
+        }
+
+        .hero-cal__p-time {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--paper-on-navy);
+            font-variant-numeric: tabular-nums;
+            margin-top: 1px;
+        }
+
+        .hero-cal__p.is-next .hero-cal__p-time {
+            color: var(--icon-gold);
+        }
+
+        /* Compact Next New Moon Conjunction Sub-card + Visual Timeline */
+        .hero-cal__birth {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: rgba(4, 14, 32, 0.56);
+            border: 1px solid rgba(249, 205, 129, 0.24);
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .hero-cal__birth:hover {
+            border-color: rgba(249, 205, 129, 0.5);
+            background: rgba(4, 14, 32, 0.74);
+        }
+
+        .hero-cal__birth-title {
+            font-size: 0.8rem;
             font-weight: 800;
             color: var(--icon-gold);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-cal__birth-datetime {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px 8px;
+            font-size: 0.72rem;
+            color: rgba(250, 244, 232, 0.8);
+            margin-bottom: 9px;
+            line-height: 1.4;
+        }
+
+        .hero-cal__birth-time {
+            font-size: 0.73rem;
+            font-weight: 800;
+            color: var(--navy-deep);
+            background: linear-gradient(135deg, #F9CD81, #DFAD45);
+            padding: 1px 8px;
+            border-radius: 999px;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
+        }
+
+        /* Visual 3-Point Chronological Timeline (Birth / Sunset / Moonset) */
+        .crescent-tl {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding: 6px 0 8px;
+            margin-bottom: 7px;
+        }
+
+        .crescent-tl::before {
+            content: '';
+            position: absolute;
+            top: 17px;
+            left: 16%;
+            right: 16%;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(249, 205, 129, 0.25), rgba(249, 205, 129, 0.65), rgba(249, 205, 129, 0.25));
+            z-index: 0;
+        }
+
+        .crescent-tl__step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 3px;
+        }
+
+        .crescent-tl__dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #081832;
+            border: 1.5px solid rgba(249, 205, 129, 0.55);
+            color: var(--icon-gold);
+            box-shadow: 0 0 0 3px rgba(4, 14, 32, 0.85);
+        }
+
+        .crescent-tl__dot--sun {
+            background: rgba(217, 119, 6, 0.22);
+            border-color: #F59E0B;
+            color: #FCD34D;
+        }
+
+        .crescent-tl__dot--birth {
+            background: linear-gradient(135deg, #F9CD81, #B8860B);
+            border-color: #FFF4D2;
+            color: #071832;
+        }
+
+        .crescent-tl__dot--moon {
+            background: rgba(15, 52, 96, 0.9);
+            border-color: #93C5FD;
+            color: #E0F2FE;
+        }
+
+        .crescent-tl__lbl {
+            font-size: 0.66rem;
+            color: rgba(250, 244, 232, 0.74);
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .crescent-tl__val {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--paper-on-navy);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+        }
+
+        .crescent-tl__step--birth .crescent-tl__val { color: var(--icon-gold); }
+        .crescent-tl__step--sun .crescent-tl__val { color: #FCD34D; }
+
+        .hero-cal__birth-note {
+            font-size: 0.71rem;
+            font-weight: 700;
+            color: #FDE7B4;
+            background: rgba(249, 205, 129, 0.11);
+            border: 1px solid rgba(249, 205, 129, 0.2);
+            border-radius: 8px;
+            padding: 5px 8px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .hero-cal__actions {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 7px;
         }
 
         .hero-cal__cta {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 10px 16px;
-            border-radius: 12px;
+            gap: 5px;
+            padding: 8px 10px;
+            border-radius: 10px;
             background: rgba(249, 205, 129, 0.14);
-            border: 1px solid rgba(249, 205, 129, 0.36);
+            border: 1px solid rgba(249, 205, 129, 0.34);
             color: var(--icon-gold);
-            font-size: 0.88rem;
+            font-size: 0.78rem;
             font-weight: 700;
             transition: background 0.16s ease, transform 0.16s ease;
+            white-space: nowrap;
         }
 
         .hero-cal__cta:hover {
             background: rgba(249, 205, 129, 0.24);
             transform: translateY(-1px);
+        }
+
+        .hero-cal__cta--sub {
+            background: rgba(250, 244, 232, 0.06);
+            border-color: rgba(250, 244, 232, 0.2);
+            color: rgba(250, 244, 232, 0.88);
+        }
+
+        .hero-cal__cta--sub:hover {
+            background: rgba(250, 244, 232, 0.14);
+            border-color: rgba(249, 205, 129, 0.4);
+            color: var(--icon-gold);
         }
 
         .hero__emblem {
@@ -506,9 +782,9 @@
         .store-btn {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px 22px;
-            min-width: 204px;
+            gap: 11px;
+            padding: 11px 18px;
+            min-width: 184px;
             border-radius: 14px;
             background: rgba(250, 244, 232, 0.08);
             border: 1px solid rgba(249, 205, 129, 0.34);
@@ -1225,7 +1501,8 @@
            ===================================================================== */
         @media (max-width: 960px) {
             .nav-links { display: none; }
-            .hero__inner { grid-template-columns: 1fr; max-width: 680px; gap: 28px; }
+            .hero__inner { grid-template-columns: 1fr; max-width: 680px; gap: 24px; }
+            .hero__main { padding-top: 8px; }
             .hero-cal { max-width: 440px; width: 100%; margin: 0 auto; }
             .web-suite__grid { grid-template-columns: 1fr; }
             .showcase { grid-template-columns: 1fr; }
@@ -1415,42 +1692,68 @@
                 </div>
             </div>
 
-            <!-- Live Today Calendar & Prayer Widget -->
-            <aside class="hero-cal" aria-label="Today's Calendar and Prayer Times">
+            <!-- Compact Live Today Calendar, All 6 Prayers & Crescent Birth Widget -->
+            <aside class="hero-cal" aria-label="Today's Calendar, Prayer Times and Crescent Watch">
                 <div class="hero-cal__top">
                     <span class="hero-cal__kicker">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                         <span id="hcal-wd">—</span>
                     </span>
-                    <a class="hero-cal__city" id="hcal-city" href="/prayer-times/">مكة المكرمة</a>
+                    <div class="hero-cal__loc-group">
+                        <a class="hero-cal__city" id="hcal-city" href="/prayer-times/" title="تغيير المدينة">مكة المكرمة</a>
+                        <button class="hero-cal__gps" id="hcal-gps" type="button" title="تحديد موقعي الحالي بالـ GPS">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                            <span data-lang-ar>موقعي</span>
+                            <span data-lang-en>GPS</span>
+                        </button>
+                    </div>
                 </div>
 
                 <a class="hero-cal__date" href="/calendar/">
                     <div class="hero-cal__daybox" id="hcal-day">—</div>
-                    <div>
+                    <div class="hero-cal__date-text">
                         <div class="hero-cal__hijri" id="hcal-hijri">—</div>
                         <div class="hero-cal__greg" id="hcal-greg">—</div>
                     </div>
+                    <div class="hero-cal__moon-mini" id="hcal-moon-mini">
+                        <span id="hcal-moon-svg"></span>
+                        <span class="hero-cal__moon-meta">
+                            <span class="hero-cal__moon-kicker" data-lang-ar>طور القمر</span>
+                            <span class="hero-cal__moon-kicker" data-lang-en>Moon Phase</span>
+                            <span class="hero-cal__moon-cap" id="hcal-moon-lbl">—</span>
+                            <span class="hero-cal__moon-pct" id="hcal-moon-pct">—</span>
+                        </span>
+                    </div>
                 </a>
 
-                <div class="hero-cal__rows">
-                    <a class="hero-cal__row" href="/prayer-times/">
-                        <span class="hero-cal__row-lbl" id="hcal-next-lbl">الصلاة القادمة</span>
-                        <span class="hero-cal__row-val" id="hcal-next-val">—</span>
-                    </a>
-                    <a class="hero-cal__row" href="/calendar/#new-moons">
-                        <span class="hero-cal__row-lbl">
-                            <span id="hcal-moon-svg"></span>
-                            <span id="hcal-moon-lbl">—</span>
-                        </span>
-                        <span class="hero-cal__row-val" id="hcal-moon-val">—</span>
-                    </a>
+                <!-- All 6 Prayers Today (3x2 compact grid) -->
+                <div class="hero-cal__prayers" id="hcal-prayers"></div>
+                <div class="hero-cal__method">
+                    <span id="hcal-method">—</span>
+                    <a href="/prayer-times/"><span data-lang-ar>تغيير</span><span data-lang-en>Change</span></a>
                 </div>
 
-                <a class="hero-cal__cta" href="/calendar/">
-                    <span data-lang-ar>التفاصيل والتقويم الكامل ←</span>
-                    <span data-lang-en>Full Calendar &amp; Details →</span>
+                <!-- Next New Moon Birth Details + Visual Timeline -->
+                <a class="hero-cal__birth" href="/calendar/#new-moons">
+                    <div class="hero-cal__birth-title" id="hcal-birth-title">—</div>
+                    <div class="hero-cal__birth-datetime">
+                        <span id="hcal-birth-dates">—</span>
+                        <span class="hero-cal__birth-time" id="hcal-birth-time">—</span>
+                    </div>
+                    <div class="crescent-tl" id="hcal-birth-tl"></div>
+                    <div class="hero-cal__birth-note" id="hcal-birth-note">—</div>
                 </a>
+
+                <div class="hero-cal__actions">
+                    <a class="hero-cal__cta" href="/calendar/">
+                        <span data-lang-ar>التفاصيل والتقويم ←</span>
+                        <span data-lang-en>Full Calendar →</span>
+                    </a>
+                    <a class="hero-cal__cta hero-cal__cta--sub" href="/prayer-times/">
+                        <span data-lang-ar>المواقيت</span>
+                        <span data-lang-en>Prayers</span>
+                    </a>
+                </div>
             </aside>
         </div>
     </header>
@@ -2061,7 +2364,16 @@
                 : T.HIJRI_MONTHS_EN[h.hm - 1] + ' ' + h.hy + ' AH';
             document.getElementById('hcal-greg').textContent = T.formatGregorianDate(td.y, td.m, td.d, isAr);
 
-            // Next Prayer
+            // Today's Moon Phase SVG inside framed badge (gold = lit, black = hidden)
+            var mt = T.getMoonTimesInCity(city, td.y, td.m, td.d);
+            var illumPct = Math.round(mt.fraction * 100);
+            document.getElementById('hcal-moon-svg').innerHTML = T.moonPhaseSvg(mt.phase, 28);
+            document.getElementById('hcal-moon-lbl').textContent = isAr ? mt.phaseLabelAr : mt.phaseLabelEn;
+            document.getElementById('hcal-moon-pct').textContent = isAr
+                ? 'إضاءة ' + T.toArDigits(illumPct) + '٪'
+                : illumPct + '% lit';
+
+            // All 6 Prayers Today (3x2 grid with next prayer highlighted)
             var now = Date.now();
             var pt = T.computePrayerTimes(city, td.y, td.m, td.d, prefs.method, prefs.madhab);
             var pOrder = [
@@ -2072,29 +2384,95 @@
                 ['maghrib', 'المغرب', 'Maghrib'],
                 ['isha', 'العشاء', 'Isha']
             ];
-            var nextP = null;
+            var nextKey = null;
             for (var i = 0; i < pOrder.length; i++) {
                 var tm = pt[pOrder[i][0]];
-                if (tm && tm.getTime() > now) { nextP = { name: isAr ? pOrder[i][1] : pOrder[i][2], time: tm }; break; }
+                if (tm && tm.getTime() > now) { nextKey = pOrder[i][0]; break; }
             }
-            if (!nextP) {
-                var tomDt = new Date(Date.UTC(td.y, td.m - 1, td.d + 1, 12));
-                var ptTom = T.computePrayerTimes(city, tomDt.getUTCFullYear(), tomDt.getUTCMonth() + 1, tomDt.getUTCDate(), prefs.method, prefs.madhab);
-                nextP = { name: isAr ? 'الفجر (غداً)' : 'Fajr (Tomorrow)', time: ptTom.fajr };
-            }
-            document.getElementById('hcal-next-lbl').textContent = (isAr ? 'الصلاة القادمة · ' : 'Next · ') + nextP.name;
-            document.getElementById('hcal-next-val').textContent = T.formatTime(nextP.time, city.tz, isAr, prefs.use24);
+            document.getElementById('hcal-prayers').innerHTML = pOrder.map(function (p) {
+                var isNext = (p[0] === nextKey);
+                return '<a class="hero-cal__p' + (isNext ? ' is-next' : '') + '" href="/prayer-times/">'
+                    + '<span class="hero-cal__p-name">' + (isAr ? p[1] : p[2]) + '</span>'
+                    + '<span class="hero-cal__p-time">' + T.formatTime(pt[p[0]], city.tz, isAr, prefs.use24) + '</span>'
+                    + '</a>';
+            }).join('');
 
-            // Moon Phase & Next New Moon
-            var mt = T.getMoonTimesInCity(city, td.y, td.m, td.d);
+            // Calculation Method caption (Umm Al-Qura or user's selected method/madhab)
+            var methodName = T.getMethodLabel(pt.methodKey, isAr);
+            var madhabSuffix = prefs.madhab === 'hanafi' ? (isAr ? ' · الحنفي' : ' · Hanafi') : '';
+            document.getElementById('hcal-method').innerHTML =
+                (isAr ? 'المواقيت حسب: ' : 'Method: ') + '<strong>' + methodName + madhabSuffix + '</strong>';
+
+            // Next New Moon Conjunction Full Details + Chronological Visual Timeline
             var nm = T.getNextNewMoonReport(city, prefs.hijriAdj, prefs.method, prefs.madhab);
-            document.getElementById('hcal-moon-svg').innerHTML = T.moonPhaseSvg(mt.phase, 24);
-            document.getElementById('hcal-moon-lbl').textContent = isAr ? mt.phaseLabelAr : mt.phaseLabelEn;
             var nmMon = isAr ? T.HIJRI_MONTHS_AR[nm.targetHm - 1] : T.HIJRI_MONTHS_EN[nm.targetHm - 1];
-            document.getElementById('hcal-moon-val').textContent = isAr
-                ? 'هلال ' + nmMon + ' (' + T.toArDigits(nm.birthLocal.d) + ' ' + T.GREG_MONTHS_AR[nm.birthLocal.m - 1] + ')'
-                : nmMon + ' (' + T.GREG_MONTHS_EN[nm.birthLocal.m - 1].slice(0, 3) + ' ' + nm.birthLocal.d + ')';
+            var bWd = T.getWeekday(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d);
+            document.getElementById('hcal-birth-title').textContent = isAr
+                ? 'ولادة هلال ' + nmMon + ' ' + T.toArDigits(nm.targetHy) + ' هـ'
+                : nmMon + ' ' + nm.targetHy + ' AH New Moon';
+            document.getElementById('hcal-birth-dates').textContent =
+                (isAr ? T.WEEKDAYS_AR[bWd] + ' ' : T.WEEKDAYS_EN_SHORT[bWd] + ', ')
+                + T.formatHijriDate(nm.birthHijri, isAr)
+                + ' (' + T.formatGregorianDate(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d, isAr) + ')';
+            document.getElementById('hcal-birth-time').textContent =
+                (isAr ? 'الولادة ' : 'Birth ') + T.formatTime(nm.birthDate, city.tz, isAr, prefs.use24);
+
+            // Build chronologically ordered 3-point visual timeline (Birth / Sunset / Moonset)
+            var events = [
+                {
+                    kind: 'birth',
+                    t: nm.birthDate ? nm.birthDate.getTime() : 0,
+                    lbl: isAr ? 'ولادة القمر' : 'Moon Birth',
+                    val: T.formatTime(nm.birthDate, city.tz, isAr, prefs.use24),
+                    icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>'
+                },
+                {
+                    kind: 'sun',
+                    t: nm.sunset ? nm.sunset.getTime() : 0,
+                    lbl: isAr ? 'غروب الشمس' : 'Sunset',
+                    val: T.formatTime(nm.sunset, city.tz, isAr, prefs.use24),
+                    icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v4m-7 7h14M8 16a4 4 0 0 1 8 0"/></svg>'
+                },
+                {
+                    kind: 'moon',
+                    t: nm.moonset ? nm.moonset.getTime() : 0,
+                    lbl: isAr ? 'غروب القمر' : 'Moonset',
+                    val: T.formatTime(nm.moonset, city.tz, isAr, prefs.use24),
+                    icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'
+                }
+            ].sort(function (a, b) { return a.t - b.t; });
+
+            document.getElementById('hcal-birth-tl').innerHTML = events.map(function (ev) {
+                return '<div class="crescent-tl__step crescent-tl__step--' + ev.kind + '">'
+                    + '<span class="crescent-tl__dot crescent-tl__dot--' + ev.kind + '" aria-hidden="true">' + ev.icon + '</span>'
+                    + '<span class="crescent-tl__lbl">' + ev.lbl + '</span>'
+                    + '<span class="crescent-tl__val">' + ev.val + '</span>'
+                    + '</div>';
+            }).join('');
+
+            document.getElementById('hcal-birth-note').textContent = T.formatCrescentHorizonNote(nm, isAr);
         }
+
+        (function bindHeroGps() {
+            var btn = document.getElementById('hcal-gps');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                var T = window.TarteelaIslamic;
+                var isAr = !document.body.classList.contains('en');
+                if (!navigator.geolocation || !T) return;
+                btn.disabled = true;
+                navigator.geolocation.getCurrentPosition(function (pos) {
+                    btn.disabled = false;
+                    var prefs = T.loadPrefs();
+                    prefs.city = T.buildGeoCity(pos.coords.latitude, pos.coords.longitude);
+                    T.savePrefs(prefs);
+                    renderHeroCalendar();
+                }, function () {
+                    btn.disabled = false;
+                    alert(isAr ? 'تعذّر تحديد الموقع بالـ GPS. يمكنك اختيار مدينتك من صفحة المواقيت.' : 'Could not access GPS location. You can pick your city on the Prayer Times page.');
+                }, { enableHighAccuracy: true, timeout: 10000 });
+            });
+        })();
 
         function applyLang(lang) {
             var isEn = lang === 'en';
