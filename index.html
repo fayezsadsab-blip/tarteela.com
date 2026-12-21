@@ -728,6 +728,198 @@
             color: var(--icon-gold);
         }
 
+        /* Hero Right/Left Side Column: Calendar Card + Daily Reflection Card stacked */
+        .hero__side {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .hero-ayah {
+            background: rgba(7, 24, 50, 0.64);
+            border: 1px solid rgba(249, 205, 129, 0.3);
+            border-radius: 20px;
+            padding: 14px 15px 13px;
+            text-align: start;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-width: 0;
+            max-width: 100%;
+            transition: border-color 0.2s ease;
+        }
+
+        .hero-ayah:hover {
+            border-color: rgba(249, 205, 129, 0.52);
+        }
+
+        .hero-ayah__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .hero-ayah__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--navy-deep);
+            background: linear-gradient(135deg, #F9CD81, #D49C2B);
+            padding: 2px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .hero-ayah__top-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-ayah__ref {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: var(--icon-gold);
+            background: rgba(249, 205, 129, 0.12);
+            border: 1px solid rgba(249, 205, 129, 0.26);
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .hero-ayah__next {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid rgba(249, 205, 129, 0.32);
+            background: rgba(250, 244, 232, 0.06);
+            color: var(--icon-gold);
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease, transform 0.2s ease;
+        }
+
+        .hero-ayah__next:hover {
+            background: rgba(249, 205, 129, 0.22);
+            transform: rotate(90deg);
+        }
+
+        .hero-ayah__themes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .hero-ayah__chip {
+            border: 1px solid rgba(250, 244, 232, 0.16);
+            background: rgba(250, 244, 232, 0.05);
+            color: rgba(250, 244, 232, 0.78);
+            font-family: inherit;
+            font-size: 0.69rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.14s ease;
+        }
+
+        .hero-ayah__chip:hover {
+            border-color: rgba(249, 205, 129, 0.45);
+            color: var(--paper-on-navy);
+        }
+
+        .hero-ayah__chip.is-active {
+            background: rgba(249, 205, 129, 0.22);
+            border-color: var(--icon-gold);
+            color: var(--icon-gold);
+        }
+
+        .hero-ayah__verse {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: 1.18rem;
+            line-height: 2.08;
+            color: var(--paper-on-navy);
+            text-align: center;
+            direction: rtl;
+            background: rgba(4, 14, 32, 0.46);
+            border: 1px solid rgba(249, 205, 129, 0.18);
+            border-radius: 13px;
+            padding: 10px 12px 11px;
+        }
+
+        .hero-ayah__note {
+            font-size: 0.77rem;
+            line-height: 1.55;
+            color: rgba(250, 244, 232, 0.84);
+            border-inline-start: 2.5px solid rgba(249, 205, 129, 0.58);
+            padding-inline-start: 9px;
+        }
+
+        .hero-ayah__actions {
+            display: grid;
+            grid-template-columns: 0.95fr 1.15fr 0.9fr;
+            gap: 6px;
+        }
+
+        .hero-ayah__btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 7px 8px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+            border: 1px solid rgba(250, 244, 232, 0.2);
+            background: rgba(250, 244, 232, 0.06);
+            color: rgba(250, 244, 232, 0.9);
+            text-decoration: none;
+        }
+
+        .hero-ayah__btn:hover {
+            background: rgba(250, 244, 232, 0.15);
+            border-color: rgba(249, 205, 129, 0.44);
+            color: var(--icon-gold);
+        }
+
+        .hero-ayah__btn--share {
+            background: rgba(249, 205, 129, 0.15);
+            border-color: rgba(249, 205, 129, 0.38);
+            color: var(--icon-gold);
+        }
+
+        .hero-ayah__btn--share:hover {
+            background: rgba(249, 205, 129, 0.28);
+        }
+
+        .hero-ayah__btn.is-playing {
+            background: rgba(26, 127, 90, 0.32);
+            border-color: #6EE7B7;
+            color: #A7F3D0;
+        }
+
+        .hero-ayah__btn svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+
         .hero__emblem {
             width: 104px;
             height: 104px;
@@ -1566,7 +1758,8 @@
             .nav-links { display: none; }
             .hero__inner { grid-template-columns: 1fr; max-width: 680px; gap: 24px; }
             .hero__main { padding-top: 8px; }
-            .hero-cal { max-width: 440px; width: 100%; margin: 0 auto; }
+            .hero__side { max-width: 440px; width: 100%; margin: 0 auto; }
+            .hero-cal { width: 100%; }
             .web-suite__grid { grid-template-columns: 1fr; }
             .showcase { grid-template-columns: 1fr; }
             .features-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1783,6 +1976,7 @@
                 </div>
             </div>
 
+            <div class="hero__side">
             <!-- Compact Live Today Calendar, All 6 Prayers & Crescent Birth Widget -->
             <aside class="hero-cal" aria-label="Today's Calendar, Prayer Times and Crescent Watch">
                 <div class="hero-cal__top">
@@ -1866,6 +2060,38 @@
                     </a>
                 </div>
             </aside>
+
+            <!-- Curated Daily Quran Reflection Card (Occasion & Theme Aware) -->
+            <aside class="hero-ayah" id="hero-ayah" aria-label="Daily Quran Reflection">
+                <div class="hero-ayah__top">
+                    <span class="hero-ayah__badge" id="hay-badge">—</span>
+                    <div class="hero-ayah__top-right">
+                        <span class="hero-ayah__ref" id="hay-ref">—</span>
+                        <button class="hero-ayah__next" id="hay-next" type="button" title="مقطع آخر" aria-label="Next passage">↻</button>
+                    </div>
+                </div>
+                <div class="hero-ayah__themes" id="hay-themes"></div>
+                <div class="hero-ayah__verse" id="hay-verse" lang="ar" dir="rtl">—</div>
+                <div class="hero-ayah__note" id="hay-note">—</div>
+                <div class="hero-ayah__actions">
+                    <button class="hero-ayah__btn" id="hay-play" type="button">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        <span id="hay-play-lbl">استمع</span>
+                    </button>
+                    <button class="hero-ayah__btn hero-ayah__btn--share" id="hay-share" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.5-4.5a2 2 0 0 0-2.8 0L5 19"/></svg>
+                        <span data-lang-ar>شارك بطاقة</span>
+                        <span data-lang-en>Share Card</span>
+                        <span data-lang-fr>Carte</span>
+                    </button>
+                    <a class="hero-ayah__btn" id="hay-read" href="/read/">
+                        <span data-lang-ar>المصحف ←</span>
+                        <span data-lang-en>Mushaf →</span>
+                        <span data-lang-fr>Moushaf →</span>
+                    </a>
+                </div>
+            </aside>
+            </div>
         </div>
     </header>
 
@@ -2585,6 +2811,8 @@
     <script src="/assets/js/adhan.umd.min.js"></script>
     <script src="/assets/js/suncalc.js"></script>
     <script src="/assets/js/islamic-core.js"></script>
+    <script src="/assets/js/ayah-share.js"></script>
+    <script src="/assets/js/daily-ayah.js"></script>
     <script>
         var homeLang = 'ar';
         function renderHeroCalendar(langArg) {
@@ -2730,11 +2958,145 @@
             });
         })();
 
+        // Daily Quran Reflection Widget (Occasion + Theme Aware + Audio + QCF4 Share Card)
+        var hayTheme = 'today';
+        var hayOffset = 0;
+        var hayCurrent = null;
+        var hayAudio = new Audio();
+        var hayAudioQueue = [];
+        var hayAudioIdx = -1;
+        var hayPlaying = false;
+
+        function stopDailyAudio() {
+            hayPlaying = false;
+            hayAudioIdx = -1;
+            hayAudioQueue = [];
+            try { hayAudio.pause(); } catch (e) {}
+            updatePlayBtn();
+        }
+
+        function updatePlayBtn() {
+            var btn = document.getElementById('hay-play');
+            var lbl = document.getElementById('hay-play-lbl');
+            var T = window.TarteelaIslamic;
+            if (!btn || !lbl || !T) return;
+            btn.classList.toggle('is-playing', hayPlaying);
+            lbl.textContent = hayPlaying
+                ? T.pick(homeLang, 'إيقاف', 'Stop', 'Arrêter')
+                : T.pick(homeLang, 'استمع', 'Listen', 'Écouter');
+        }
+
+        function playDailyQueue(idx) {
+            if (idx < 0 || idx >= hayAudioQueue.length) { stopDailyAudio(); return; }
+            hayAudioIdx = idx;
+            hayAudio.src = hayAudioQueue[idx];
+            hayAudio.play().catch(function () { stopDailyAudio(); });
+        }
+
+        hayAudio.addEventListener('ended', function () {
+            if (hayPlaying) playDailyQueue(hayAudioIdx + 1);
+        });
+
+        function renderDailyAyah(langArg) {
+            var T = window.TarteelaIslamic;
+            var D = window.TarteelaDailyAyah;
+            var S = window.TarteelaAyahShare;
+            if (!T || !D) return;
+            var lang = T.normLang(langArg || homeLang);
+            var isAr = (lang === 'ar');
+            var prefs = T.loadPrefs();
+            var td = T.getCityToday(prefs.city.tz);
+            var h = T.gregorianToHijri(td.y, td.m, td.d, prefs.hijriAdj);
+            var wd = T.getWeekday(td.y, td.m, td.d);
+
+            var sel = D.selectDailyPassage({ gy: td.y, gm: td.m, gd: td.d, hy: h.hy, hm: h.hm, hd: h.hd, wd: wd }, hayTheme, hayOffset);
+            hayCurrent = sel.passage;
+
+            document.getElementById('hay-badge').textContent = T.pick(lang, sel.badgeAr, sel.badgeEn, sel.badgeFr);
+
+            var sAr = S ? S.SURAH_NAMES_AR[hayCurrent.s - 1] : '';
+            var sLat = S ? S.SURAH_NAMES_LATIN[hayCurrent.s - 1] : '';
+            var rangeAr = hayCurrent.from === hayCurrent.to
+                ? T.toArDigits(hayCurrent.from)
+                : (T.toArDigits(hayCurrent.from) + '–' + T.toArDigits(hayCurrent.to));
+            var rangeLat = hayCurrent.from === hayCurrent.to
+                ? String(hayCurrent.from)
+                : (hayCurrent.from + '–' + hayCurrent.to);
+            document.getElementById('hay-ref').textContent = isAr
+                ? ('سورة ' + sAr + ' · ' + rangeAr)
+                : (sLat + ' · ' + hayCurrent.s + ':' + rangeLat);
+
+            document.getElementById('hay-verse').textContent = hayCurrent.ar;
+            document.getElementById('hay-note').textContent = T.pick(lang, hayCurrent.noteAr, hayCurrent.noteEn, hayCurrent.noteFr);
+            document.getElementById('hay-read').href = '/read/#p=' + hayCurrent.p + '&hl=' + hayCurrent.s + ':' + hayCurrent.from;
+
+            var themesWrap = document.getElementById('hay-themes');
+            themesWrap.innerHTML = D.THEMES.map(function (th) {
+                var act = th.key === hayTheme ? ' is-active' : '';
+                return '<button type="button" class="hero-ayah__chip' + act + '" data-theme="' + th.key + '">'
+                    + T.pick(lang, th.ar, th.en, th.fr) + '</button>';
+            }).join('');
+            themesWrap.querySelectorAll('.hero-ayah__chip').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    stopDailyAudio();
+                    hayTheme = b.dataset.theme;
+                    hayOffset = 0;
+                    renderDailyAyah(homeLang);
+                });
+            });
+            updatePlayBtn();
+        }
+
+        (function bindDailyAyahControls() {
+            var nextBtn = document.getElementById('hay-next');
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    stopDailyAudio();
+                    hayOffset++;
+                    renderDailyAyah(homeLang);
+                });
+            }
+            var playBtn = document.getElementById('hay-play');
+            if (playBtn) {
+                playBtn.addEventListener('click', function () {
+                    if (hayPlaying) { stopDailyAudio(); return; }
+                    if (!hayCurrent) return;
+                    var pad3 = function (n) { return ('000' + n).slice(-3); };
+                    hayAudioQueue = [];
+                    for (var a = hayCurrent.from; a <= hayCurrent.to; a++) {
+                        hayAudioQueue.push('https://everyayah.com/data/Alafasy_128kbps/' + pad3(hayCurrent.s) + pad3(a) + '.mp3');
+                    }
+                    hayPlaying = true;
+                    updatePlayBtn();
+                    playDailyQueue(0);
+                });
+            }
+            var shareBtn = document.getElementById('hay-share');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', function () {
+                    if (!hayCurrent || !window.TarteelaAyahShare) return;
+                    var T = window.TarteelaIslamic;
+                    var cap = T ? T.pick(homeLang, hayCurrent.noteAr, hayCurrent.noteEn, hayCurrent.noteFr) : hayCurrent.noteAr;
+                    window.TarteelaAyahShare.open({
+                        page: hayCurrent.p,
+                        surah: hayCurrent.s,
+                        fromAyah: hayCurrent.from,
+                        toAyah: hayCurrent.to,
+                        caption: cap,
+                        captionDir: homeLang === 'ar' ? 'rtl' : 'ltr',
+                        lang: homeLang
+                    });
+                });
+            }
+        })();
+
         (function initHomeLang() {
             var T = window.TarteelaIslamic;
-            if (!T) { renderHeroCalendar('ar'); return; }
+            if (!T) { renderHeroCalendar('ar'); renderDailyAyah('ar'); return; }
             T.initLang(function (ar, lg) {
-                renderHeroCalendar(lg || (ar ? 'ar' : 'en'));
+                var cur = lg || (ar ? 'ar' : 'en');
+                renderHeroCalendar(cur);
+                renderDailyAyah(cur);
             });
         })();
     </script>

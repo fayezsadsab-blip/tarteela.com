@@ -641,12 +641,19 @@ footer {
   color: #8a1027;
 }
 .mushaf-v1-page .word.no-root { color: #1a1a1a; }
-/* علامة نهاية الآية: حمراء قانية كما في مصحف المدينة المطبوع */
+/* علامة نهاية الآية: حمراء قانية كما في مصحف المدينة المطبوع — قابلة للضغط لمشاركة الآية */
 .mushaf-v1-page .end-mark {
   color: #b22234;
   margin-inline: 0.05em;
   direction: rtl;
   unicode-bidi: isolate-override;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.mushaf-v1-page .end-mark:hover {
+  background: rgba(184, 134, 11, 0.2);
+  color: #8a1027;
 }
 
 /* ===== Top metadata strip (juz | surah) ===== */

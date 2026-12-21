@@ -1293,11 +1293,33 @@
     go = function (n) { closePop(); _origGo(n); };
   }
 
+  // ---- Ayah number tap → open Tarteela Ayah Share Card modal --------------
+  spread.addEventListener("click", function (e) {
+    var em = e.target && e.target.closest ? e.target.closest(".end-mark[data-ayah]") : null;
+    if (!em || !window.TarteelaAyahShare) return;
+    e.preventDefault();
+    var key = em.getAttribute("data-ayah") || "";
+    var parts = key.split(":");
+    var s = parseInt(parts[0], 10);
+    var a = parseInt(parts[1], 10);
+    var art = em.closest(".mushaf-v1-page");
+    var pg = art ? parseInt(art.getAttribute("data-page"), 10) : current;
+    if (s && a) {
+      window.TarteelaAyahShare.open({
+        page: pg || current,
+        surah: s,
+        fromAyah: a,
+        toAyah: a
+      });
+    }
+  });
+
   // ---- boot ---------------------------------------------------------------
   current = hashPage() || current;
   render();
 })();
 </script>
+<script src="/assets/js/ayah-share.js"></script>
 
 </main>
 
