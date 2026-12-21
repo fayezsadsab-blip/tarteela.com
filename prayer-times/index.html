@@ -136,7 +136,7 @@
             background: rgba(7, 24, 50, 0.65); color: var(--paper-on-navy);
             font-family: inherit; font-size: 0.92rem;
         }
-        body.en .city-search input { padding: 10px 14px 10px 38px; }
+        body.en .city-search input, body.fr .city-search input { padding: 10px 14px 10px 38px; }
         .city-search input::placeholder { color: rgba(250, 244, 232, 0.56); }
         .city-search input:focus { outline: 2px solid rgba(249, 205, 129, 0.5); border-color: var(--icon-gold); }
         .city-search svg {
@@ -506,19 +506,21 @@
                 <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="34" height="34">
                 <span data-lang-ar>ترتيلا</span>
                 <span data-lang-en>Tarteela</span>
+                <span data-lang-fr>Tarteela</span>
             </a>
             <ul class="nav-links">
-                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span></a></li>
-                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span></a></li>
-                <li><a href="/prayer-times/" class="is-current"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span></a></li>
-                <li><a href="/qibla/"><span data-lang-ar>القبلة</span><span data-lang-en>Qibla</span></a></li>
-                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span></a></li>
-                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span></a></li>
-                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span></a></li>
+                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span><span data-lang-fr>Accueil</span></a></li>
+                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span><span data-lang-fr>Moushaf</span></a></li>
+                <li><a href="/prayer-times/" class="is-current"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span><span data-lang-fr>Prières</span></a></li>
+                <li><a href="/qibla/"><span data-lang-ar>القبلة</span><span data-lang-en>Qibla</span><span data-lang-fr>Qibla</span></a></li>
+                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span><span data-lang-fr>Calendrier</span></a></li>
+                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span><span data-lang-fr>Lexique</span></a></li>
+                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span><span data-lang-fr>99 Noms</span></a></li>
             </ul>
             <button class="lang-toggle" id="lang-btn" type="button">
                 <span data-lang-ar>English</span>
                 <span data-lang-en>عربي</span>
+                <span data-lang-fr>عربي</span>
             </button>
         </div>
     </nav>
@@ -529,6 +531,7 @@
                 <span class="pt-hero__kicker">
                     <span data-lang-ar>مواقيت الصلاة الدقيقة · حساب محلي ١٠٠٪</span>
                     <span data-lang-en>Accurate Prayer Times · 100% Local Calculation</span>
+                    <span data-lang-fr>Horaires de prière précis · Calcul 100 % local</span>
                 </span>
                 <h1 class="pt-hero__city" id="hero-city">مكة المكرمة</h1>
                 <div class="pt-hero__dates">
@@ -547,6 +550,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                         <span data-lang-ar>موقعي الحالي</span>
                         <span data-lang-en>My Location</span>
+                        <span data-lang-fr>Ma position</span>
                     </button>
                 </div>
 
@@ -559,9 +563,9 @@
                 <div class="countdown-card__at" id="cd-at"></div>
                 <div class="countdown-card__timer" id="cd-timer">--:--:--</div>
                 <div class="countdown-card__meta">
-                    <a href="/qibla/" style="text-decoration:underline;text-underline-offset:3px"><span data-lang-ar>اتجاه القبلة:</span><span data-lang-en>Qibla:</span> <strong id="meta-qibla">—</strong></a>
-                    <span><span data-lang-ar>منتصف الليل:</span><span data-lang-en>Midnight:</span> <strong id="meta-mid">—</strong></span>
-                    <span><span data-lang-ar>الثلث الأخير:</span><span data-lang-en>Last 3rd:</span> <strong id="meta-third">—</strong></span>
+                    <a href="/qibla/" style="text-decoration:underline;text-underline-offset:3px"><span data-lang-ar>اتجاه القبلة:</span><span data-lang-en>Qibla:</span><span data-lang-fr>Qibla :</span> <strong id="meta-qibla">—</strong></a>
+                    <span><span data-lang-ar>منتصف الليل:</span><span data-lang-en>Midnight:</span><span data-lang-fr>Milieu de nuit :</span> <strong id="meta-mid">—</strong></span>
+                    <span><span data-lang-ar>الثلث الأخير:</span><span data-lang-en>Last 3rd:</span><span data-lang-fr>Dernier tiers :</span> <strong id="meta-third">—</strong></span>
                 </div>
             </div>
         </div>
@@ -572,10 +576,10 @@
             <div class="day-bar">
                 <h2 class="day-bar__title" id="day-heading">مواقيت اليوم</h2>
                 <div class="day-nav">
-                    <button class="day-btn" id="btn-prev-day" type="button"><span data-lang-ar>اليوم السابق</span><span data-lang-en>Prev Day</span></button>
-                    <button class="day-btn" id="btn-today" type="button"><span data-lang-ar>اليوم</span><span data-lang-en>Today</span></button>
-                    <button class="day-btn" id="btn-next-day" type="button"><span data-lang-ar>اليوم التالي</span><span data-lang-en>Next Day</span></button>
-                    <a class="day-btn" href="#month-card" style="background:var(--gold-soft);border-color:rgba(184,134,11,0.45);color:var(--brown)"><span data-lang-ar>طباعة الإمساكية ↓</span><span data-lang-en>Print Timetable ↓</span></a>
+                    <button class="day-btn" id="btn-prev-day" type="button"><span data-lang-ar>اليوم السابق</span><span data-lang-en>Prev Day</span><span data-lang-fr>Veille</span></button>
+                    <button class="day-btn" id="btn-today" type="button"><span data-lang-ar>اليوم</span><span data-lang-en>Today</span><span data-lang-fr>Aujourd'hui</span></button>
+                    <button class="day-btn" id="btn-next-day" type="button"><span data-lang-ar>اليوم التالي</span><span data-lang-en>Next Day</span><span data-lang-fr>Lendemain</span></button>
+                    <a class="day-btn" href="#month-card" style="background:var(--gold-soft);border-color:rgba(184,134,11,0.45);color:var(--brown)"><span data-lang-ar>طباعة الإمساكية ↓</span><span data-lang-en>Print Timetable ↓</span><span data-lang-fr>Imprimer l'Imsakiyah ↓</span></a>
                 </div>
             </div>
 
@@ -585,26 +589,27 @@
 
             <div class="settings-card">
                 <div class="setting-item">
-                    <label for="sel-method"><span data-lang-ar>طريقة الحساب:</span><span data-lang-en>Method:</span></label>
+                    <label for="sel-method"><span data-lang-ar>طريقة الحساب:</span><span data-lang-en>Method:</span><span data-lang-fr>Méthode :</span></label>
                     <select class="setting-select" id="sel-method"></select>
                 </div>
                 <div class="setting-item">
-                    <label><span data-lang-ar>مذهب العصر:</span><span data-lang-en>Asr:</span></label>
+                    <label><span data-lang-ar>مذهب العصر:</span><span data-lang-en>Asr:</span><span data-lang-fr>Asr :</span></label>
                     <div class="seg-pills" id="seg-madhab">
-                        <button class="seg-btn" data-val="shafi" type="button"><span data-lang-ar>الجمهور</span><span data-lang-en>Standard</span></button>
-                        <button class="seg-btn" data-val="hanafi" type="button"><span data-lang-ar>الحنفي</span><span data-lang-en>Hanafi</span></button>
+                        <button class="seg-btn" data-val="shafi" type="button"><span data-lang-ar>الجمهور</span><span data-lang-en>Standard</span><span data-lang-fr>Majoritaire</span></button>
+                        <button class="seg-btn" data-val="hanafi" type="button"><span data-lang-ar>الحنفي</span><span data-lang-en>Hanafi</span><span data-lang-fr>Hanafite</span></button>
                     </div>
                 </div>
                 <div class="setting-item">
-                    <label><span data-lang-ar>الوقت:</span><span data-lang-en>Clock:</span></label>
+                    <label><span data-lang-ar>الوقت:</span><span data-lang-en>Clock:</span><span data-lang-fr>Format :</span></label>
                     <div class="seg-pills" id="seg-clock">
-                        <button class="seg-btn" data-val="12" type="button"><span data-lang-ar>١٢ ساعة</span><span data-lang-en>12h</span></button>
-                        <button class="seg-btn" data-val="24" type="button"><span data-lang-ar>٢٤ ساعة</span><span data-lang-en>24h</span></button>
+                        <button class="seg-btn" data-val="12" type="button"><span data-lang-ar>١٢ ساعة</span><span data-lang-en>12h</span><span data-lang-fr>12h</span></button>
+                        <button class="seg-btn" data-val="24" type="button"><span data-lang-ar>٢٤ ساعة</span><span data-lang-en>24h</span><span data-lang-fr>24h</span></button>
                     </div>
                 </div>
                 <span class="privacy-note">
                     <span data-lang-ar>حساب محلي داخل المتصفح · لا تتبّع للموقع</span>
                     <span data-lang-en>Computed locally · No location tracking</span>
+                    <span data-lang-fr>Calcul local dans le navigateur · Sans suivi</span>
                 </span>
             </div>
 
@@ -617,11 +622,11 @@
                     </div>
                     <div class="month-controls">
                         <div class="seg-pills" id="seg-calmode">
-                            <button class="seg-btn is-active" data-val="hijri" type="button"><span data-lang-ar>هجري</span><span data-lang-en>Hijri</span></button>
-                            <button class="seg-btn" data-val="greg" type="button"><span data-lang-ar>ميلادي</span><span data-lang-en>Gregorian</span></button>
+                            <button class="seg-btn is-active" data-val="hijri" type="button"><span data-lang-ar>هجري</span><span data-lang-en>Hijri</span><span data-lang-fr>Hégirien</span></button>
+                            <button class="seg-btn" data-val="greg" type="button"><span data-lang-ar>ميلادي</span><span data-lang-en>Gregorian</span><span data-lang-fr>Grégorien</span></button>
                         </div>
                         <button class="day-btn" id="btn-prev-month" type="button">‹</button>
-                        <button class="day-btn" id="btn-cur-month" type="button"><span data-lang-ar>الحالي</span><span data-lang-en>Current</span></button>
+                        <button class="day-btn" id="btn-cur-month" type="button"><span data-lang-ar>الحالي</span><span data-lang-en>Current</span><span data-lang-fr>Actuel</span></button>
                         <button class="day-btn" id="btn-next-month" type="button">›</button>
                     </div>
                 </div>
@@ -632,10 +637,11 @@
                         <span class="imsak-export-bar__lbl">
                             <span data-lang-ar>تصدير الإمساكية (مع QR ترتيلا):</span>
                             <span data-lang-en>Export Imsakiyah (with Tarteela QR):</span>
+                            <span data-lang-fr>Exporter l'Imsakiyah (avec QR Tarteela) :</span>
                         </span>
                         <div class="seg-pills" id="imsak-theme-pills">
-                            <button class="seg-btn is-active" data-theme="parchment" type="button"><span data-lang-ar>ورق المصحف</span><span data-lang-en>Parchment</span></button>
-                            <button class="seg-btn" data-theme="navy" type="button"><span data-lang-ar>كحلي مذهّب</span><span data-lang-en>Navy</span></button>
+                            <button class="seg-btn is-active" data-theme="parchment" type="button"><span data-lang-ar>ورق المصحف</span><span data-lang-en>Parchment</span><span data-lang-fr>Parchemin</span></button>
+                            <button class="seg-btn" data-theme="navy" type="button"><span data-lang-ar>كحلي مذهّب</span><span data-lang-en>Navy</span><span data-lang-fr>Bleu nuit</span></button>
                         </div>
                         <span class="imsak-export-status" id="imsak-exp-status"></span>
                     </div>
@@ -644,20 +650,24 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             <span data-lang-ar>حفظ صورة PNG</span>
                             <span data-lang-en>Save PNG</span>
+                            <span data-lang-fr>Enregistrer PNG</span>
                         </button>
                         <button class="exp-mini-btn exp-mini-btn--navy" id="imsak-btn-share" type="button">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                             <span data-lang-ar>مشاركة</span>
                             <span data-lang-en>Share</span>
+                            <span data-lang-fr>Partager</span>
                         </button>
                         <button class="exp-mini-btn exp-mini-btn--outline" id="imsak-btn-pdf" type="button">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
                             <span data-lang-ar>حفظ PDF</span>
                             <span data-lang-en>Save PDF</span>
+                            <span data-lang-fr>Enregistrer PDF</span>
                         </button>
                         <a class="imsak-more-link" href="/calendar/?export=year#export-studio">
                             <span data-lang-ar>تقاويم السنة والهلال ←</span>
                             <span data-lang-en>Year &amp; Crescent Cards →</span>
+                            <span data-lang-fr>Calendrier annuel &amp; Croissant →</span>
                         </a>
                     </div>
                 </div>
@@ -666,14 +676,14 @@
                     <table class="pt-table">
                         <thead>
                             <tr>
-                                <th><span data-lang-ar>اليوم والتاريخ</span><span data-lang-en>Day &amp; Date</span></th>
-                                <th><span data-lang-ar>الموافق</span><span data-lang-en>Corresponding</span></th>
-                                <th><span data-lang-ar>الفجر</span><span data-lang-en>Fajr</span></th>
-                                <th><span data-lang-ar>الشروق</span><span data-lang-en>Sunrise</span></th>
-                                <th><span data-lang-ar>الظهر</span><span data-lang-en>Dhuhr</span></th>
-                                <th><span data-lang-ar>العصر</span><span data-lang-en>Asr</span></th>
-                                <th><span data-lang-ar>المغرب</span><span data-lang-en>Maghrib</span></th>
-                                <th><span data-lang-ar>العشاء</span><span data-lang-en>Isha</span></th>
+                                <th><span data-lang-ar>اليوم والتاريخ</span><span data-lang-en>Day &amp; Date</span><span data-lang-fr>Jour &amp; Date</span></th>
+                                <th><span data-lang-ar>الموافق</span><span data-lang-en>Corresponding</span><span data-lang-fr>Correspondance</span></th>
+                                <th><span data-lang-ar>الفجر</span><span data-lang-en>Fajr</span><span data-lang-fr>Fajr</span></th>
+                                <th><span data-lang-ar>الشروق</span><span data-lang-en>Sunrise</span><span data-lang-fr>Chourouq</span></th>
+                                <th><span data-lang-ar>الظهر</span><span data-lang-en>Dhuhr</span><span data-lang-fr>Dhouhr</span></th>
+                                <th><span data-lang-ar>العصر</span><span data-lang-en>Asr</span><span data-lang-fr>Asr</span></th>
+                                <th><span data-lang-ar>المغرب</span><span data-lang-en>Maghrib</span><span data-lang-fr>Maghrib</span></th>
+                                <th><span data-lang-ar>العشاء</span><span data-lang-en>Isha</span><span data-lang-fr>Icha</span></th>
                             </tr>
                         </thead>
                         <tbody id="month-tbody"></tbody>
@@ -685,21 +695,23 @@
             <div class="promo-row">
                 <div class="promo-box">
                     <div>
-                        <h3><span data-lang-ar>التقويم الهجري والميلادي</span><span data-lang-en>Hijri &amp; Gregorian Calendar</span></h3>
+                        <h3><span data-lang-ar>التقويم الهجري والميلادي</span><span data-lang-en>Hijri &amp; Gregorian Calendar</span><span data-lang-fr>Calendrier hégirien &amp; grégorien</span></h3>
                         <p data-lang-ar>تصفّح تقويم أم القرى الرسمي مع الأيام البيض والمناسبات الإسلامية ومحوّل التاريخ الفوري بين الهجري والميلادي.</p>
                         <p data-lang-en>Explore the official Umm Al-Qura calendar with White Days, Islamic occasions, and an instant Hijri ↔ Gregorian converter.</p>
+                        <p data-lang-fr>Consultez le calendrier officiel d'Oumm al-Qoura avec les Jours Blancs, les fêtes islamiques et un convertisseur instantané Hégirien ↔ Grégorien.</p>
                     </div>
                     <div class="promo-actions">
-                        <a class="btn-outline" href="/calendar/"><span data-lang-ar>افتح التقويم ←</span><span data-lang-en>Open Calendar →</span></a>
-                        <a class="btn-gold" href="/calendar/?export=year#export-studio"><span data-lang-ar>طباعة تقويم السنة</span><span data-lang-en>Print Year Calendar</span></a>
+                        <a class="btn-outline" href="/calendar/"><span data-lang-ar>افتح التقويم ←</span><span data-lang-en>Open Calendar →</span><span data-lang-fr>Ouvrir le calendrier →</span></a>
+                        <a class="btn-gold" href="/calendar/?export=year#export-studio"><span data-lang-ar>طباعة تقويم السنة</span><span data-lang-en>Print Year Calendar</span><span data-lang-fr>Imprimer le calendrier annuel</span></a>
                     </div>
                 </div>
 
                 <div class="promo-box promo-box--navy">
                     <div>
-                        <h3><span data-lang-ar>تطبيق ترتيلا للقرآن الكريم</span><span data-lang-en>Tarteela Quran App</span></h3>
+                        <h3><span data-lang-ar>تطبيق ترتيلا للقرآن الكريم</span><span data-lang-en>Tarteela Quran App</span><span data-lang-fr>Application Coran Tarteela</span></h3>
                         <p data-lang-ar>مصحف المدينة ١٤٤١هـ، أكثر من ٣٠ قارئًا، خطط الحفظ والمراجعة، ومعاني الكلمات — مجانًا وبلا إعلانات على iOS وAndroid.</p>
                         <p data-lang-en>Madinah Mushaf (1441H), 30+ reciters, memorization plans, and classical word meanings — free and ad-free on iOS &amp; Android.</p>
+                        <p data-lang-fr>Moushaf de Médine (1441H), plus de 30 récitateurs, plans de mémorisation et lexique classique — gratuit et sans publicité sur iOS et Android.</p>
                     </div>
                     <div class="promo-actions">
                         <a class="btn-gold" href="https://apps.apple.com/app/id6765689039" target="_blank" rel="noopener noreferrer">App Store</a>
@@ -713,6 +725,7 @@
     <footer class="site-footer">
         <span data-lang-ar>© ٢٠٢٦ <a href="/">ترتيلا</a> — جميع الحقوق محفوظة · <a href="/privacy-policy.html">سياسة الخصوصية</a></span>
         <span data-lang-en>© 2026 <a href="/">Tarteela</a> — All rights reserved · <a href="/privacy-policy.html">Privacy Policy</a></span>
+        <span data-lang-fr>© 2026 <a href="/">Tarteela</a> — Tous droits réservés · <a href="/privacy-policy.html">Politique de confidentialité</a></span>
     </footer>
 
     <script src="/assets/js/adhan.umd.min.js"></script>
@@ -725,6 +738,7 @@
       var T = window.TarteelaIslamic;
       var prefs = T.loadPrefs();
       var isAr = true;
+      var lang = "ar";
 
       // Selected day offset from city's today
       var dayOffset = 0;
@@ -732,16 +746,18 @@
       var tableMode = "hijri"; // "hijri" | "greg"
       var viewHy = 1448, viewHm = 1, viewGy = 2026, viewGm = 12;
 
-      var QUICK_IDS = ["makkah", "madinah", "riyadh", "jeddah", "dammam", "cairo", "dubai", "kuwait", "doha", "amman", "istanbul", "london"];
+      var QUICK_IDS = ["makkah", "madinah", "riyadh", "jeddah", "dammam", "cairo", "dubai", "kuwait", "doha", "paris", "marseille", "casablanca", "london", "istanbul"];
 
       var PRAYER_DEFS = [
-        { key: "fajr",    ar: "الفجر",   en: "Fajr",    icon: '<path d="M12 3v3M5.6 7.6l2.1 2.1M18.4 7.6l-2.1 2.1M3 16h18M7 16a5 5 0 0 1 10 0"/>' },
-        { key: "sunrise", ar: "الشروق",  en: "Sunrise", icon: '<path d="M12 2v4M4.9 8.9l2.8 2.8M19.1 8.9l-2.8 2.8M2 17h20M6 17a6 6 0 0 1 12 0"/><path d="M8 21h8"/>' },
-        { key: "dhuhr",   ar: "الظهر",   en: "Dhuhr",   icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>' },
-        { key: "asr",     ar: "العصر",   en: "Asr",     icon: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2m14 0h2"/>' },
-        { key: "maghrib", ar: "المغرب",  en: "Maghrib", icon: '<path d="M3 16h18M7 16a5 5 0 0 1 10 0M12 5v4m-2-2 2 2 2-2"/>' },
-        { key: "isha",    ar: "العشاء",  en: "Isha",    icon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>' }
+        { key: "fajr",    ar: "الفجر",   en: "Fajr",    fr: "Fajr",     icon: '<path d="M12 3v3M5.6 7.6l2.1 2.1M18.4 7.6l-2.1 2.1M3 16h18M7 16a5 5 0 0 1 10 0"/>' },
+        { key: "sunrise", ar: "الشروق",  en: "Sunrise", fr: "Chourouq", icon: '<path d="M12 2v4M4.9 8.9l2.8 2.8M19.1 8.9l-2.8 2.8M2 17h20M6 17a6 6 0 0 1 12 0"/><path d="M8 21h8"/>' },
+        { key: "dhuhr",   ar: "الظهر",   en: "Dhuhr",   fr: "Dhouhr",   icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>' },
+        { key: "asr",     ar: "العصر",   en: "Asr",     fr: "Asr",      icon: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2m14 0h2"/>' },
+        { key: "maghrib", ar: "المغرب",  en: "Maghrib", fr: "Maghrib",  icon: '<path d="M3 16h18M7 16a5 5 0 0 1 10 0M12 5v4m-2-2 2 2 2-2"/>' },
+        { key: "isha",    ar: "العشاء",  en: "Isha",    fr: "Icha",     icon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>' }
       ];
+      function L(ar, en, fr) { return T.pick(lang, ar, en, fr); }
+      function pName(def) { return T.pick(lang, def.ar, def.en, def.fr); }
 
       function syncMonthToToday() {
         var td = T.getCityToday(prefs.city.tz);
@@ -757,10 +773,10 @@
 
       function populateMethodSelect() {
         var sel = document.getElementById("sel-method");
-        var cityMethodName = T.getMethodLabel(prefs.city.method || "UmmAlQura", isAr);
-        var html = '<option value="auto">' + (isAr ? "تلقائي (" + cityMethodName + ")" : "Auto (" + cityMethodName + ")") + '</option>';
+        var cityMethodName = T.getMethodLabel(prefs.city.method || "UmmAlQura", lang);
+        var html = '<option value="auto">' + L("تلقائي (" + cityMethodName + ")", "Auto (" + cityMethodName + ")", "Auto (" + cityMethodName + ")") + '</option>';
         T.METHODS.forEach(function (m) {
-          html += '<option value="' + m.key + '">' + (isAr ? m.ar : m.en) + '</option>';
+          html += '<option value="' + m.key + '">' + T.pick(lang, m.ar, m.en, m.fr || m.en) + '</option>';
         });
         sel.innerHTML = html;
         sel.value = prefs.method || "auto";
@@ -771,7 +787,7 @@
         wrap.innerHTML = QUICK_IDS.map(function (id) {
           var c = T.getCityById(id);
           var active = prefs.city.id === id ? " is-active" : "";
-          return '<button type="button" class="quick-chip' + active + '" data-id="' + id + '">' + (isAr ? c.ar : c.en) + '</button>';
+          return '<button type="button" class="quick-chip' + active + '" data-id="' + id + '">' + T.getCityName(c, lang) + '</button>';
         }).join("");
         wrap.querySelectorAll(".quick-chip").forEach(function (b) {
           b.addEventListener("click", function () { selectCity(T.getCityById(b.dataset.id)); });
@@ -806,23 +822,23 @@
         var info = getNextPrayerInfo();
         var def = PRAYER_DEFS.find(function (p) { return p.key === info.key; }) || PRAYER_DEFS[0];
         var ms = info.time.getTime() - Date.now();
-        document.getElementById("cd-label").textContent = isAr
-          ? (info.isTomorrow ? "الصلاة القادمة (غداً)" : "الصلاة القادمة")
-          : (info.isTomorrow ? "Next Prayer (Tomorrow)" : "Next Prayer");
-        document.getElementById("cd-name").textContent = isAr ? def.ar : def.en;
-        document.getElementById("cd-at").textContent = (isAr ? "عند الساعة " : "at ")
-          + T.formatTime(info.time, prefs.city.tz, isAr, prefs.use24);
-        document.getElementById("cd-timer").textContent = T.formatCountdown(ms, isAr);
+        document.getElementById("cd-label").textContent = info.isTomorrow
+          ? L("الصلاة القادمة (غداً)", "Next Prayer (Tomorrow)", "Prochaine prière (demain)")
+          : L("الصلاة القادمة", "Next Prayer", "Prochaine prière");
+        document.getElementById("cd-name").textContent = pName(def);
+        document.getElementById("cd-at").textContent = L("عند الساعة ", "at ", "à ")
+          + T.formatTime(info.time, prefs.city.tz, lang, prefs.use24);
+        document.getElementById("cd-timer").textContent = T.formatCountdown(ms, lang);
 
         // Qibla & night markers
         var qEl = document.getElementById("meta-qibla");
         if (prefs.city.id === "makkah") {
-          qEl.textContent = isAr ? "قبلة المسلمين" : "Al-Ka'bah";
+          qEl.textContent = L("قبلة المسلمين", "Al-Ka'bah", "La Kaaba");
         } else {
           qEl.textContent = T.fmtNum(info.ptToday.qibla.toFixed(1), isAr) + "°";
         }
-        document.getElementById("meta-mid").textContent = T.formatTime(info.ptToday.middleOfTheNight, prefs.city.tz, isAr, prefs.use24);
-        document.getElementById("meta-third").textContent = T.formatTime(info.ptToday.lastThirdOfTheNight, prefs.city.tz, isAr, prefs.use24);
+        document.getElementById("meta-mid").textContent = T.formatTime(info.ptToday.middleOfTheNight, prefs.city.tz, lang, prefs.use24);
+        document.getElementById("meta-third").textContent = T.formatTime(info.ptToday.lastThirdOfTheNight, prefs.city.tz, lang, prefs.use24);
       }
 
       function renderHeroAndDay() {
@@ -832,23 +848,27 @@
         var h = T.gregorianToHijri(sel.y, sel.m, sel.d, prefs.hijriAdj);
         var wd = T.getWeekday(sel.y, sel.m, sel.d);
 
-        var cityTitle = isAr
-          ? city.ar + (city.cAr ? " — " + city.cAr : "")
-          : city.en + (city.cEn ? " — " + city.cEn : "");
-        document.getElementById("hero-city").textContent = cityTitle;
+        var cName = T.getCityName(city, lang);
+        var cCountry = T.getCityCountry(city, lang);
+        document.getElementById("hero-city").textContent = cName + (cCountry ? " — " + cCountry : "");
 
         var tdH = T.gregorianToHijri(td.y, td.m, td.d, prefs.hijriAdj);
         var tdWd = T.getWeekday(td.y, td.m, td.d);
-        document.getElementById("hero-hijri").textContent = (isAr ? T.WEEKDAYS_AR[tdWd] : T.WEEKDAYS_EN[tdWd]) + "، " + T.formatHijriDate(tdH, isAr);
-        document.getElementById("hero-greg").textContent = T.formatGregorianDate(td.y, td.m, td.d, isAr);
+        var wds = T.getWeekdays(lang, false);
+        document.getElementById("hero-hijri").textContent = wds[tdWd] + (isAr ? "، " : ", ") + T.formatHijriDate(tdH, lang);
+        document.getElementById("hero-greg").textContent = T.formatGregorianDate(td.y, td.m, td.d, lang);
 
-        document.getElementById("city-input").placeholder = isAr
-          ? "ابحث عن مدينة (مكة، الرياض، القاهرة…)"
-          : "Search a city (Makkah, Riyadh, London…)";
+        document.getElementById("city-input").placeholder = L(
+          "ابحث عن مدينة (مكة، الرياض، باريس…)",
+          "Search a city (Makkah, Paris, London…)",
+          "Rechercher une ville (Paris, Lyon, La Mecque…)"
+        );
 
         var heading = dayOffset === 0
-          ? (isAr ? "مواقيت الصلاة اليوم" : "Today's Prayer Times")
-          : (isAr ? T.WEEKDAYS_AR[wd] + " — " + T.formatHijriDate(h, true) : T.WEEKDAYS_EN[wd] + " — " + T.formatGregorianDate(sel.y, sel.m, sel.d, false));
+          ? L("مواقيت الصلاة اليوم", "Today's Prayer Times", "Horaires de prière du jour")
+          : (isAr
+            ? wds[wd] + " — " + T.formatHijriDate(h, "ar")
+            : wds[wd] + " — " + T.formatGregorianDate(sel.y, sel.m, sel.d, lang));
         document.getElementById("day-heading").textContent = heading;
 
         var pt = T.computePrayerTimes(city, sel.y, sel.m, sel.d, prefs.method, prefs.madhab);
@@ -859,9 +879,9 @@
           var isNext = (p.key === nextKey);
           return '<div class="prayer-card' + (isNext ? ' is-next' : '') + '">'
             + '<div class="prayer-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p.icon + '</svg></div>'
-            + '<div class="prayer-card__name">' + (isAr ? p.ar : p.en) + '</div>'
-            + '<div class="prayer-card__time">' + T.formatTime(pt[p.key], city.tz, isAr, prefs.use24) + '</div>'
-            + '<span class="prayer-card__tag">' + (isNext ? (isAr ? "القادمة" : "Next") : "&nbsp;") + '</span>'
+            + '<div class="prayer-card__name">' + pName(p) + '</div>'
+            + '<div class="prayer-card__time">' + T.formatTime(pt[p.key], city.tz, lang, prefs.use24) + '</div>'
+            + '<span class="prayer-card__tag">' + (isNext ? L("القادمة", "Next", "Suivante") : "&nbsp;") + '</span>'
             + '</div>';
         }).join("");
 
@@ -875,9 +895,9 @@
         var illumPct = Math.round(mt.fraction * 100);
         var dayConj = T.getConjunctionOnLocalDate(city, sel.y, sel.m, sel.d, prefs.hijriAdj, prefs.method, prefs.madhab);
         var nm = dayConj || T.getNextNewMoonReport(city, prefs.hijriAdj, prefs.method, prefs.madhab);
-        var nmMonth = isAr ? T.HIJRI_MONTHS_AR[nm.targetHm - 1] : T.HIJRI_MONTHS_EN[nm.targetHm - 1];
+        var nmMonth = T.getHijriMonths(lang)[nm.targetHm - 1];
         var nmWd = T.getWeekday(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d);
-        var nmDateLabel = (isAr ? T.WEEKDAYS_AR[nmWd] : T.WEEKDAYS_EN[nmWd]) + " · " + T.formatGregorianDate(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d, isAr);
+        var nmDateLabel = T.getWeekdays(lang, false)[nmWd] + " · " + T.formatGregorianDate(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d, lang);
 
         strip.innerHTML =
           '<div class="lunar-card">'
@@ -885,43 +905,43 @@
               + '<div class="lunar-card__title-wrap">'
                 + T.moonPhaseSvg(mt.phase, 40)
                 + '<div>'
-                  + '<span class="lunar-card__kicker">' + (isAr ? "القمر والشمس لهذا اليوم" : "Moon & Sun Today") + '</span>'
-                  + '<div class="lunar-card__title">' + (isAr ? mt.phaseLabelAr : mt.phaseLabelEn) + '</div>'
+                  + '<span class="lunar-card__kicker">' + L("القمر والشمس لهذا اليوم", "Moon & Sun Today", "Lune & Soleil aujourd'hui") + '</span>'
+                  + '<div class="lunar-card__title">' + T.moonPhaseLabel(mt, lang) + '</div>'
                 + '</div>'
               + '</div>'
               + '<span style="font-size:0.8rem;font-weight:700;color:var(--brown);background:var(--gold-soft);padding:3px 10px;border-radius:999px;">'
-                + (isAr ? "إضاءة " + T.toArDigits(illumPct) + "٪" : illumPct + "% lit")
+                + L("إضاءة " + T.toArDigits(illumPct) + "٪", illumPct + "% lit", illumPct + " % éclairée")
               + '</span>'
             + '</div>'
             + '<div class="lunar-metrics">'
-              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "شروق القمر" : "Moonrise") + '</span><span class="lunar-metric__val">' + T.formatTime(mt.rise, city.tz, isAr, prefs.use24) + '</span></div>'
-              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب القمر" : "Moonset") + '</span><span class="lunar-metric__val">' + T.formatTime(mt.set, city.tz, isAr, prefs.use24) + '</span></div>'
-              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب الشمس" : "Sunset") + '</span><span class="lunar-metric__val">' + T.formatTime(pt.maghrib, city.tz, isAr, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + L("شروق القمر", "Moonrise", "Lever lune") + '</span><span class="lunar-metric__val">' + T.formatTime(mt.rise, city.tz, lang, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + L("غروب القمر", "Moonset", "Coucher lune") + '</span><span class="lunar-metric__val">' + T.formatTime(mt.set, city.tz, lang, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + L("غروب الشمس", "Sunset", "Coucher soleil") + '</span><span class="lunar-metric__val">' + T.formatTime(pt.maghrib, city.tz, lang, prefs.use24) + '</span></div>'
             + '</div>'
           + '</div>'
 
           + '<div class="lunar-card lunar-card--birth">'
             + '<div class="lunar-card__head">'
               + '<div>'
-                + '<span class="lunar-card__kicker">' + (dayConj ? (isAr ? "يوم ولادة القمر (اليوم)" : "New Moon Conjunction (Today)") : (isAr ? "ولادة الهلال القادم · تحرّي الشهر" : "Next New Moon · Month Watch")) + '</span>'
-                + '<div class="lunar-card__title">' + (isAr ? "هلال " + nmMonth + " " + T.toArDigits(nm.targetHy) + " هـ" : nmMonth + " " + nm.targetHy + " AH New Moon") + '</div>'
+                + '<span class="lunar-card__kicker">' + (dayConj ? L("يوم ولادة القمر (اليوم)", "New Moon Conjunction (Today)", "Conjonction lunaire (aujourd'hui)") : L("ولادة الهلال القادم · تحرّي الشهر", "Next New Moon · Month Watch", "Prochaine nouvelle lune · Observation")) + '</span>'
+                + '<div class="lunar-card__title">' + L("هلال " + nmMonth + " " + T.toArDigits(nm.targetHy) + " هـ", nmMonth + " " + nm.targetHy + " AH New Moon", "Croissant de " + nmMonth + " " + nm.targetHy + " H") + '</div>'
               + '</div>'
               + '<div class="lunar-card__links">'
               + '<a class="lunar-card__link lunar-card__link--gold" href="/calendar/?export=crescent&hy=' + nm.targetHy + '&hm=' + nm.targetHm + '#export-studio">'
               + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
-              + (isAr ? "طباعة البطاقة" : "Print Card") + '</a>'
-              + '<a class="lunar-card__link" href="/calendar/#new-moons">' + (isAr ? "جدول السنة ←" : "Year Table →") + '</a>'
+              + L("طباعة البطاقة", "Print Card", "Imprimer") + '</a>'
+              + '<a class="lunar-card__link" href="/calendar/#new-moons">' + L("جدول السنة ←", "Year Table →", "Tableau annuel →") + '</a>'
               + '</div>'
             + '</div>'
             + '<div class="lunar-metrics lunar-metrics--4">'
-              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "الولادة" : "Birth") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.birthDate, city.tz, isAr, prefs.use24) + '</span></div>'
-              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "شروق القمر" : "Moonrise") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.moonrise, city.tz, isAr, prefs.use24) + '</span></div>'
-              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب الشمس" : "Sunset") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.sunset, city.tz, isAr, prefs.use24) + '</span></div>'
-              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + (isAr ? "غروب القمر" : "Moonset") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.moonset, city.tz, isAr, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + L("الولادة", "Birth", "Naissance") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.birthDate, city.tz, lang, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + L("شروق القمر", "Moonrise", "Lever lune") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.moonrise, city.tz, lang, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + L("غروب الشمس", "Sunset", "Coucher soleil") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.sunset, city.tz, lang, prefs.use24) + '</span></div>'
+              + '<div class="lunar-metric"><span class="lunar-metric__lbl">' + L("غروب القمر", "Moonset", "Coucher lune") + '</span><span class="lunar-metric__val">' + T.formatTime(nm.moonset, city.tz, lang, prefs.use24) + '</span></div>'
             + '</div>'
             + '<div class="lunar-card__foot">'
               + '<span>' + nmDateLabel + '</span>'
-              + '<span class="lunar-lag-badge">' + T.formatLagLabel(nm, isAr) + '</span>'
+              + '<span class="lunar-lag-badge">' + T.formatLagLabel(nm, lang) + '</span>'
             + '</div>'
           + '</div>';
       }
@@ -930,16 +950,21 @@
         var city = prefs.city;
         var td = T.getCityToday(city.tz);
         var rows = [];
+        var hMonths = T.getHijriMonths(lang);
+        var gMonths = T.getGregMonths(lang);
+        var wdShort = T.getWeekdays(lang, true);
 
         if (tableMode === "hijri") {
           var len = T.hijriMonthLength(viewHy, viewHm, prefs.hijriAdj);
           var firstG = T.hijriToGregorian(viewHy, viewHm, 1, prefs.hijriAdj);
           var lastG = T.hijriToGregorian(viewHy, viewHm, len, prefs.hijriAdj);
-          document.getElementById("month-title").textContent = isAr
-            ? "إمساكية شهر " + T.HIJRI_MONTHS_AR[viewHm - 1] + " " + T.toArDigits(viewHy) + " هـ"
-            : T.HIJRI_MONTHS_EN[viewHm - 1] + " " + viewHy + " AH Timetable";
+          document.getElementById("month-title").textContent = L(
+            "إمساكية شهر " + hMonths[viewHm - 1] + " " + T.toArDigits(viewHy) + " هـ",
+            hMonths[viewHm - 1] + " " + viewHy + " AH Timetable",
+            "Imsakiyah de " + hMonths[viewHm - 1] + " " + viewHy + " H"
+          );
           document.getElementById("month-sub").textContent =
-            T.formatGregorianDate(firstG.y, firstG.m, firstG.d, isAr) + " — " + T.formatGregorianDate(lastG.y, lastG.m, lastG.d, isAr);
+            T.formatGregorianDate(firstG.y, firstG.m, firstG.d, lang) + " — " + T.formatGregorianDate(lastG.y, lastG.m, lastG.d, lang);
 
           for (var hd = 1; hd <= len; hd++) {
             var g = T.hijriToGregorian(viewHy, viewHm, hd, prefs.hijriAdj);
@@ -949,11 +974,13 @@
           var glen = T.gregorianMonthLength(viewGy, viewGm);
           var firstH = T.gregorianToHijri(viewGy, viewGm, 1, prefs.hijriAdj);
           var lastH = T.gregorianToHijri(viewGy, viewGm, glen, prefs.hijriAdj);
-          document.getElementById("month-title").textContent = isAr
-            ? "مواقيت شهر " + T.GREG_MONTHS_AR[viewGm - 1] + " " + T.toArDigits(viewGy) + " م"
-            : T.GREG_MONTHS_EN[viewGm - 1] + " " + viewGy + " Timetable";
+          document.getElementById("month-title").textContent = L(
+            "مواقيت شهر " + gMonths[viewGm - 1] + " " + T.toArDigits(viewGy) + " م",
+            gMonths[viewGm - 1] + " " + viewGy + " Timetable",
+            "Horaires de " + gMonths[viewGm - 1] + " " + viewGy
+          );
           document.getElementById("month-sub").textContent =
-            T.formatHijriDate(firstH, isAr) + " — " + T.formatHijriDate(lastH, isAr);
+            T.formatHijriDate(firstH, lang) + " — " + T.formatHijriDate(lastH, lang);
 
           for (var gd = 1; gd <= glen; gd++) {
             var h = T.gregorianToHijri(viewGy, viewGm, gd, prefs.hijriAdj);
@@ -966,23 +993,23 @@
           var isToday = (r.y === td.y && r.m === td.m && r.d === td.d);
           var isFri = (wd === 5);
           var pt = T.computePrayerTimes(city, r.y, r.m, r.d, prefs.method, prefs.madhab);
-          var wdStr = isAr ? T.WEEKDAYS_AR_SHORT[wd] : T.WEEKDAYS_EN_SHORT[wd];
+          var wdStr = wdShort[wd];
           var mainCol = r.primary === "hijri"
             ? wdStr + " " + T.fmtNum(r.hd, isAr)
             : wdStr + " " + T.fmtNum(r.d, isAr);
           var altCol = r.primary === "hijri"
-            ? T.fmtNum(r.d, isAr) + " " + (isAr ? T.GREG_MONTHS_AR[r.m - 1] : T.GREG_MONTHS_EN[r.m - 1].slice(0, 3))
-            : T.fmtNum(r.hd, isAr) + " " + (isAr ? T.HIJRI_MONTHS_AR[r.hm - 1] : T.HIJRI_MONTHS_EN[r.hm - 1]);
+            ? T.fmtNum(r.d, isAr) + " " + (isAr ? gMonths[r.m - 1] : gMonths[r.m - 1].slice(0, 3))
+            : T.fmtNum(r.hd, isAr) + " " + hMonths[r.hm - 1];
           var cls = (isToday ? "is-today" : "") + (isFri ? " is-friday" : "");
           return '<tr class="' + cls.trim() + '">'
             + '<td class="col-date">' + mainCol + '</td>'
             + '<td class="col-alt">' + altCol + '</td>'
-            + '<td>' + T.formatTime(pt.fajr, city.tz, isAr, prefs.use24) + '</td>'
-            + '<td>' + T.formatTime(pt.sunrise, city.tz, isAr, prefs.use24) + '</td>'
-            + '<td>' + T.formatTime(pt.dhuhr, city.tz, isAr, prefs.use24) + '</td>'
-            + '<td>' + T.formatTime(pt.asr, city.tz, isAr, prefs.use24) + '</td>'
-            + '<td>' + T.formatTime(pt.maghrib, city.tz, isAr, prefs.use24) + '</td>'
-            + '<td>' + T.formatTime(pt.isha, city.tz, isAr, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.fajr, city.tz, lang, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.sunrise, city.tz, lang, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.dhuhr, city.tz, lang, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.asr, city.tz, lang, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.maghrib, city.tz, lang, prefs.use24) + '</td>'
+            + '<td>' + T.formatTime(pt.isha, city.tz, lang, prefs.use24) + '</td>'
             + '</tr>';
         }).join("");
         document.getElementById("month-tbody").innerHTML = html;
@@ -994,7 +1021,7 @@
           b.classList.toggle("is-active", b.dataset.val === prefs.madhab);
         });
         document.querySelectorAll("#seg-clock .seg-btn").forEach(function (b) {
-          b.classList.toggle("is-active", (b.dataset.val === "24") === prefs.use24);
+          b.classList.toggle("is-active", (b.dataset.val === "24") === (prefs.use24 || lang === "fr"));
         });
         document.querySelectorAll("#seg-calmode .seg-btn").forEach(function (b) {
           b.classList.toggle("is-active", b.dataset.val === tableMode);
@@ -1016,8 +1043,8 @@
         var res = T.searchCities(cityInput.value);
         dropdown.innerHTML = res.map(function (c) {
           return '<div class="city-opt" data-id="' + c.id + '">'
-            + '<span class="city-opt__name">' + (isAr ? c.ar : c.en) + '</span>'
-            + '<span class="city-opt__country">' + (isAr ? c.cAr : c.cEn) + '</span>'
+            + '<span class="city-opt__name">' + T.getCityName(c, lang) + '</span>'
+            + '<span class="city-opt__country">' + T.getCityCountry(c, lang) + '</span>'
             + '</div>';
         }).join("");
         dropdown.classList.toggle("is-open", res.length > 0);
@@ -1044,7 +1071,11 @@
           selectCity(T.buildGeoCity(pos.coords.latitude, pos.coords.longitude));
         }, function () {
           btn.disabled = false;
-          alert(isAr ? "تعذّر الحصول على موقعك. تأكد من السماح للموقع بالوصول للموقع (يعمل على HTTPS)، أو اختر مدينتك من القائمة." : "Could not access your location. Ensure location permission is granted (requires HTTPS), or choose your city from the list.");
+          alert(L(
+            "تعذّر الحصول على موقعك. تأكد من السماح للموقع بالوصول للموقع (يعمل على HTTPS)، أو اختر مدينتك من القائمة.",
+            "Could not access your location. Ensure location permission is granted (requires HTTPS), or choose your city from the list.",
+            "Impossible d'accéder à votre position. Autorisez la géolocalisation (HTTPS requis) ou choisissez votre ville dans la liste."
+          ));
         }, { enableHighAccuracy: true, timeout: 10000 });
       });
 
@@ -1086,6 +1117,7 @@
           template: "imsakiyah",
           theme: imsakTheme,
           isAr: isAr,
+          lang: lang,
           prefs: prefs,
           calMode: tableMode,
           viewHy: viewHy,
@@ -1107,32 +1139,34 @@
       });
       document.getElementById("imsak-btn-png").addEventListener("click", function () {
         if (!window.TarteelaExport) return;
-        setImsakStatus(isAr ? "جاري حفظ الصورة…" : "Saving PNG…");
+        setImsakStatus(L("جاري حفظ الصورة…", "Saving PNG…", "Enregistrement PNG…"));
         window.TarteelaExport.downloadPng(imsakCanvas, getImsakExportCfg()).then(function () {
-          setImsakStatus(isAr ? "تم الحفظ ✓" : "Saved ✓");
+          setImsakStatus(L("تم الحفظ ✓", "Saved ✓", "Enregistré ✓"));
         });
       });
       document.getElementById("imsak-btn-share").addEventListener("click", function () {
         if (!window.TarteelaExport) return;
-        setImsakStatus(isAr ? "جاري التجهيز…" : "Preparing…");
+        setImsakStatus(L("جاري التجهيز…", "Preparing…", "Préparation…"));
         window.TarteelaExport.sharePng(imsakCanvas, getImsakExportCfg()).then(function (r) {
-          setImsakStatus(r === "cancelled" ? "" : (isAr ? "تم التجهيز ✓" : "Ready ✓"));
+          setImsakStatus(r === "cancelled" ? "" : L("تم التجهيز ✓", "Ready ✓", "Prêt ✓"));
         });
       });
       document.getElementById("imsak-btn-pdf").addEventListener("click", function () {
         if (!window.TarteelaExport) return;
-        setImsakStatus(isAr ? "جاري إنشاء ملف PDF…" : "Generating PDF…");
+        setImsakStatus(L("جاري إنشاء ملف PDF…", "Generating PDF…", "Création du PDF…"));
         window.TarteelaExport.printPdf(imsakCanvas, getImsakExportCfg()).then(function () {
-          setImsakStatus(isAr ? "تم تنزيل PDF ✓" : "PDF downloaded ✓");
+          setImsakStatus(L("تم تنزيل PDF ✓", "PDF downloaded ✓", "PDF téléchargé ✓"));
         });
       });
 
       syncMonthToToday();
-      var toggleLang = T.initLang(function (ar) {
+      var toggleLang = T.initLang(function (ar, lg) {
         isAr = ar;
+        lang = lg || (ar ? "ar" : "en");
         renderAll();
       });
-      document.getElementById("lang-btn").addEventListener("click", toggleLang);
+      var lb = document.getElementById("lang-btn");
+      if (lb) lb.addEventListener("click", toggleLang);
       setInterval(renderCountdown, 1000);
     })();
     </script>

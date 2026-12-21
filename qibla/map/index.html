@@ -361,15 +361,16 @@
                 <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="34" height="34">
                 <span data-lang-ar>ترتيلا</span>
                 <span data-lang-en>Tarteela</span>
+                <span data-lang-fr>Tarteela</span>
             </a>
             <ul class="nav-links">
-                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span></a></li>
-                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span></a></li>
-                <li><a href="/prayer-times/"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span></a></li>
-                <li><a href="/qibla/" class="is-current"><span data-lang-ar>القبلة</span><span data-lang-en>Qibla</span></a></li>
-                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span></a></li>
-                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span></a></li>
-                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span></a></li>
+                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span><span data-lang-fr>Accueil</span></a></li>
+                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span><span data-lang-fr>Moushaf</span></a></li>
+                <li><a href="/prayer-times/"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span><span data-lang-fr>Prières</span></a></li>
+                <li><a href="/qibla/" class="is-current"><span data-lang-ar>القبلة</span><span data-lang-en>Qibla</span><span data-lang-fr>Qibla</span></a></li>
+                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span><span data-lang-fr>Calendrier</span></a></li>
+                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span><span data-lang-fr>Lexique</span></a></li>
+                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span><span data-lang-fr>99 Noms</span></a></li>
             </ul>
             <button class="lang-toggle" id="lang-btn" type="button">
                 <span data-lang-ar>English</span>
@@ -383,6 +384,7 @@
             <span class="qb-hero__kicker">
                 <span data-lang-ar>اتجاه القبلة بدقة فلكية · بوصلة حيّة · مؤشّر الشمس · خريطة القمر الصناعي</span>
                 <span data-lang-en>Astronomical Qibla Finder · Live Compass · Sun Marker · Satellite Map</span>
+                <span data-lang-fr>Direction de la Qibla · Boussole · Soleil · Carte satellite</span>
             </span>
             <div class="qb-hero__top">
                 <div>
@@ -392,6 +394,7 @@
                 <a href="/qibla/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:rgba(249,205,129,0.14);border:1px solid rgba(249,205,129,0.42);color:#F9CD81;font-size:0.86rem;font-weight:700;white-space:nowrap;">
                     <span data-lang-ar>→ البوصلة السريعة</span>
                     <span data-lang-en>← Simple Live Compass</span>
+                    <span data-lang-fr>← Boussole rapide</span>
                 </a>
             </div>
 
@@ -400,6 +403,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                     <span data-lang-ar>تحديد موقعي الحالي (GPS)</span>
                     <span data-lang-en>Use My Current Location</span>
+                    <span data-lang-fr>Ma position actuelle (GPS)</span>
                 </button>
                 <div class="city-search">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -489,17 +493,17 @@
 
                     <div class="telemetry-grid">
                         <div class="tele-box">
-                            <span class="tele-box__lbl"><span data-lang-ar>زاوية القبلة</span><span data-lang-en>Qibla Bearing</span></span>
+                            <span class="tele-box__lbl"><span data-lang-ar>زاوية القبلة</span><span data-lang-en>Qibla Bearing</span><span data-lang-fr>Angle Qibla</span></span>
                             <span class="tele-box__val" id="stat-bearing">—</span>
                             <span class="tele-box__sub" id="stat-cardinal">—</span>
                         </div>
                         <div class="tele-box">
-                            <span class="tele-box__lbl"><span data-lang-ar>المسافة للكعبة</span><span data-lang-en>Distance</span></span>
+                            <span class="tele-box__lbl"><span data-lang-ar>المسافة للكعبة</span><span data-lang-en>Distance</span><span data-lang-fr>Distance</span></span>
                             <span class="tele-box__val" id="stat-dist">—</span>
-                            <span class="tele-box__sub"><span data-lang-ar>خط مستقيم</span><span data-lang-en>Great Circle</span></span>
+                            <span class="tele-box__sub"><span data-lang-ar>خط مستقيم</span><span data-lang-en>Great Circle</span><span data-lang-fr>Ligne directe</span></span>
                         </div>
                         <div class="tele-box">
-                            <span class="tele-box__lbl"><span data-lang-ar>موقع الشمس الآن</span><span data-lang-en>Live Sun</span></span>
+                            <span class="tele-box__lbl"><span data-lang-ar>موقع الشمس الآن</span><span data-lang-en>Live Sun</span><span data-lang-fr>Soleil</span></span>
                             <span class="tele-box__val" id="stat-sun">—</span>
                             <span class="tele-box__sub" id="stat-sun-sub">—</span>
                         </div>
@@ -510,19 +514,20 @@
                 <section class="map-card" aria-label="Qibla Sightline Map">
                     <div class="map-head">
                         <div>
-                            <h2><span data-lang-ar>خريطة خط القبلة إلى الكعبة</span><span data-lang-en>Qibla Sightline Map</span></h2>
+                            <h2><span data-lang-ar>خريطة خط القبلة إلى الكعبة</span><span data-lang-en>Qibla Sightline Map</span><span data-lang-fr>Carte de l'axe de la Qibla</span></h2>
                             <div class="map-head__sub">
                                 <span data-lang-ar>خط جيوديسي ذهبي مباشر من موقعك — الأدق داخل المباني</span>
                                 <span data-lang-en>True golden geodesic ray from your building — immune to magnets</span>
+                                <span data-lang-fr>Ligne géodésique dorée vers la Kaaba — idéale à l'intérieur</span>
                             </div>
                         </div>
                         <div class="map-tools">
                             <div class="seg-pills" id="seg-map-layer">
-                                <button class="seg-btn is-active" data-layer="sat" type="button"><span data-lang-ar>قمر صناعي</span><span data-lang-en>Satellite</span></button>
-                                <button class="seg-btn" data-layer="street" type="button"><span data-lang-ar>شوارع</span><span data-lang-en>Streets</span></button>
+                                <button class="seg-btn is-active" data-layer="sat" type="button"><span data-lang-ar>قمر صناعي</span><span data-lang-en>Satellite</span><span data-lang-fr>Satellite</span></button>
+                                <button class="seg-btn" data-layer="street" type="button"><span data-lang-ar>شوارع</span><span data-lang-en>Streets</span><span data-lang-fr>Rues</span></button>
                             </div>
-                            <button class="map-mini-btn" id="btn-map-me" type="button"><span data-lang-ar>موقعي</span><span data-lang-en>My Spot</span></button>
-                            <button class="map-mini-btn" id="btn-map-route" type="button"><span data-lang-ar>المسار للكعبة</span><span data-lang-en>Full Path</span></button>
+                            <button class="map-mini-btn" id="btn-map-me" type="button"><span data-lang-ar>موقعي</span><span data-lang-en>My Spot</span><span data-lang-fr>Ma position</span></button>
+                            <button class="map-mini-btn" id="btn-map-route" type="button"><span data-lang-ar>المسار للكعبة</span><span data-lang-en>Full Path</span><span data-lang-fr>Trajet complet</span></button>
                         </div>
                     </div>
 
@@ -531,6 +536,7 @@
                     <div class="map-tip">
                         <span data-lang-ar><strong>تلميح:</strong> يمكنك سحب الدبوس الكحلي المذهّب فوق سطح منزلك أو مكتبك على خريطة القمر الصناعي لترى بالضبط نحو أي جدار أو شارع يتجه الخط الذهبي للقبلة.</span>
                         <span data-lang-en><strong>Tip:</strong> Drag the navy-gold pin directly onto your building on Satellite view to see the exact wall or street the golden Qibla line crosses.</span>
+                        <span data-lang-fr><strong>Astuce :</strong> Faites glisser l'épingle sur votre bâtiment en vue Satellite pour voir exactement quel mur ou quelle rue traverse la ligne dorée de la Qibla.</span>
                     </div>
                 </section>
             </div>
@@ -538,38 +544,42 @@
             <!-- Helpful Guidance & Ka'bah Sun-Zenith Dates -->
             <div class="info-grid">
                 <section class="info-card">
-                    <h3><span data-lang-ar>لأعلى دقة عند استخدام البوصلة</span><span data-lang-en>Tips for Best Compass Accuracy</span></h3>
+                    <h3><span data-lang-ar>لأعلى دقة عند استخدام البوصلة</span><span data-lang-en>Tips for Best Compass Accuracy</span><span data-lang-fr>Conseils pour une boussole précise</span></h3>
                     <ul class="tips-list">
                         <li>
-                            <span class="tip-dot"><span data-lang-ar>١</span><span data-lang-en>1</span></span>
+                            <span class="tip-dot"><span data-lang-ar>١</span><span data-lang-en>1</span><span data-lang-fr>1</span></span>
                             <span data-lang-ar>امسك الجوال بشكل أفقي مستوٍ، وأبعده عن المعادن والأغطية المغناطيسية والأجهزة الإلكترونية.</span>
                             <span data-lang-en>Hold your phone flat and away from metal surfaces, magnetic cases, and electronics.</span>
+                            <span data-lang-fr>Tenez votre téléphone à plat, loin du métal, des coques aimantées et des appareils électroniques.</span>
                         </li>
                         <li>
-                            <span class="tip-dot"><span data-lang-ar>٢</span><span data-lang-en>2</span></span>
+                            <span class="tip-dot"><span data-lang-ar>٢</span><span data-lang-en>2</span><span data-lang-fr>2</span></span>
                             <span data-lang-ar>إذا تذبذب المؤشر، حرّك الجوال في الهواء على شكل الرقم (8) لمعايرة مستشعر البوصلة.</span>
                             <span data-lang-en>If the needle drifts, move your phone gently in a figure-8 motion to calibrate the compass sensor.</span>
+                            <span data-lang-fr>Si l'aiguille oscille, effectuez un mouvement en « 8 » dans l'air pour calibrer la boussole.</span>
                         </li>
                         <li>
-                            <span class="tip-dot"><span data-lang-ar>٣</span><span data-lang-en>3</span></span>
+                            <span class="tip-dot"><span data-lang-ar>٣</span><span data-lang-en>3</span><span data-lang-fr>3</span></span>
                             <span data-lang-ar>في النهار، يظهر رمز الشمس الأصفر على قرص البوصلة — وجّهه نحو الشمس الحقيقية للتحقق الفوري من القبلة.</span>
                             <span data-lang-en>During daytime, align the yellow sun marker on the dial with the real sun to visually cross-check true Qibla.</span>
+                            <span data-lang-fr>En journée, alignez le symbole du soleil sur le cadran avec le vrai soleil pour vérifier la Qibla.</span>
                         </li>
                     </ul>
                 </section>
 
                 <section class="info-card">
-                    <h3><span data-lang-ar>يوما تعامد الشمس على الكعبة المشرفة</span><span data-lang-en>Annual Ka'bah Sun-Zenith Days</span></h3>
+                    <h3><span data-lang-ar>يوما تعامد الشمس على الكعبة المشرفة</span><span data-lang-en>Annual Ka'bah Sun-Zenith Days</span><span data-lang-fr>Zénith solaire annuel sur la Kaaba</span></h3>
                     <p style="font-size:0.88rem;color:var(--muted)" data-lang-ar>تتعامد الشمس تماماً فوق الكعبة المشرفة مرتين كل عام؛ ففي هاتين اللحظتين يكون الاتجاه المباشر نحو قرص الشمس هو اتجاه القبلة بدقة تامة لكل من يرى الشمس في أنحاء الأرض:</p>
                     <p style="font-size:0.88rem;color:var(--muted)" data-lang-en>Twice every year, the sun passes directly overhead the Ka'bah — facing the sun at these exact moments points straight to the Qibla anywhere on the sunlit side of Earth:</p>
+                    <p style="font-size:0.88rem;color:var(--muted)" data-lang-fr>Deux fois par an, le soleil passe exactement au zénith de la Kaaba : faire face au soleil à cet instant précis indique exactement la Qibla partout où il est visible :</p>
                     <div class="zenith-boxes">
                         <div class="zenith-box">
-                            <div class="zenith-box__date"><span data-lang-ar>٢٨ مايو من كل عام</span><span data-lang-en>May 28 (Annual)</span></div>
-                            <div class="zenith-box__time"><span data-lang-ar>١٢:١٨ ظهراً بتوقيت مكة (٠٩:١٨ UTC)</span><span data-lang-en>12:18 PM Makkah (09:18 UTC)</span></div>
+                            <div class="zenith-box__date"><span data-lang-ar>٢٨ مايو من كل عام</span><span data-lang-en>May 28 (Annual)</span><span data-lang-fr>28 mai (chaque année)</span></div>
+                            <div class="zenith-box__time"><span data-lang-ar>١٢:١٨ ظهراً بتوقيت مكة (٠٩:١٨ UTC)</span><span data-lang-en>12:18 PM Makkah (09:18 UTC)</span><span data-lang-fr>12h18 heure de La Mecque (09h18 UTC)</span></div>
                         </div>
                         <div class="zenith-box">
-                            <div class="zenith-box__date"><span data-lang-ar>١٦ يوليو من كل عام</span><span data-lang-en>July 16 (Annual)</span></div>
-                            <div class="zenith-box__time"><span data-lang-ar>١٢:٢٧ ظهراً بتوقيت مكة (٠٩:٢٧ UTC)</span><span data-lang-en>12:27 PM Makkah (09:27 UTC)</span></div>
+                            <div class="zenith-box__date"><span data-lang-ar>١٦ يوليو من كل عام</span><span data-lang-en>July 16 (Annual)</span><span data-lang-fr>16 juillet (chaque année)</span></div>
+                            <div class="zenith-box__time"><span data-lang-ar>١٢:٢٧ ظهراً بتوقيت مكة (٠٩:٢٧ UTC)</span><span data-lang-en>12:27 PM Makkah (09:27 UTC)</span><span data-lang-fr>12h27 heure de La Mecque (09h27 UTC)</span></div>
                         </div>
                     </div>
                 </section>
@@ -580,6 +590,7 @@
     <footer class="site-footer">
         <span data-lang-ar>© ٢٠٢٦ <a href="/">ترتيلا</a> — جميع الحقوق محفوظة · <a href="/privacy-policy.html">سياسة الخصوصية</a></span>
         <span data-lang-en>© 2026 <a href="/">Tarteela</a> — All rights reserved · <a href="/privacy-policy.html">Privacy Policy</a></span>
+        <span data-lang-fr>© 2026 <a href="/">Tarteela</a> — Tous droits réservés · <a href="/privacy-policy.html">Politique de confidentialité</a></span>
     </footer>
 
     <script src="/assets/js/adhan.umd.min.js"></script>
@@ -591,14 +602,16 @@
       "use strict";
       var T = window.TarteelaIslamic;
       var KAABA = { lat: 21.422487, lng: 39.826206 };
-      var QUICK_IDS = ["riyadh", "jeddah", "madinah", "dammam", "makkah", "cairo", "dubai", "kuwait", "doha", "amman", "istanbul", "london", "newyork"];
+      var QUICK_IDS = ["riyadh", "jeddah", "madinah", "dammam", "makkah", "cairo", "dubai", "paris", "marseille", "casablanca", "algiers", "istanbul", "london", "newyork"];
 
       var prefs = T.loadPrefs();
+      var lang = "ar";
       var isAr = true;
       var curLat = prefs.city.lat;
       var curLng = prefs.city.lng;
       var curLabelAr = prefs.city.ar + (prefs.city.cAr ? " — " + prefs.city.cAr : "");
       var curLabelEn = prefs.city.en + (prefs.city.cEn ? " — " + prefs.city.cEn : "");
+      var curLabelFr = T.getCityName(prefs.city, "fr") + (T.getCityCountry(prefs.city, "fr") ? " — " + T.getCityCountry(prefs.city, "fr") : "");
       var isCustomPin = false;
 
       // Live compass state
@@ -653,11 +666,12 @@
         return pts;
       }
 
-      function cardinalLabel(deg, ar) {
+      function cardinalLabel(deg, lg) {
         var dirsAr = ["شمال", "شمال شرق", "شرق", "جنوب شرق", "جنوب", "جنوب غرب", "غرب", "شمال غرب"];
         var dirsEn = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+        var dirsFr = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
         var idx = Math.round(((deg % 360) + 360) % 360 / 45) % 8;
-        return ar ? dirsAr[idx] : dirsEn[idx];
+        return lg === "ar" ? dirsAr[idx] : (lg === "fr" ? dirsFr[idx] : dirsEn[idx]);
       }
 
       function buildDialTicks() {
@@ -675,8 +689,10 @@
             + '" stroke="' + (d === 0 ? "#F87171" : (isMajor ? "#F9CD81" : "rgba(250,244,232,0.34)"))
             + '" stroke-width="' + (isCard ? "2.4" : (isMajor ? "1.6" : "0.9")) + '"/>';
         }
-        var labels = isAr
+        var labels = lang === "ar"
           ? [[0, "ش"], [90, "ق"], [180, "ج"], [270, "غ"]]
+          : lang === "fr"
+          ? [[0, "N"], [90, "E"], [180, "S"], [270, "O"]]
           : [[0, "N"], [90, "E"], [180, "S"], [270, "W"]];
         labels.forEach(function (item) {
           var rad = toRad(item[0] - 90);
@@ -727,10 +743,10 @@
           var absD = Math.abs(delta);
           if (isAtKaaba) {
             card.classList.add("is-aligned");
-            statusEl.textContent = isAr ? "أنت عند الكعبة المشرفة في مكة المكرمة" : "You are at the Sacred Ka'bah in Makkah";
+            statusEl.textContent = T.pick(lang, "أنت عند الكعبة المشرفة في مكة المكرمة", "You are at the Sacred Ka'bah in Makkah", "Vous êtes près de la Kaaba à La Mecque");
           } else if (absD <= 3.5) {
             card.classList.add("is-aligned");
-            statusEl.textContent = isAr ? "أنت متّجه نحو القبلة تماماً ✓" : "You are facing the Qibla ✓";
+            statusEl.textContent = T.pick(lang, "أنت متّجه نحو القبلة تماماً ✓", "You are facing the Qibla ✓", "Vous êtes face à la Qibla ✓");
             if (!wasAligned && navigator.vibrate) {
               try { navigator.vibrate(35); } catch (e) {}
             }
@@ -738,43 +754,47 @@
           } else {
             card.classList.remove("is-aligned");
             wasAligned = false;
-            var degTxt = T.fmtNum(Math.round(absD), isAr) + "°";
+            var degTxt = T.fmtNum(Math.round(absD), lang) + "°";
             statusEl.textContent = delta > 0
-              ? (isAr ? "استدر يميناً بمقدار " + degTxt : "Turn right by " + degTxt)
-              : (isAr ? "استدر يساراً بمقدار " + degTxt : "Turn left by " + degTxt);
+              ? T.pick(lang, "استدر يميناً بمقدار " + degTxt, "Turn right by " + degTxt, "Tournez à droite de " + degTxt)
+              : T.pick(lang, "استدر يساراً بمقدار " + degTxt, "Turn left by " + degTxt, "Tournez à gauche de " + degTxt);
           }
         } else {
           card.classList.remove("is-aligned");
           document.getElementById("dial-rotor").style.transform = "rotate(0deg)";
           if (isAtKaaba) {
-            statusEl.textContent = isAr
-              ? "أنت في مكة المكرمة — اختر مدينتك أو اضغط «تحديد موقعي الحالي»"
-              : "Makkah selected — pick a city or tap Use My Current Location";
+            statusEl.textContent = T.pick(lang,
+              "أنت في مكة المكرمة — اختر مدينتك أو اضغط «تحديد موقعي الحالي»",
+              "Makkah selected — pick a city or tap Use My Current Location",
+              "La Mecque sélectionnée — choisissez une ville ou votre position GPS"
+            );
           } else {
-            statusEl.textContent = isAr
-              ? "اضغط «تفعيل البوصلة الحيّة» على جوالك — أو استرشد بالخريطة ومؤشر الشمس ☀"
-              : "Tap Enable Live Compass on mobile — or use the Map & Sun Marker ☀";
+            statusEl.textContent = T.pick(lang,
+              "اضغط «تفعيل البوصلة الحيّة» على جوالك — أو استرشد بالخريطة ومؤشر الشمس ☀",
+              "Tap Enable Live Compass on mobile — or use the Map & Sun Marker ☀",
+              "Activez la boussole sur mobile — ou utilisez la carte satellite et le soleil ☀"
+            );
           }
         }
 
         // Telemetry stats
         document.getElementById("stat-bearing").textContent = isAtKaaba
-          ? (isAr ? "الكعبة" : "Ka'bah")
-          : T.fmtNum(qiblaDeg.toFixed(1), isAr) + "°";
+          ? T.pick(lang, "الكعبة", "Ka'bah", "Kaaba")
+          : T.fmtNum(qiblaDeg.toFixed(1), lang) + "°";
         document.getElementById("stat-cardinal").textContent = isAtKaaba
-          ? (isAr ? "قبلة المسلمين" : "Sacred Mosque")
-          : cardinalLabel(qiblaDeg, isAr);
+          ? T.pick(lang, "قبلة المسلمين", "Sacred Mosque", "Mosquée sacrée")
+          : cardinalLabel(qiblaDeg, lang);
 
         var distStr = distKm < 1
           ? (isAr ? T.fmtNum(Math.round(distKm * 1000), true) + " م" : Math.round(distKm * 1000) + " m")
-          : (isAr ? T.fmtNum(Math.round(distKm).toLocaleString("en-US"), true) + " كم" : Math.round(distKm).toLocaleString("en-US") + " km");
+          : (isAr ? T.fmtNum(Math.round(distKm).toLocaleString("en-US"), true) + " كم" : Math.round(distKm).toLocaleString(lang === "fr" ? "fr-FR" : "en-US") + " km");
         document.getElementById("stat-dist").textContent = distStr;
 
         if (sunAzDeg !== null && sunAltDeg !== null) {
-          document.getElementById("stat-sun").textContent = T.fmtNum(Math.round(sunAzDeg), isAr) + "°";
+          document.getElementById("stat-sun").textContent = T.fmtNum(Math.round(sunAzDeg), lang) + "°";
           document.getElementById("stat-sun-sub").textContent = sunAltDeg > 0
-            ? (isAr ? "فوق الأفق (" + cardinalLabel(sunAzDeg, true) + ")" : "Visible (" + cardinalLabel(sunAzDeg, false) + ")")
-            : (isAr ? "تحت الأفق حالياً" : "Below horizon");
+            ? T.pick(lang, "فوق الأفق (" + cardinalLabel(sunAzDeg, "ar") + ")", "Visible (" + cardinalLabel(sunAzDeg, "en") + ")", "Visible (" + cardinalLabel(sunAzDeg, "fr") + ")")
+            : T.pick(lang, "تحت الأفق حالياً", "Below horizon", "Sous l'horizon");
         }
       }
 
@@ -805,6 +825,7 @@
           isCustomPin = true;
           curLabelAr = "موقع محدد على الخريطة";
           curLabelEn = "Custom Map Pin";
+          curLabelFr = "Point choisi sur la carte";
           renderLocation(false);
         });
 
@@ -837,7 +858,7 @@
         wrap.innerHTML = QUICK_IDS.map(function (id) {
           var c = T.getCityById(id);
           var active = (!isCustomPin && prefs.city.id === id) ? " is-active" : "";
-          return '<button type="button" class="quick-chip' + active + '" data-id="' + id + '">' + (isAr ? c.ar : c.en) + '</button>';
+          return '<button type="button" class="quick-chip' + active + '" data-id="' + id + '">' + T.getCityName(c, lang) + '</button>';
         }).join("");
         wrap.querySelectorAll(".quick-chip").forEach(function (b) {
           b.addEventListener("click", function () { selectCity(T.getCityById(b.dataset.id)); });
@@ -851,25 +872,30 @@
         curLng = city.lng;
         curLabelAr = city.ar + (city.cAr ? " — " + city.cAr : "");
         curLabelEn = city.en + (city.cEn ? " — " + city.cEn : "");
+        curLabelFr = T.getCityName(city, "fr") + (T.getCityCountry(city, "fr") ? " — " + T.getCityCountry(city, "fr") : "");
         isCustomPin = false;
         renderLocation(true);
       }
 
       function renderLocation(recenterMap) {
-        document.getElementById("qb-city-title").textContent = isAr
-          ? "اتجاه القبلة — " + curLabelAr
-          : "Qibla Direction — " + curLabelEn;
+        document.getElementById("qb-city-title").textContent = T.pick(lang,
+          "اتجاه القبلة — " + curLabelAr,
+          "Qibla Direction — " + curLabelEn,
+          "Direction de la Qibla — " + curLabelFr
+        );
         document.getElementById("qb-coords-sub").textContent =
-          (isAr ? "الإحداثيات: " : "Coordinates: ")
+          T.pick(lang, "الإحداثيات: ", "Coordinates: ", "Coordonnées : ")
           + curLat.toFixed(4) + "°, " + curLng.toFixed(4) + "°";
-        document.getElementById("city-input").placeholder = isAr
-          ? "أو ابحث عن مدينة (الرياض، جدة، القاهرة، لندن…)"
-          : "Or search a city (Riyadh, Jeddah, Cairo, London…)";
+        document.getElementById("city-input").placeholder = T.pick(lang,
+          "أو ابحث عن مدينة (الرياض، جدة، باريس، القاهرة…)",
+          "Or search a city (Riyadh, Jeddah, Paris, London…)",
+          "Ou cherchez une ville (Paris, Marseille, Lyon, Casablanca…)"
+        );
 
         var liveLbl = document.getElementById("live-btn-lbl");
         liveLbl.textContent = liveActive
-          ? (isAr ? "البوصلة الحيّة مفعّلة (إيقاف)" : "Live Compass Active (Stop)")
-          : (isAr ? "تفعيل البوصلة الحيّة" : "Enable Live Compass");
+          ? T.pick(lang, "البوصلة الحيّة مفعّلة (إيقاف)", "Live Compass Active (Stop)", "Boussole active (Arrêter)")
+          : T.pick(lang, "تفعيل البوصلة الحيّة", "Enable Live Compass", "Activer la boussole");
 
         buildDialTicks();
         computeAstronomy();
@@ -963,8 +989,8 @@
         var res = T.searchCities(cityInput.value);
         dropdown.innerHTML = res.map(function (c) {
           return '<div class="city-opt" data-id="' + c.id + '">'
-            + '<span class="city-opt__name">' + (isAr ? c.ar : c.en) + '</span>'
-            + '<span class="city-opt__country">' + (isAr ? c.cAr : c.cEn) + '</span>'
+            + '<span class="city-opt__name">' + T.getCityName(c, lang) + '</span>'
+            + '<span class="city-opt__country">' + T.getCityCountry(c, lang) + '</span>'
             + '</div>';
         }).join("");
         dropdown.classList.toggle("is-open", res.length > 0);
@@ -1004,11 +1030,13 @@
       });
 
       initMap();
-      var toggleLang = T.initLang(function (ar) {
+      var toggleLang = T.initLang(function (ar, lg) {
         isAr = ar;
+        lang = lg || (ar ? "ar" : "en");
         renderLocation(false);
       });
-      document.getElementById("lang-btn").addEventListener("click", toggleLang);
+      var lb = document.getElementById("lang-btn");
+      if (lb) lb.addEventListener("click", toggleLang);
       renderLocation(true);
 
       // Refresh live sun azimuth every 60 seconds

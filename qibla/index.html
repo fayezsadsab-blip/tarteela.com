@@ -236,15 +236,16 @@
                 <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="34" height="34">
                 <span data-lang-ar>ترتيلا</span>
                 <span data-lang-en>Tarteela</span>
+                <span data-lang-fr>Tarteela</span>
             </a>
             <ul class="nav-links">
-                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span></a></li>
-                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span></a></li>
-                <li><a href="/prayer-times/"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span></a></li>
-                <li><a href="/qibla/" class="is-current"><span data-lang-ar>القبلة</span><span data-lang-en>Qibla</span></a></li>
-                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span></a></li>
-                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span></a></li>
-                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span></a></li>
+                <li><a href="/"><span data-lang-ar>الرئيسية</span><span data-lang-en>Home</span><span data-lang-fr>Accueil</span></a></li>
+                <li><a href="/read/"><span data-lang-ar>المصحف</span><span data-lang-en>Mushaf</span><span data-lang-fr>Moushaf</span></a></li>
+                <li><a href="/prayer-times/"><span data-lang-ar>مواقيت الصلاة</span><span data-lang-en>Prayer Times</span><span data-lang-fr>Prières</span></a></li>
+                <li><a href="/qibla/" class="is-current"><span data-lang-ar>القبلة</span><span data-lang-en>Qibla</span><span data-lang-fr>Qibla</span></a></li>
+                <li><a href="/calendar/"><span data-lang-ar>التقويم</span><span data-lang-en>Calendar</span><span data-lang-fr>Calendrier</span></a></li>
+                <li><a href="/read/dict/"><span data-lang-ar>المعجم</span><span data-lang-en>Dictionary</span><span data-lang-fr>Lexique</span></a></li>
+                <li><a href="/read/names/"><span data-lang-ar>أسماء الله الحسنى</span><span data-lang-en>99 Names</span><span data-lang-fr>99 Noms</span></a></li>
             </ul>
             <button class="lang-toggle" id="lang-btn" type="button">
                 <span data-lang-ar>English</span>
@@ -267,6 +268,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                     <span data-lang-ar>تحديث GPS</span>
                     <span data-lang-en>Refresh GPS</span>
+                    <span data-lang-fr>Actualiser GPS</span>
                 </button>
             </div>
 
@@ -325,27 +327,29 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                 <span data-lang-ar>السماح بتحديد موقعي (GPS)</span>
                 <span data-lang-en>Allow GPS Location</span>
+                <span data-lang-fr>Autoriser la position GPS</span>
             </button>
 
             <button class="live-cta" id="btn-live" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
                 <span data-lang-ar>تفعيل البوصلة الحيّة</span>
                 <span data-lang-en>Enable Live Compass</span>
+                <span data-lang-fr>Activer la boussole</span>
             </button>
 
             <div class="stats-row">
                 <div class="stat-box">
-                    <span class="stat-box__lbl"><span data-lang-ar>زاوية القبلة</span><span data-lang-en>Qibla</span></span>
+                    <span class="stat-box__lbl"><span data-lang-ar>زاوية القبلة</span><span data-lang-en>Qibla</span><span data-lang-fr>Qibla</span></span>
                     <span class="stat-box__val" id="stat-bearing">—</span>
                     <span class="stat-box__sub" id="stat-cardinal">—</span>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-box__lbl"><span data-lang-ar>المسافة للكعبة</span><span data-lang-en>Distance</span></span>
+                    <span class="stat-box__lbl"><span data-lang-ar>المسافة للكعبة</span><span data-lang-en>Distance</span><span data-lang-fr>Distance</span></span>
                     <span class="stat-box__val" id="stat-dist">—</span>
-                    <span class="stat-box__sub"><span data-lang-ar>خط مستقيم</span><span data-lang-en>Direct</span></span>
+                    <span class="stat-box__sub"><span data-lang-ar>خط مستقيم</span><span data-lang-en>Direct</span><span data-lang-fr>Ligne directe</span></span>
                 </div>
                 <div class="stat-box">
-                    <span class="stat-box__lbl"><span data-lang-ar>الشمس الآن</span><span data-lang-en>Live Sun</span></span>
+                    <span class="stat-box__lbl"><span data-lang-ar>الشمس الآن</span><span data-lang-en>Live Sun</span><span data-lang-fr>Soleil</span></span>
                     <span class="stat-box__val" id="stat-sun">—</span>
                     <span class="stat-box__sub" id="stat-sun-sub">—</span>
                 </div>
@@ -360,16 +364,19 @@
                         <span class="more-link__title">
                             <span data-lang-ar>خريطة خط القبلة وخيارات أكثر</span>
                             <span data-lang-en>Qibla Satellite Map &amp; More Options</span>
+                            <span data-lang-fr>Carte satellite &amp; plus d'options</span>
                         </span>
                         <span class="more-link__sub">
                             <span data-lang-ar>قمر صناعي، بحث ٩٩ مدينة، دبوس قابل للسحب، وتعامد الشمس</span>
                             <span data-lang-en>Satellite sightline, 99 cities, draggable pin &amp; sun zenith</span>
+                            <span data-lang-fr>Vue satellite, 100+ villes, épingle déplaçable &amp; zénith solaire</span>
                         </span>
                     </span>
                 </span>
                 <span class="more-link__arrow" aria-hidden="true">
                     <span data-lang-ar>←</span>
                     <span data-lang-en>→</span>
+                    <span data-lang-fr>→</span>
                 </span>
             </a>
         </section>
@@ -385,6 +392,7 @@
       var KAABA = { lat: 21.422487, lng: 39.826206 };
 
       var prefs = T.loadPrefs();
+      var lang = "ar";
       var isAr = true;
       var curLat = null;
       var curLng = null;
@@ -409,11 +417,12 @@
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       }
 
-      function cardinalLabel(deg, ar) {
+      function cardinalLabel(deg, lg) {
         var dirsAr = ["شمال", "شمال شرق", "شرق", "جنوب شرق", "جنوب", "جنوب غرب", "غرب", "شمال غرب"];
         var dirsEn = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+        var dirsFr = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
         var idx = Math.round(((deg % 360) + 360) % 360 / 45) % 8;
-        return ar ? dirsAr[idx] : dirsEn[idx];
+        return lg === "ar" ? dirsAr[idx] : (lg === "fr" ? dirsFr[idx] : dirsEn[idx]);
       }
 
       function buildDialTicks() {
@@ -431,8 +440,10 @@
             + '" stroke="' + (d === 0 ? "#F87171" : (isMajor ? "#F9CD81" : "rgba(250,244,232,0.34)"))
             + '" stroke-width="' + (isCard ? "2.4" : (isMajor ? "1.6" : "0.9")) + '"/>';
         }
-        var labels = isAr
+        var labels = lang === "ar"
           ? [[0, "ش"], [90, "ق"], [180, "ج"], [270, "غ"]]
+          : lang === "fr"
+          ? [[0, "N"], [90, "E"], [180, "S"], [270, "O"]]
           : [[0, "N"], [90, "E"], [180, "S"], [270, "W"]];
         labels.forEach(function (item) {
           var rad = toRad(item[0] - 90);
@@ -478,21 +489,25 @@
           liveBtn.classList.add("is-hidden");
 
           if (gpsStatus === "pending") {
-            gpsLbl.textContent = isAr ? "جاري تحديد موقعك الفعلي بالـ GPS…" : "Detecting your live GPS location…";
-            locName.textContent = isAr ? "بانتظار إشارة الـ GPS" : "Waiting for GPS lock";
-            statusEl.textContent = isAr
-              ? "جاري التقاط موقعك تلقائياً لضمان دقة اتجاه القبلة…"
-              : "Acquiring your exact GPS coordinates for accurate Qibla…";
+            gpsLbl.textContent = T.pick(lang, "جاري تحديد موقعك الفعلي بالـ GPS…", "Detecting your live GPS location…", "Localisation GPS en cours…");
+            locName.textContent = T.pick(lang, "بانتظار إشارة الـ GPS", "Waiting for GPS lock", "En attente du GPS");
+            statusEl.textContent = T.pick(lang,
+              "جاري التقاط موقعك تلقائياً لضمان دقة اتجاه القبلة…",
+              "Acquiring your exact GPS coordinates for accurate Qibla…",
+              "Détection automatique de votre position pour une Qibla exacte…"
+            );
           } else {
-            gpsLbl.textContent = isAr ? "الموقع الجغرافي غير مفعّل" : "GPS Location Required";
-            locName.textContent = isAr ? "يلزم السماح بالموقع (GPS)" : "Please Allow Location (GPS)";
-            statusEl.textContent = isAr
-              ? "لم نعرض الاتجاه حتى لا يكون مضللاً — اسمح بالـ GPS أو اختر مدينتك من الخريطة أدناه"
-              : "Bearing hidden until GPS is granted — allow GPS or pick your city on the Map below";
+            gpsLbl.textContent = T.pick(lang, "الموقع الجغرافي غير مفعّل", "GPS Location Required", "Position GPS requise");
+            locName.textContent = T.pick(lang, "يلزم السماح بالموقع (GPS)", "Please Allow Location (GPS)", "Autorisez la géolocalisation");
+            statusEl.textContent = T.pick(lang,
+              "لم نعرض الاتجاه حتى لا يكون مضللاً — اسمح بالـ GPS أو اختر مدينتك من الخريطة أدناه",
+              "Bearing hidden until GPS is granted — allow GPS or pick your city on the Map below",
+              "Direction masquée sans GPS — autorisez le GPS ou choisissez votre ville sur la carte ci-dessous"
+            );
           }
 
           document.getElementById("stat-bearing").textContent = "—";
-          document.getElementById("stat-cardinal").textContent = isAr ? "بانتظار الموقع" : "Awaiting GPS";
+          document.getElementById("stat-cardinal").textContent = T.pick(lang, "بانتظار الموقع", "Awaiting GPS", "En attente");
           document.getElementById("stat-dist").textContent = "—";
           document.getElementById("stat-sun").textContent = "—";
           document.getElementById("stat-sun-sub").textContent = "—";
@@ -501,10 +516,9 @@
 
         var isAtKaaba = distKm < 0.35;
         needleEl.style.opacity = "1";
-        gpsLbl.textContent = isAr ? "موقعك الفعلي (GPS مفعّل تلقائياً)" : "Your Live Location (GPS Active)";
-        locName.textContent = isAr
-          ? prefs.city.ar + (prefs.city.cAr ? " — " + prefs.city.cAr : "")
-          : prefs.city.en + (prefs.city.cEn ? " — " + prefs.city.cEn : "");
+        gpsLbl.textContent = T.pick(lang, "موقعك الفعلي (GPS مفعّل تلقائياً)", "Your Live Location (GPS Active)", "Votre position réelle (GPS actif)");
+        var cNm = T.getCityName(prefs.city, lang), cCo = T.getCityCountry(prefs.city, lang);
+        locName.textContent = cNm + (cCo ? " — " + cCo : "");
 
         needleEl.setAttribute("transform", "rotate(" + qiblaDeg.toFixed(2) + " 160 160)");
 
@@ -515,7 +529,6 @@
           sunEl.style.display = "none";
         }
 
-        // Hide the manual button once live compass readings are actively flowing
         liveBtn.classList.toggle("is-hidden", liveStreaming);
 
         if (liveStreaming && headingDeg !== null) {
@@ -528,10 +541,10 @@
           var absD = Math.abs(delta);
           if (isAtKaaba) {
             shell.classList.add("is-aligned");
-            statusEl.textContent = isAr ? "أنت عند الكعبة المشرفة في مكة المكرمة" : "You are at the Sacred Ka'bah in Makkah";
+            statusEl.textContent = T.pick(lang, "أنت عند الكعبة المشرفة في مكة المكرمة", "You are at the Sacred Ka'bah in Makkah", "Vous êtes près de la Kaaba à La Mecque");
           } else if (absD <= 3.5) {
             shell.classList.add("is-aligned");
-            statusEl.textContent = isAr ? "أنت متّجه نحو القبلة تماماً ✓" : "You are facing the Qibla ✓";
+            statusEl.textContent = T.pick(lang, "أنت متّجه نحو القبلة تماماً ✓", "You are facing the Qibla ✓", "Vous êtes face à la Qibla ✓");
             if (!wasAligned && navigator.vibrate) {
               try { navigator.vibrate(35); } catch (e) {}
             }
@@ -539,42 +552,42 @@
           } else {
             shell.classList.remove("is-aligned");
             wasAligned = false;
-            var degTxt = T.fmtNum(Math.round(absD), isAr) + "°";
+            var degTxt = T.fmtNum(Math.round(absD), lang) + "°";
             statusEl.textContent = delta > 0
-              ? (isAr ? "استدر يميناً " + degTxt : "Turn right " + degTxt)
-              : (isAr ? "استدر يساراً " + degTxt : "Turn left " + degTxt);
+              ? T.pick(lang, "استدر يميناً " + degTxt, "Turn right " + degTxt, "Tournez à droite de " + degTxt)
+              : T.pick(lang, "استدر يساراً " + degTxt, "Turn left " + degTxt, "Tournez à gauche de " + degTxt);
           }
         } else {
           shell.classList.remove("is-aligned");
           document.getElementById("dial-rotor").style.transform = "rotate(0deg)";
           if (isAtKaaba) {
-            statusEl.textContent = isAr
-              ? "أنت عند الكعبة المشرفة في مكة المكرمة"
-              : "You are at the Sacred Ka'bah in Makkah";
+            statusEl.textContent = T.pick(lang, "أنت عند الكعبة المشرفة في مكة المكرمة", "You are at the Sacred Ka'bah in Makkah", "Vous êtes près de la Kaaba à La Mecque");
           } else {
-            statusEl.textContent = isAr
-              ? "تم تحديد موقعك ✓ اضغط «تفعيل البوصلة الحيّة» لتوجيه الجوال"
-              : "GPS Locked ✓ Tap Enable Live Compass to align your phone";
+            statusEl.textContent = T.pick(lang,
+              "تم تحديد موقعك ✓ اضغط «تفعيل البوصلة الحيّة» لتوجيه الجوال",
+              "GPS Locked ✓ Tap Enable Live Compass to align your phone",
+              "GPS activé ✓ Appuyez sur « Activer la boussole » sur mobile"
+            );
           }
         }
 
         document.getElementById("stat-bearing").textContent = isAtKaaba
-          ? (isAr ? "الكعبة" : "Ka'bah")
-          : T.fmtNum(qiblaDeg.toFixed(1), isAr) + "°";
+          ? T.pick(lang, "الكعبة", "Ka'bah", "Kaaba")
+          : T.fmtNum(qiblaDeg.toFixed(1), lang) + "°";
         document.getElementById("stat-cardinal").textContent = isAtKaaba
-          ? (isAr ? "قبلة المسلمين" : "Sacred Mosque")
-          : cardinalLabel(qiblaDeg, isAr);
+          ? T.pick(lang, "قبلة المسلمين", "Sacred Mosque", "Mosquée sacrée")
+          : cardinalLabel(qiblaDeg, lang);
 
         var distStr = distKm < 1
           ? (isAr ? T.fmtNum(Math.round(distKm * 1000), true) + " م" : Math.round(distKm * 1000) + " m")
-          : (isAr ? T.fmtNum(Math.round(distKm).toLocaleString("en-US"), true) + " كم" : Math.round(distKm).toLocaleString("en-US") + " km");
+          : (isAr ? T.fmtNum(Math.round(distKm).toLocaleString("en-US"), true) + " كم" : Math.round(distKm).toLocaleString(lang === "fr" ? "fr-FR" : "en-US") + " km");
         document.getElementById("stat-dist").textContent = distStr;
 
         if (sunAzDeg !== null && sunAltDeg !== null) {
-          document.getElementById("stat-sun").textContent = T.fmtNum(Math.round(sunAzDeg), isAr) + "°";
+          document.getElementById("stat-sun").textContent = T.fmtNum(Math.round(sunAzDeg), lang) + "°";
           document.getElementById("stat-sun-sub").textContent = sunAltDeg > 0
-            ? (isAr ? cardinalLabel(sunAzDeg, true) : cardinalLabel(sunAzDeg, false))
-            : (isAr ? "تحت الأفق" : "Below horizon");
+            ? cardinalLabel(sunAzDeg, lang)
+            : T.pick(lang, "تحت الأفق", "Below horizon", "Sous l'horizon");
         }
       }
 
@@ -668,13 +681,15 @@
         }
       });
 
-      var toggleLang = T.initLang(function (ar) {
+      var toggleLang = T.initLang(function (ar, lg) {
         isAr = ar;
+        lang = lg || (ar ? "ar" : "en");
         buildDialTicks();
         computeAstronomy();
         renderUI();
       });
-      document.getElementById("lang-btn").addEventListener("click", toggleLang);
+      var lb = document.getElementById("lang-btn");
+      if (lb) lb.addEventListener("click", toggleLang);
 
       buildDialTicks();
       computeAstronomy();

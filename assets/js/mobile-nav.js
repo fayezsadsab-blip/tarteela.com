@@ -8,23 +8,23 @@
 
   var TAB_ITEMS = [
     {
-      href: "/", match: /^\/(index\.html)?$/, ar: "الرئيسية", en: "Home",
+      href: "/", match: /^\/(index\.html)?$/, ar: "الرئيسية", en: "Home", fr: "Accueil",
       icon: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/>'
     },
     {
-      href: "/calendar/", match: /^\/calendar/, ar: "التقويم", en: "Calendar",
+      href: "/calendar/", match: /^\/calendar/, ar: "التقويم", en: "Calendar", fr: "Calendrier",
       icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
     },
     {
-      href: "/prayer-times/", match: /^\/prayer-times/, ar: "المواقيت", en: "Prayers",
+      href: "/prayer-times/", match: /^\/prayer-times/, ar: "المواقيت", en: "Prayers", fr: "Prières",
       icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
     },
     {
-      href: "/qibla/", match: /^\/qibla/, ar: "القبلة", en: "Qibla",
+      href: "/qibla/", match: /^\/qibla/, ar: "القبلة", en: "Qibla", fr: "Qibla",
       icon: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'
     },
     {
-      href: "/read/", match: /^\/read\/(index\.html)?$/, ar: "المصحف", en: "Mushaf",
+      href: "/read/", match: /^\/read\/(index\.html)?$/, ar: "المصحف", en: "Mushaf", fr: "Moushaf",
       icon: '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5v-11Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h7.5a2.5 2.5 0 0 0 2.5-2.5v-11Z"/>'
     }
   ];
@@ -36,15 +36,15 @@
     TAB_ITEMS[3], // القبلة
     TAB_ITEMS[1], // التقويم
     {
-      href: "/read/dict/", match: /^\/read\/dict/, ar: "المعجم العربي", en: "Lexicon",
+      href: "/read/dict/", match: /^\/read\/dict/, ar: "المعجم العربي", en: "Lexicon", fr: "Lexique arabe",
       icon: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'
     },
     {
-      href: "/read/names/", match: /^\/read\/names/, ar: "أسماء الله الحسنى", en: "99 Names",
+      href: "/read/names/", match: /^\/read\/names/, ar: "أسماء الله الحسنى", en: "99 Names", fr: "99 Noms d'Allah",
       icon: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
     },
     {
-      href: "/calendar/?export=year#export-studio", match: /^\/__never__/, ar: "طباعة التقاويم", en: "Print Calendars",
+      href: "/calendar/?export=year#export-studio", match: /^\/__never__/, ar: "طباعة التقاويم", en: "Print Calendars", fr: "Imprimer (PDF)",
       icon: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'
     }
   ];
@@ -165,7 +165,7 @@
     menuBtn.setAttribute("aria-label", "Menu");
 
     var navActions = navInner.querySelector(".nav-actions");
-    var langBtn = navInner.querySelector(".lang-toggle");
+    var langBtn = navInner.querySelector(".lang-switch, .lang-toggle");
     if (navActions) {
       navActions.appendChild(menuBtn);
     } else if (langBtn) {
@@ -202,21 +202,23 @@
     }
 
     function renderAll() {
-      var isEn = document.body.classList.contains("en");
+      var lang = document.body.classList.contains("fr") ? "fr" : (document.body.classList.contains("en") ? "en" : "ar");
       var iconPath = isOpen
         ? '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
         : '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>';
-      menuBtn.innerHTML = svgIcon(iconPath) + '<span>' + (isEn ? "Menu" : "القائمة") + '</span>';
+      var menuTxt = lang === "ar" ? "القائمة" : "Menu";
+      menuBtn.innerHTML = svgIcon(iconPath) + '<span>' + menuTxt + '</span>';
 
       var tilesHtml = ALL_DRAWER_ITEMS.map(function (it) {
         var active = isCurrent(it) ? " is-active" : "";
         return '<a class="tmnav-tile' + active + '" href="' + it.href + '">'
-          + svgIcon(it.icon) + '<span>' + (isEn ? it.en : it.ar) + '</span></a>';
+          + svgIcon(it.icon) + '<span>' + (it[lang] || it.en) + '</span></a>';
       }).join("");
 
+      var drawerTitle = lang === "ar" ? "جميع صفحات ترتيلا" : (lang === "fr" ? "Toutes les pages Tarteela" : "All Tarteela Pages");
       drawer.innerHTML =
         '<div class="tmnav-drawer__head">'
-        + '<span class="tmnav-drawer__title">' + (isEn ? "All Tarteela Pages" : "جميع صفحات ترتيلا") + '</span>'
+        + '<span class="tmnav-drawer__title">' + drawerTitle + '</span>'
         + '<button type="button" class="tmnav-drawer__close" id="tmnav-close-btn" aria-label="Close">'
         + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
         + '</button>'
@@ -234,10 +236,11 @@
       var tabsHtml = TAB_ITEMS.map(function (it) {
         var active = isCurrent(it) ? " is-active" : "";
         return '<a class="tmnav-tab' + active + '" href="' + it.href + '">'
-          + svgIcon(it.icon) + '<span>' + (isEn ? it.en : it.ar) + '</span></a>';
+          + svgIcon(it.icon) + '<span>' + (it[lang] || it.en) + '</span></a>';
       }).join("");
+      var moreTxt = lang === "ar" ? "المزيد" : (lang === "fr" ? "Plus" : "More");
       tabsHtml += '<button type="button" class="tmnav-tab' + (isOpen ? ' is-active' : '') + '" id="tmnav-more-tab">'
-        + svgIcon(moreIcon) + '<span>' + (isEn ? "More" : "المزيد") + '</span></button>';
+        + svgIcon(moreIcon) + '<span>' + moreTxt + '</span></button>';
       tabbar.innerHTML = tabsHtml;
 
       var moreTab = document.getElementById("tmnav-more-tab");

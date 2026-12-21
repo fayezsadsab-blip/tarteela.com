@@ -81,19 +81,23 @@
             overflow-x: hidden;
         }
 
-        body.en {
+        body.en, body.fr {
             font-family: 'IBM Plex Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
             direction: ltr;
             line-height: 1.7;
         }
 
-        /* Bilingual switching */
-        [data-lang-en] { display: none; }
-        body.en [data-lang-ar] { display: none; }
+        /* Trilingual switching (ar / en / fr) */
+        [data-lang-en], [data-lang-fr] { display: none; }
+        body.en [data-lang-ar], body.en [data-lang-fr] { display: none; }
         body.en [data-lang-en] { display: block; }
-        span[data-lang-en], a[data-lang-en], em[data-lang-en] { display: none; }
+        body.fr [data-lang-ar], body.fr [data-lang-en] { display: none; }
+        body.fr [data-lang-fr] { display: block; }
+        span[data-lang-en], a[data-lang-en], em[data-lang-en],
+        span[data-lang-fr], a[data-lang-fr], em[data-lang-fr] { display: none; }
         body.en span[data-lang-en], body.en a[data-lang-en], body.en em[data-lang-en] { display: inline; }
-        body.en .inline-flex[data-lang-en] { display: inline-flex; }
+        body.fr span[data-lang-fr], body.fr a[data-lang-fr], body.fr em[data-lang-fr] { display: inline; }
+        body.en .inline-flex[data-lang-en], body.fr .inline-flex[data-lang-fr] { display: inline-flex; }
 
         a {
             color: inherit;
@@ -1033,11 +1037,13 @@
             transform: translateX(-4px);
         }
 
-        body.en .suite-card__arrow {
+        body.en .suite-card__arrow,
+        body.fr .suite-card__arrow {
             transform: scaleX(-1);
         }
 
-        body.en .suite-card:hover .suite-card__arrow {
+        body.en .suite-card:hover .suite-card__arrow,
+        body.fr .suite-card:hover .suite-card__arrow {
             transform: scaleX(-1) translateX(-4px);
         }
 
@@ -1590,6 +1596,7 @@
                 <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="38" height="38">
                 <span data-lang-ar>ترتيلا</span>
                 <span data-lang-en>Tarteela</span>
+                <span data-lang-fr>Tarteela</span>
             </a>
 
             <ul class="nav-links">
@@ -1597,48 +1604,56 @@
                     <a href="#features">
                         <span data-lang-ar>المميزات</span>
                         <span data-lang-en>Features</span>
+                        <span data-lang-fr>Fonctions</span>
                     </a>
                 </li>
                 <li>
                     <a href="/read/">
                         <span data-lang-ar>المصحف</span>
                         <span data-lang-en>Mushaf</span>
+                        <span data-lang-fr>Moushaf</span>
                     </a>
                 </li>
                 <li>
                     <a href="/prayer-times/">
                         <span data-lang-ar>مواقيت الصلاة</span>
                         <span data-lang-en>Prayer Times</span>
+                        <span data-lang-fr>Prières</span>
                     </a>
                 </li>
                 <li>
                     <a href="/qibla/">
                         <span data-lang-ar>القبلة</span>
                         <span data-lang-en>Qibla</span>
+                        <span data-lang-fr>Qibla</span>
                     </a>
                 </li>
                 <li>
                     <a href="/calendar/">
                         <span data-lang-ar>التقويم</span>
                         <span data-lang-en>Calendar</span>
+                        <span data-lang-fr>Calendrier</span>
                     </a>
                 </li>
                 <li>
                     <a href="/read/dict/">
                         <span data-lang-ar>المعجم</span>
                         <span data-lang-en>Dictionary</span>
+                        <span data-lang-fr>Lexique</span>
                     </a>
                 </li>
                 <li>
                     <a href="/read/names/">
                         <span data-lang-ar>أسماء الله الحسنى</span>
                         <span data-lang-en>99 Names</span>
+                        <span data-lang-fr>99 Noms</span>
                     </a>
                 </li>
                 <li>
                     <a href="/privacy-policy.html">
                         <span data-lang-ar>الخصوصية</span>
                         <span data-lang-en>Privacy</span>
+                        <span data-lang-fr>Confidentialité</span>
                     </a>
                 </li>
             </ul>
@@ -1647,10 +1662,12 @@
                 <a class="nav-read-btn" href="#download">
                     <span data-lang-ar>حمّل التطبيق</span>
                     <span data-lang-en>Get the App</span>
+                    <span data-lang-fr>Télécharger</span>
                 </a>
-                <button class="lang-toggle" type="button" onclick="toggleLang()" aria-label="Switch language">
+                <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch language">
                     <span data-lang-ar>English</span>
                     <span data-lang-en>عربي</span>
+                    <span data-lang-fr>عربي</span>
                 </button>
             </div>
         </div>
@@ -1668,6 +1685,7 @@
                 <p class="hero__verse-ref">
                     <span data-lang-ar>سورة المزّمّل — الآية ٤</span>
                     <span data-lang-en>Surah Al-Muzzammil — 73:4</span>
+                    <span data-lang-fr>Sourate Al-Muzzammil — 73:4</span>
                 </p>
 
                 <div class="hero__divider" aria-hidden="true">
@@ -1677,11 +1695,13 @@
                 <h1 class="hero__title">
                     <span data-lang-ar>ترتيلا</span>
                     <span data-lang-en>Tarteela</span>
+                    <span data-lang-fr>Tarteela</span>
                 </h1>
 
                 <p class="hero__tagline">
                     <span data-lang-ar>قراءة وحفظ ومراجعة القرآن الكريم بمصحف المدينة النبوية طبعة ١٤٤١هـ</span>
                     <span data-lang-en>Read, memorize, and revise the Quran with the canonical Madinah Mushaf (1441H)</span>
+                    <span data-lang-fr>Lisez, mémorisez et révisez le Noble Coran avec le Moushaf de Médine (édition 1441H)</span>
                 </p>
 
                 <!-- Store Buttons (Primary) + Web Reader (3rd Option) -->
@@ -1694,6 +1714,7 @@
                             <span class="store-btn__label">
                                 <span data-lang-ar>حمّل للآيفون والآيباد</span>
                                 <span data-lang-en>Download on the</span>
+                                <span data-lang-fr>Télécharger sur l'</span>
                             </span>
                             <span class="store-btn__store">App Store</span>
                         </span>
@@ -1707,6 +1728,7 @@
                             <span class="store-btn__label">
                                 <span data-lang-ar>حمّل لأندرويد</span>
                                 <span data-lang-en>Get it on</span>
+                                <span data-lang-fr>Disponible sur</span>
                             </span>
                             <span class="store-btn__store">Google Play</span>
                         </span>
@@ -1721,10 +1743,12 @@
                             <span class="store-btn__label">
                                 <span data-lang-ar>أو تصفّح مباشرة</span>
                                 <span data-lang-en>Or browse online</span>
+                                <span data-lang-fr>Ou lire en ligne</span>
                             </span>
                             <span class="store-btn__store">
                                 <span data-lang-ar>المصحف على الويب</span>
                                 <span data-lang-en>Web Mushaf</span>
+                                <span data-lang-fr>Moushaf Web</span>
                             </span>
                         </span>
                     </a>
@@ -1736,21 +1760,25 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                         <span data-lang-ar>مجاني بالكامل</span>
                         <span data-lang-en>100% Free</span>
+                        <span data-lang-fr>100 % Gratuit</span>
                     </span>
                     <span class="ethos-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                         <span data-lang-ar>بلا إعلانات</span>
                         <span data-lang-en>No Ads</span>
+                        <span data-lang-fr>Sans publicité</span>
                     </span>
                     <span class="ethos-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                         <span data-lang-ar>بلا حسابات أو تسجيل</span>
                         <span data-lang-en>No Accounts</span>
+                        <span data-lang-fr>Sans compte</span>
                     </span>
                     <span class="ethos-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                         <span data-lang-ar>بلا تتبّع أو جمع بيانات</span>
                         <span data-lang-en>Zero Data Collection</span>
+                        <span data-lang-fr>Zéro collecte de données</span>
                     </span>
                 </div>
             </div>
@@ -1768,6 +1796,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                             <span data-lang-ar>موقعي</span>
                             <span data-lang-en>GPS</span>
+                            <span data-lang-fr>GPS</span>
                         </button>
                     </div>
                 </div>
@@ -1783,6 +1812,7 @@
                         <span class="hero-cal__moon-meta">
                             <span class="hero-cal__moon-kicker" data-lang-ar>طور القمر</span>
                             <span class="hero-cal__moon-kicker" data-lang-en>Moon Phase</span>
+                            <span class="hero-cal__moon-kicker" data-lang-fr>Phase lunaire</span>
                             <span class="hero-cal__moon-cap" id="hcal-moon-lbl">—</span>
                             <span class="hero-cal__moon-pct" id="hcal-moon-pct">—</span>
                         </span>
@@ -1793,7 +1823,7 @@
                 <div class="hero-cal__prayers" id="hcal-prayers"></div>
                 <div class="hero-cal__method">
                     <span id="hcal-method">—</span>
-                    <a href="/prayer-times/"><span data-lang-ar>تغيير</span><span data-lang-en>Change</span></a>
+                    <a href="/prayer-times/"><span data-lang-ar>تغيير</span><span data-lang-en>Change</span><span data-lang-fr>Modifier</span></a>
                 </div>
 
                 <!-- Next New Moon Birth Details + Visual Timeline -->
@@ -1804,6 +1834,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                             <span data-lang-ar>طباعة</span>
                             <span data-lang-en>Print</span>
+                            <span data-lang-fr>Imprimer</span>
                         </a>
                     </div>
                     <a href="/calendar/#new-moons" style="display:block">
@@ -1820,15 +1851,18 @@
                     <a class="hero-cal__cta" href="/calendar/">
                         <span data-lang-ar>التقويم</span>
                         <span data-lang-en>Calendar</span>
+                        <span data-lang-fr>Calendrier</span>
                     </a>
                     <a class="hero-cal__cta hero-cal__cta--sub" href="/prayer-times/">
                         <span data-lang-ar>مواقيت الصلاة</span>
                         <span data-lang-en>Prayer Times</span>
+                        <span data-lang-fr>Prières</span>
                     </a>
                     <a class="hero-cal__cta hero-cal__cta--sub" href="/calendar/?export=year#export-studio" title="طباعة تقويم السنة والبطاقات">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                         <span data-lang-ar>طباعة</span>
                         <span data-lang-en>Print</span>
+                        <span data-lang-fr>Imprimer</span>
                     </a>
                 </div>
             </aside>
@@ -1853,12 +1887,15 @@
                         <h3>
                             <span data-lang-ar>قارئ المصحف على الويب</span>
                             <span data-lang-en>Web Mushaf Reader</span>
+                            <span data-lang-fr>Lecteur Moushaf Web</span>
                         </h3>
                         <p data-lang-ar>تصفّح صفحات مصحف المدينة النبوية ٦٠٤ صفحة بالخط العثماني الرسمي مع الاستماع ومعاني الكلمات.</p>
                         <p data-lang-en>Browse all 604 pages of the Madinah Mushaf in official Uthmani script with audio recitation and word meanings.</p>
+                        <p data-lang-fr>Parcourez les 604 pages du Moushaf de Médine en calligraphie othmanienne officielle avec récitation audio et sens des mots.</p>
                         <span class="suite-card__link">
                             <span data-lang-ar>افتح المصحف</span>
                             <span data-lang-en>Open Mushaf</span>
+                            <span data-lang-fr>Ouvrir le Moushaf</span>
                         </span>
                     </a>
 
@@ -1875,12 +1912,15 @@
                         <h3>
                             <span data-lang-ar>المعجم العربي القرآني</span>
                             <span data-lang-en>Classical Arabic Lexicon</span>
+                            <span data-lang-fr>Lexique arabe classique</span>
                         </h3>
                         <p data-lang-ar>ابحث عن أيّ كلمة عربية لترى جذرها ومعناها من ستة معاجم كلاسيكية ومواضعها في القرآن وشواهدها الشعرية.</p>
                         <p data-lang-en>Look up any Arabic word to inspect its root, meanings across six classical dictionaries, Quranic occurrences, and poetry.</p>
+                        <p data-lang-fr>Recherchez tout mot arabe pour explorer sa racine, ses sens dans six dictionnaires classiques, ses occurrences coraniques et la poésie.</p>
                         <span class="suite-card__link">
                             <span data-lang-ar>ابحث في المعجم</span>
                             <span data-lang-en>Search Lexicon</span>
+                            <span data-lang-fr>Explorer le lexique</span>
                         </span>
                     </a>
 
@@ -1892,12 +1932,15 @@
                         <h3>
                             <span data-lang-ar>أسماء الله الحسنى</span>
                             <span data-lang-en>99 Names of Allah</span>
+                            <span data-lang-fr>Les 99 Noms d'Allah</span>
                         </h3>
                         <p data-lang-ar>تأمّل أسماء الله الحسنى في القرآن الكريم: الأسماء المفردة، والأسماء المقترنة، وخريطة ورودها في السور.</p>
                         <p data-lang-en>Explore the Names of Allah in the Quran — individual names, paired names, and their interactive map across surahs.</p>
+                        <p data-lang-fr>Méditez les Plus Beaux Noms d'Allah dans le Coran : noms isolés, noms appariés et carte interactive à travers les sourates.</p>
                         <span class="suite-card__link">
                             <span data-lang-ar>استكشف الأسماء</span>
                             <span data-lang-en>Explore Names</span>
+                            <span data-lang-fr>Découvrir les Noms</span>
                         </span>
                     </a>
                 </div>
@@ -1915,19 +1958,23 @@
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                                 <span data-lang-ar>طباعة الإمساكية</span>
                                 <span data-lang-en>Print Timetable</span>
+                                <span data-lang-fr>Imprimer l'Imsakiyah</span>
                             </a>
                         </div>
                         <h3>
                             <a href="/prayer-times/">
                                 <span data-lang-ar>مواقيت الصلاة</span>
                                 <span data-lang-en>Prayer Times</span>
+                                <span data-lang-fr>Horaires de prière</span>
                             </a>
                         </h3>
                         <p data-lang-ar>مواقيت الصلاة الدقيقة حسب تقويم أم القرى والهيئات المعتمدة، مع العدّاد التنازلي للصلاة القادمة وإمساكية الشهر واتجاه القبلة.</p>
                         <p data-lang-en>Accurate local prayer times with live countdown, monthly timetable, and Qibla direction — computed privately in your browser.</p>
+                        <p data-lang-fr>Horaires précis (UOIF 12°, Oumm al-Qoura, MWL…) avec compte à rebours en direct et Imsakiyah mensuelle — calculés localement.</p>
                         <a class="suite-card__link" href="/prayer-times/">
                             <span data-lang-ar>اعرض المواقيت ←</span>
                             <span data-lang-en>View Prayer Times →</span>
+                            <span data-lang-fr>Voir les horaires →</span>
                         </a>
                     </div>
 
@@ -1944,12 +1991,15 @@
                         <h3>
                             <span data-lang-ar>اتجاه القبلة</span>
                             <span data-lang-en>Qibla Direction</span>
+                            <span data-lang-fr>Direction de la Qibla</span>
                         </h3>
                         <p data-lang-ar>بوصلة قبلة حيّة على الجوال مع مؤشّر الشمس اللحظي وخريطة خط القبلة بالقمر الصناعي بدقة فلكية عالية.</p>
                         <p data-lang-en>Live mobile Qibla compass with real-time sun azimuth marker and satellite geodesic sightline map.</p>
+                        <p data-lang-fr>Boussole Qibla mobile en direct par GPS avec repère solaire et carte satellite géodésique de haute précision.</p>
                         <span class="suite-card__link">
                             <span data-lang-ar>حدّد القبلة</span>
                             <span data-lang-en>Find Qibla</span>
+                            <span data-lang-fr>Trouver la Qibla</span>
                         </span>
                     </a>
 
@@ -1965,19 +2015,23 @@
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                                 <span data-lang-ar>طباعة التقويم</span>
                                 <span data-lang-en>Print Calendar</span>
+                                <span data-lang-fr>Imprimer</span>
                             </a>
                         </div>
                         <h3>
                             <a href="/calendar/">
                                 <span data-lang-ar>التقويم الهجري والميلادي</span>
                                 <span data-lang-en>Hijri &amp; Gregorian Calendar</span>
+                                <span data-lang-fr>Calendrier hégirien &amp; grégorien</span>
                             </a>
                         </h3>
                         <p data-lang-ar>تقويم أم القرى الرسمي مع محوّل التاريخ الفوري بين الهجري والميلادي، وإبراز الأيام البيض والمناسبات الإسلامية ومواقيت كل يوم.</p>
                         <p data-lang-en>Official Umm Al-Qura calendar with an instant Hijri ↔ Gregorian converter, White Days, Islamic occasions, and daily prayer times.</p>
+                        <p data-lang-fr>Calendrier officiel d'Oumm al-Qoura avec convertisseur instantané, Jours Blancs, fêtes islamiques et export PNG/PDF haute définition.</p>
                         <a class="suite-card__link" href="/calendar/">
                             <span data-lang-ar>افتح التقويم ←</span>
                             <span data-lang-en>Open Calendar →</span>
+                            <span data-lang-fr>Ouvrir le calendrier →</span>
                         </a>
                     </div>
                 </div>
@@ -1992,10 +2046,12 @@
                         <span class="eyebrow">
                             <span data-lang-ar>رسالة ترتيلا</span>
                             <span data-lang-en>Built With Purpose</span>
+                            <span data-lang-fr>Conçu avec exigence</span>
                         </span>
                         <h2 class="section-heading">
                             <span data-lang-ar>مصحفٌ أصيل بروحٍ هادئة وأدواتٍ دقيقة</span>
                             <span data-lang-en>Authentic script, serene design, and focused tools</span>
+                            <span data-lang-fr>Calligraphie authentique, design apaisant et outils précis</span>
                         </h2>
                         <p data-lang-ar>
                             ترتيلا تطبيق ذو هدف واحد: مساعدتك على قراءة القرآن الكريم وحفظه ومراجعته بأدوات حديثة ودقيقة، مع الحفاظ التامّ على أصالة النصّ والتلاوة. صُمّم بلون ورق المصحف الدافئ المريح للعين، بلا إعلانات، ولا اشتراكات، ولا حسابات، ولا جمع لأيّ بيانات.
@@ -2003,46 +2059,57 @@
                         <p data-lang-en>
                             Tarteela is built around a single goal: helping you read, memorize, and review the Book of Allah with modern, precise tools — without compromising the authenticity of the text or the recitation. Crafted on a warm, eye-friendly mushaf parchment palette with no ads, no subscriptions, no accounts, and no data collection.
                         </p>
+                        <p data-lang-fr>
+                            Tarteela poursuit un seul objectif : vous aider à lire, mémoriser et réviser le Livre d'Allah avec des outils modernes et précis, tout en préservant l'authenticité du texte et de la récitation. Conçu sur une teinte parchemin douce pour les yeux, sans publicité, sans abonnement, sans compte et sans aucune collecte de données.
+                        </p>
 
                         <div class="stats-row">
                             <div class="stat-box">
                                 <span class="stat-box__num">
                                     <span data-lang-ar>٦٠٤</span>
                                     <span data-lang-en>604</span>
+                                    <span data-lang-fr>604</span>
                                 </span>
                                 <span class="stat-box__label">
                                     <span data-lang-ar>صفحة ١٤٤١هـ</span>
                                     <span data-lang-en>1441H Pages</span>
+                                    <span data-lang-fr>Pages 1441H</span>
                                 </span>
                             </div>
                             <div class="stat-box">
                                 <span class="stat-box__num">
                                     <span data-lang-ar>+٣٠</span>
                                     <span data-lang-en>30+</span>
+                                    <span data-lang-fr>30+</span>
                                 </span>
                                 <span class="stat-box__label">
                                     <span data-lang-ar>قارئًا بحفص</span>
                                     <span data-lang-en>Hafs Reciters</span>
+                                    <span data-lang-fr>Récitateurs Hafs</span>
                                 </span>
                             </div>
                             <div class="stat-box">
                                 <span class="stat-box__num">
                                     <span data-lang-ar>٦</span>
                                     <span data-lang-en>6</span>
+                                    <span data-lang-fr>6</span>
                                 </span>
                                 <span class="stat-box__label">
                                     <span data-lang-ar>معاجم عربية</span>
                                     <span data-lang-en>Lexicons</span>
+                                    <span data-lang-fr>Dictionnaires</span>
                                 </span>
                             </div>
                             <div class="stat-box">
                                 <span class="stat-box__num">
                                     <span data-lang-ar>٣</span>
                                     <span data-lang-en>3</span>
+                                    <span data-lang-fr>3</span>
                                 </span>
                                 <span class="stat-box__label">
                                     <span data-lang-ar>لغات للواجهة</span>
                                     <span data-lang-en>UI Languages</span>
+                                    <span data-lang-fr>Langues</span>
                                 </span>
                             </div>
                         </div>
@@ -2072,10 +2139,12 @@
                                 <span class="mushaf-preview__pill">
                                     <span data-lang-ar>تظليل الكلمة المتلوّة</span>
                                     <span data-lang-en>Live word highlight</span>
+                                    <span data-lang-fr>Suivi mot à mot</span>
                                 </span>
                                 <a class="text-link" href="/read/">
                                     <span data-lang-ar>أكمل القراءة ←</span>
                                     <span data-lang-en>Continue reading →</span>
+                                    <span data-lang-fr>Continuer la lecture →</span>
                                 </a>
                             </div>
                         </div>
@@ -2091,13 +2160,16 @@
                     <span class="eyebrow">
                         <span data-lang-ar>مميزات التطبيق</span>
                         <span data-lang-en>Features</span>
+                        <span data-lang-fr>Fonctionnalités</span>
                     </span>
                     <h2 class="section-heading">
                         <span data-lang-ar>ماذا في ترتيلا</span>
                         <span data-lang-en>What's in Tarteela</span>
+                        <span data-lang-fr>Tout ce qu'offre Tarteela</span>
                     </h2>
                     <p data-lang-ar>كل أداة صُمّمت بعناية لتخدم التلاوة والحفظ والمراجعة والتدبّر دون تشتيت.</p>
                     <p data-lang-en>Every feature is carefully crafted to support reading, memorization, revision, and reflection without distraction.</p>
+                    <p data-lang-fr>Chaque outil est pensé avec soin pour accompagner la lecture, la mémorisation, la révision et la méditation, sans distraction.</p>
                 </div>
 
                 <div class="features-grid">
@@ -2111,9 +2183,11 @@
                         <h3>
                             <span data-lang-ar>القرّاء والاستماع</span>
                             <span data-lang-en>Reciters &amp; Listening</span>
+                            <span data-lang-fr>Récitateurs &amp; Écoute</span>
                         </h3>
                         <p data-lang-ar>أكثر من ثلاثين قارئًا برواية حفص عن عاصم، والكلمة المتلوّة تتلوّن على صفحة المصحف أثناء الاستماع مع كل القرّاء. يستمر الاستماع عبر الصفحات والسور ويعمل والشاشة مقفلة، وشغّل سورة أو جزءًا أو ربع حزب من الفهرس مباشرة وكرّرها كاملة، ونزّل القارئ للاستماع بلا إنترنت.</p>
                         <p data-lang-en>More than thirty reciters in the Hafs 'an 'Asim reading, with live word-by-word highlighting on the mushaf page for every reciter. Playback continues seamlessly across pages and surahs with the screen locked, supports repeating a surah, juz, or hizb quarter straight from the index, and lets you download reciters for offline listening.</p>
+                        <p data-lang-fr>Plus de trente récitateurs selon la lecture Hafs 'an 'Asim, avec surlignage mot à mot en direct sur la page du Moushaf. La lecture se poursuit écran verrouillé, permet de répéter une sourate, un juz ou un quart de hizb, et de télécharger les récitations hors ligne.</p>
                     </article>
 
                     <!-- 2. Search -->
@@ -2127,9 +2201,11 @@
                         <h3>
                             <span data-lang-ar>البحث في القرآن</span>
                             <span data-lang-en>Search the Quran</span>
+                            <span data-lang-fr>Recherche dans le Coran</span>
                         </h3>
                         <p data-lang-ar>ابحث عن أيّ كلمة أو جزء من آية وانتقل إلى موضعها مباشرة. اكتب بالعربية، أو بالحروف اللاتينية كما تنطقها: rahman أو qul huwa allahu ahad، ويقترح عليك ترتيلا الكلمات التي قد تقصدها.</p>
                         <p data-lang-en>Find any word or part of an ayah and jump straight to its page. Type in Arabic, or phonetically in Latin letters such as rahman or qul huwa allahu ahad, and Tarteela suggests the words you may have meant.</p>
+                        <p data-lang-fr>Trouvez n'importe quel mot ou extrait de verset et accédez directement à sa page. Écrivez en arabe ou en phonétique latine (ex. rahman ou qul huwa allahu ahad) avec suggestions intelligentes.</p>
                     </article>
 
                     <!-- 3. Roots & Meanings -->
@@ -2144,9 +2220,11 @@
                         <h3>
                             <span data-lang-ar>الجذور والمعاني</span>
                             <span data-lang-en>Roots &amp; Meanings</span>
+                            <span data-lang-fr>Racines &amp; Sens</span>
                         </h3>
                         <p data-lang-ar>اضغط على أيّ كلمة لترى جذرها الثلاثي ومشتقاتها في القرآن ومعناها من ستة معاجم عربية كلاسيكية: كتاب العين، والصحاح، ومقاييس اللغة، ولسان العرب، والقاموس المحيط، وتاج العروس، مع الشواهد الشعرية.</p>
                         <p data-lang-en>Tap any word in the mushaf to see its triliteral root, its derivatives across the Quran, and its meaning from six classical Arabic dictionaries: Kitab al-Ayn, al-Sihah, Maqayis al-Lugha, Lisan al-Arab, al-Qamus al-Muhit, and Taj al-Arus, with poetic citations.</p>
+                        <p data-lang-fr>Touchez n'importe quel mot du Moushaf pour voir sa racine trilitère, ses dérivés dans le Coran et ses définitions dans six grands dictionnaires classiques (Lisan al-Arab, Al-Qamus al-Muhit, Maqayis al-Lugha…).</p>
                     </article>
 
                     <!-- 4. Repeat After the Teacher -->
@@ -2162,9 +2240,11 @@
                         <h3>
                             <span data-lang-ar>كرّر خلف المعلِّم</span>
                             <span data-lang-en>Repeat After the Teacher</span>
+                            <span data-lang-fr>Répéter après le Maître</span>
                         </h3>
                         <p data-lang-ar>يقرأ الشيخ محمود خليل الحصري المقطع من المصحف المعلِّم ثم يترك لك وقتًا لتكرّره على طريقة الكتاتيب، مع اختيار عدد مرات التكرار ومدة الوقفة وسرعة القراءة والإيقاف المؤقت. لا تسجيل ولا استخدام للميكروفون.</p>
                         <p data-lang-en>Sheikh Mahmoud Khalil Al-Husari recites a phrase from his teaching mushaf, then leaves you time to recite it back at a kuttab pace — with customizable repeat counts, pause length, pace, and instant pause. Nothing is recorded and the microphone is never used.</p>
+                        <p data-lang-fr>Cheikh Mahmoud Khalil Al-Husari récite un passage de son Moushaf pédagogique puis vous laisse le temps de répéter à votre rythme, avec répétitions, pauses et vitesse réglables — sans jamais utiliser le micro.</p>
                     </article>
 
                     <!-- 5. Bookmarks & Prayer Lock -->
@@ -2177,9 +2257,11 @@
                         <h3>
                             <span data-lang-ar>المرجعيات وقفل الصلاة</span>
                             <span data-lang-en>Bookmarks &amp; Prayer Lock</span>
+                            <span data-lang-fr>Signets &amp; Mode Prière</span>
                         </h3>
                         <p data-lang-ar>علّم ما شئت من الصفحات بشريط بجانب اسم السورة، وأضف لكل منها ملاحظة، وتجدها كلها في الفهرس. وللصلاة من المصحف: اضغط مطوّلًا على القفل فلا يعمل إلا تقليب الصفحات.</p>
                         <p data-lang-en>Bookmark as many pages as you like with the ribbon beside the surah name, attach notes to each, and reach them all from the index. To pray from the mushaf, press and hold the lock so only page turns respond.</p>
+                        <p data-lang-fr>Ajoutez autant de signets et de notes que souhaité, tous accessibles depuis l'index. Pour prier avec le Moushaf, maintenez le verrou appuyé afin que seul le changement de page reste actif.</p>
                     </article>
 
                     <!-- 6. Planner -->
@@ -2194,9 +2276,11 @@
                         <h3>
                             <span data-lang-ar>المخطّط</span>
                             <span data-lang-en>Planner</span>
+                            <span data-lang-fr>Planificateur</span>
                         </h3>
                         <p data-lang-ar>أنشئ خطة تلاوة أو حفظ أو مراجعة، اختر نطاقها بالأجزاء أو الأحزاب أو الأرباع أو السور، ويوزّعها ترتيلا على الأسابيع. وما يفوتك في أسبوعه يُعاد توزيعه تلقائيًا. شغّل أكثر من خطة معًا وانقل المهام بين الأسابيع بالسحب والإفلات.</p>
                         <p data-lang-en>Create a reading, memorization, or review plan scoped by juz, hizb, quarter, or surah, and Tarteela spreads it across the weeks. Missed tasks reschedule automatically. Run multiple plans side by side and drag tasks between weeks.</p>
+                        <p data-lang-fr>Créez un plan de lecture, mémorisation ou révision par juz, hizb, quart ou sourate. Les séances manquées sont replanifiées automatiquement, et vous pouvez mener plusieurs plans en parallèle.</p>
                     </article>
 
                     <!-- 7. Share Ayahs -->
@@ -2211,9 +2295,11 @@
                         <h3>
                             <span data-lang-ar>مشاركة الآيات</span>
                             <span data-lang-en>Share Ayahs</span>
+                            <span data-lang-fr>Partager des versets</span>
                         </h3>
                         <p data-lang-ar>شارك آية أو عدة آيات صورةً بخط المصحف داخل إطار مزخرف، أو مقطع فيديو بصوت القارئ، أو نصًّا منسّقًا بضغطة واحدة.</p>
                         <p data-lang-en>Share one ayah or several as an image rendered in the mushaf's own script inside an illuminated frame, as a video with the reciter's voice, or as clean text.</p>
+                        <p data-lang-fr>Partagez un ou plusieurs versets en image calligraphiée dans un cadre enluminé, en vidéo accompagnée de la voix du récitateur, ou en texte soigné en un clic.</p>
                     </article>
 
                     <!-- 8. Large Text & Facing Pages -->
@@ -2227,9 +2313,11 @@
                         <h3>
                             <span data-lang-ar>خط كبير وصفحتان متقابلتان</span>
                             <span data-lang-en>Large Text &amp; Facing Pages</span>
+                            <span data-lang-fr>Grands caractères &amp; Double page</span>
                         </h3>
                         <p data-lang-ar>أدِر الهاتف بالعرض فتملأ الصفحة عرض الشاشة بضعة أسطر في كل مرة، وكل كلمة باقية في سطرها من المصحف، مريح لكبار السن وضعاف النظر. وتعرض الأجهزة اللوحية صفحتين متقابلتين كالمصحف المفتوح.</p>
                         <p data-lang-en>Turn your phone sideways and the page fills the screen width a few lines at a time — with every word preserved on its exact mushaf line, gentle on tired eyes. iPads and tablets display a facing-page spread like an open mushaf.</p>
+                        <p data-lang-fr>Tournez votre téléphone à l'horizontale pour agrandir les lignes tout en conservant l'alignement exact du Moushaf. Sur iPad et tablettes, profitez d'un affichage en double page comme un vrai livre ouvert.</p>
                     </article>
 
                     <!-- 9. Multilingual -->
@@ -2242,11 +2330,13 @@
                             </svg>
                         </div>
                         <h3>
-                            <span data-lang-ar>العربية والإنجليزية والإندونيسية</span>
-                            <span data-lang-en>Arabic, English &amp; Indonesian</span>
+                            <span data-lang-ar>متعدّد اللغات</span>
+                            <span data-lang-en>Multilingual Interface</span>
+                            <span data-lang-fr>Interface multilingue</span>
                         </h3>
-                        <p data-lang-ar>الواجهة كلها، بأسماء السور والفهارس والقوائم، متوفّرة بالعربية والإنجليزية (والإندونيسية على أندرويد). وفي الواجهة الإنجليزية تظهر ترجمة معنى الآية مع معاني الكلمة.</p>
-                        <p data-lang-en>The entire interface — surah names, indexes, and menus — is available in Arabic and English (and Indonesian on Android). In English, each ayah's translation appears alongside the word meanings.</p>
+                        <p data-lang-ar>الواجهة كلها، بأسماء السور والفهارس والقوائم، متوفّرة بالعربية والإنجليزية (والإندونيسية على أندرويد)، والموقع بالفرنسية أيضاً، مع ترجمة معنى الآية ومعاني الكلمات.</p>
+                        <p data-lang-en>The entire interface — surah names, indexes, and menus — is available in Arabic, English (Indonesian on Android), and French on the web, with ayah translations alongside word meanings.</p>
+                        <p data-lang-fr>L'interface complète — noms de sourates, index et menus — est disponible en arabe, anglais (indonésien sur Android) et français sur le web, avec traduction des versets et sens des mots.</p>
                     </article>
                 </div>
             </div>
@@ -2259,12 +2349,16 @@
                     <h2 class="plaque__title">
                         <span data-lang-ar>مصحف المدينة النبوية — طبعة ١٤٤١هـ</span>
                         <span data-lang-en>Madinah Mushaf — 1441H Edition</span>
+                        <span data-lang-fr>Moushaf de Médine — Édition 1441H</span>
                     </h2>
                     <p data-lang-ar>
                         يعرض ترتيلا النصّ والتخطيط وفق التنضيد القانوني الحديث الصادر عن مجمع الملك فهد لطباعة المصحف الشريف بالمدينة النبوية، مع المحافظة الكاملة على مواضع السطور والمسافات وعلامات الوقف وأرقام الآيات تمامًا كالمصحف المطبوع.
                     </p>
                     <p data-lang-en>
                         Tarteela renders the text and page layout using the modern canonical typesetting published by the King Fahd Glorious Qur'an Printing Complex in Madinah, faithfully preserving every line break, spacing rule, waqf mark, and ayah numeral of the printed mushaf.
+                    </p>
+                    <p data-lang-fr>
+                        Tarteela restitue fidèlement le texte et la mise en page officielle du Complexe du Roi Fahd pour l'impression du Saint Coran à Médine, en préservant chaque fin de ligne, espacement, signe de pause (waqf) et numéro de verset du Moushaf imprimé.
                     </p>
                 </div>
             </div>
@@ -2279,10 +2373,12 @@
                             <span class="eyebrow">
                                 <span data-lang-ar>الخصوصية أساس التصميم</span>
                                 <span data-lang-en>Private by Design</span>
+                                <span data-lang-fr>Respect total de la vie privée</span>
                             </span>
                             <h3>
                                 <span data-lang-ar>قراءتك وحفظك بينك وبين جهازك فقط</span>
                                 <span data-lang-en>Your reading and memorization stay solely on your device</span>
+                                <span data-lang-fr>Votre lecture et votre mémorisation restent sur votre appareil</span>
                             </h3>
                             <p data-lang-ar>
                                 لا يتطلب ترتيلا إنشاء حساب ولا يجمع أي بيانات شخصية ولا يتضمّن أي أدوات تتبّع أو إعلانات، ولا يستخدم الميكروفون إطلاقًا. جميع خططك ومرجعياتك وملاحظاتك محفوظة محليًا على جهازك، مع إمكانية القراءة والاستماع دون اتصال بالإنترنت.
@@ -2290,24 +2386,31 @@
                             <p data-lang-en>
                                 Tarteela requires no account, collects zero personal data, includes no analytics or advertising SDKs, and never touches your microphone. Every bookmark, note, and plan stays locally on your device, ready offline whenever you open it.
                             </p>
+                            <p data-lang-fr>
+                                Tarteela ne demande aucun compte, ne collecte aucune donnée personnelle, n'intègre aucun traceur ni publicité et n'accède jamais au microphone. Vos signets, notes et plans restent localement sur votre appareil, accessibles hors ligne.
+                            </p>
                             <div class="privacy-pills">
                                 <span class="privacy-pill">
                                     <span data-lang-ar>لا تتبّع</span>
                                     <span data-lang-en>No Tracking</span>
+                                    <span data-lang-fr>Aucun suivi</span>
                                 </span>
                                 <span class="privacy-pill">
                                     <span data-lang-ar>لا ميكروفون</span>
                                     <span data-lang-en>No Microphone</span>
+                                    <span data-lang-fr>Sans micro</span>
                                 </span>
                                 <span class="privacy-pill">
                                     <span data-lang-ar>يعمل بلا إنترنت</span>
                                     <span data-lang-en>Offline-First</span>
+                                    <span data-lang-fr>Hors ligne</span>
                                 </span>
                             </div>
                         </div>
                         <a class="text-link" href="/privacy-policy.html">
                             <span data-lang-ar>اقرأ سياسة الخصوصية الكاملة ←</span>
                             <span data-lang-en>Read the full Privacy Policy →</span>
+                            <span data-lang-fr>Lire la politique de confidentialité →</span>
                         </a>
                     </div>
 
@@ -2316,9 +2419,11 @@
                             <h3>
                                 <span data-lang-ar>ابدأ مع ترتيلا اليوم</span>
                                 <span data-lang-en>Get Tarteela Today</span>
+                                <span data-lang-fr>Téléchargez Tarteela dès aujourd'hui</span>
                             </h3>
                             <p data-lang-ar>متاح مجانًا على أجهزة iPhone و iPad و Android، أو ابدأ القراءة مباشرة عبر الويب.</p>
                             <p data-lang-en>Free on iPhone, iPad, and Android — or open the web mushaf right now in your browser.</p>
+                            <p data-lang-fr>Gratuit sur iPhone, iPad et Android — ou ouvrez le Moushaf Web directement dans votre navigateur.</p>
                         </div>
 
                         <div class="download-card__btns">
@@ -2330,6 +2435,7 @@
                                     <span class="store-btn__label">
                                         <span data-lang-ar>حمّل للآيفون والآيباد</span>
                                         <span data-lang-en>Download on the</span>
+                                        <span data-lang-fr>Télécharger sur l'</span>
                                     </span>
                                     <span class="store-btn__store">App Store</span>
                                 </span>
@@ -2343,6 +2449,7 @@
                                     <span class="store-btn__label">
                                         <span data-lang-ar>حمّل لأندرويد</span>
                                         <span data-lang-en>Get it on</span>
+                                        <span data-lang-fr>Disponible sur</span>
                                     </span>
                                     <span class="store-btn__store">Google Play</span>
                                 </span>
@@ -2362,45 +2469,60 @@
                     <img class="brand__icon" src="/assets/icon.png" alt="ترتيلا" width="38" height="38">
                     <span data-lang-ar>ترتيلا</span>
                     <span data-lang-en>Tarteela</span>
+                    <span data-lang-fr>Tarteela</span>
                 </a>
                 <p data-lang-ar>رفيقك اليومي لقراءة وحفظ ومراجعة القرآن الكريم بمصحف المدينة النبوية ١٤٤١هـ. مجاني بالكامل وبلا إعلانات.</p>
                 <p data-lang-en>Your focused daily companion for reading, memorizing, and revising the Quran with the Madinah Mushaf (1441H). Completely free and ad-free.</p>
+                <p data-lang-fr>Votre compagnon quotidien pour lire, mémoriser et réviser le Noble Coran avec le Moushaf de Médine (1441H). Entièrement gratuit et sans publicité.</p>
             </div>
 
             <div class="footer-col">
                 <h4>
                     <span data-lang-ar>القارئ والأدوات</span>
                     <span data-lang-en>Web Companion</span>
+                    <span data-lang-fr>Outils en ligne</span>
                 </h4>
                 <ul>
                     <li>
                         <a href="/read/">
                             <span data-lang-ar>اقرأ المصحف الشريف</span>
                             <span data-lang-en>Read the Mushaf</span>
+                            <span data-lang-fr>Lire le Moushaf</span>
                         </a>
                     </li>
                     <li>
                         <a href="/read/dict/">
                             <span data-lang-ar>المعجم العربي القرآني</span>
                             <span data-lang-en>Arabic Lexicon</span>
+                            <span data-lang-fr>Lexique arabe</span>
                         </a>
                     </li>
                     <li>
                         <a href="/read/names/">
                             <span data-lang-ar>أسماء الله الحسنى</span>
                             <span data-lang-en>99 Names of Allah</span>
+                            <span data-lang-fr>Les 99 Noms d'Allah</span>
                         </a>
                     </li>
                     <li>
                         <a href="/prayer-times/">
                             <span data-lang-ar>مواقيت الصلاة</span>
                             <span data-lang-en>Prayer Times</span>
+                            <span data-lang-fr>Horaires de prière</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/qibla/">
+                            <span data-lang-ar>اتجاه القبلة</span>
+                            <span data-lang-en>Qibla Direction</span>
+                            <span data-lang-fr>Direction de la Qibla</span>
                         </a>
                     </li>
                     <li>
                         <a href="/calendar/">
                             <span data-lang-ar>التقويم الهجري والميلادي</span>
                             <span data-lang-en>Hijri &amp; Gregorian Calendar</span>
+                            <span data-lang-fr>Calendrier hégirien &amp; grégorien</span>
                         </a>
                     </li>
                 </ul>
@@ -2410,30 +2532,35 @@
                 <h4>
                     <span data-lang-ar>روابط ومعلومات</span>
                     <span data-lang-en>Links &amp; Support</span>
+                    <span data-lang-fr>Liens &amp; Assistance</span>
                 </h4>
                 <ul>
                     <li>
                         <a href="https://apps.apple.com/app/id6765689039" target="_blank" rel="noopener noreferrer">
                             <span data-lang-ar>تطبيق الآيفون والآيباد (App Store)</span>
                             <span data-lang-en>iOS &amp; iPadOS (App Store)</span>
+                            <span data-lang-fr>iOS &amp; iPadOS (App Store)</span>
                         </a>
                     </li>
                     <li>
                         <a href="https://play.google.com/store/apps/details?id=com.tarteela.app" target="_blank" rel="noopener noreferrer">
                             <span data-lang-ar>تطبيق أندرويد (Google Play)</span>
                             <span data-lang-en>Android (Google Play)</span>
+                            <span data-lang-fr>Android (Google Play)</span>
                         </a>
                     </li>
                     <li>
                         <a href="/privacy-policy.html">
                             <span data-lang-ar>سياسة الخصوصية</span>
                             <span data-lang-en>Privacy Policy</span>
+                            <span data-lang-fr>Politique de confidentialité</span>
                         </a>
                     </li>
                     <li>
                         <a href="mailto:fayez@fayezam.com">
                             <span data-lang-ar>تواصل معنا</span>
                             <span data-lang-en>Contact Us</span>
+                            <span data-lang-fr>Nous contacter</span>
                         </a>
                     </li>
                 </ul>
@@ -2444,10 +2571,12 @@
             <span>
                 <span data-lang-ar>© ٢٠٢٦ ترتيلا — فايز المالكي. جميع الحقوق محفوظة.</span>
                 <span data-lang-en>© 2026 Tarteela — Fayez Almalki. All rights reserved.</span>
+                <span data-lang-fr>© 2026 Tarteela — Fayez Almalki. Tous droits réservés.</span>
             </span>
             <span>
                 <span data-lang-ar>تطبيقات أخرى على </span>
                 <span data-lang-en>More apps at </span>
+                <span data-lang-fr>Autres applications sur </span>
                 <a href="https://fayezam.com" target="_blank" rel="noopener noreferrer">fayezam.com</a>
             </span>
         </div>
@@ -2457,43 +2586,53 @@
     <script src="/assets/js/suncalc.js"></script>
     <script src="/assets/js/islamic-core.js"></script>
     <script>
-        function renderHeroCalendar() {
+        var homeLang = 'ar';
+        function renderHeroCalendar(langArg) {
             var T = window.TarteelaIslamic;
             if (!T) return;
-            var isAr = !document.body.classList.contains('en');
+            var lang = T.normLang(langArg || homeLang);
+            homeLang = lang;
+            var isAr = (lang === 'ar');
+            function L(ar, en, fr) { return T.pick(lang, ar, en, fr); }
+
             var prefs = T.loadPrefs();
             var city = prefs.city;
             var td = T.getCityToday(city.tz);
             var h = T.gregorianToHijri(td.y, td.m, td.d, prefs.hijriAdj);
             var wd = T.getWeekday(td.y, td.m, td.d);
+            var hMonths = T.getHijriMonths(lang);
 
-            document.getElementById('hcal-wd').textContent = isAr ? T.WEEKDAYS_AR[wd] : T.WEEKDAYS_EN[wd];
-            document.getElementById('hcal-city').textContent = isAr ? city.ar : city.en;
+            document.getElementById('hcal-wd').textContent = T.getWeekdays(lang, false)[wd];
+            document.getElementById('hcal-city').textContent = T.getCityName(city, lang);
             document.getElementById('hcal-day').textContent = T.fmtNum(h.hd, isAr);
-            document.getElementById('hcal-hijri').textContent = isAr
-                ? T.HIJRI_MONTHS_AR[h.hm - 1] + ' ' + T.toArDigits(h.hy) + ' هـ'
-                : T.HIJRI_MONTHS_EN[h.hm - 1] + ' ' + h.hy + ' AH';
-            document.getElementById('hcal-greg').textContent = T.formatGregorianDate(td.y, td.m, td.d, isAr);
+            document.getElementById('hcal-hijri').textContent = L(
+                hMonths[h.hm - 1] + ' ' + T.toArDigits(h.hy) + ' هـ',
+                hMonths[h.hm - 1] + ' ' + h.hy + ' AH',
+                hMonths[h.hm - 1] + ' ' + h.hy + ' H'
+            );
+            document.getElementById('hcal-greg').textContent = T.formatGregorianDate(td.y, td.m, td.d, lang);
 
             // Today's Moon Phase SVG inside framed badge (gold = lit, black = hidden)
             var mt = T.getMoonTimesInCity(city, td.y, td.m, td.d);
             var illumPct = Math.round(mt.fraction * 100);
             document.getElementById('hcal-moon-svg').innerHTML = T.moonPhaseSvg(mt.phase, 28);
-            document.getElementById('hcal-moon-lbl').textContent = isAr ? mt.phaseLabelAr : mt.phaseLabelEn;
-            document.getElementById('hcal-moon-pct').textContent = isAr
-                ? 'إضاءة ' + T.toArDigits(illumPct) + '٪'
-                : illumPct + '% lit';
+            document.getElementById('hcal-moon-lbl').textContent = T.moonPhaseLabel(mt, lang);
+            document.getElementById('hcal-moon-pct').textContent = L(
+                'إضاءة ' + T.toArDigits(illumPct) + '٪',
+                illumPct + '% lit',
+                illumPct + ' % éclairée'
+            );
 
             // All 6 Prayers Today (3x2 grid with next prayer highlighted)
             var now = Date.now();
             var pt = T.computePrayerTimes(city, td.y, td.m, td.d, prefs.method, prefs.madhab);
             var pOrder = [
-                ['fajr', 'الفجر', 'Fajr'],
-                ['sunrise', 'الشروق', 'Sunrise'],
-                ['dhuhr', 'الظهر', 'Dhuhr'],
-                ['asr', 'العصر', 'Asr'],
-                ['maghrib', 'المغرب', 'Maghrib'],
-                ['isha', 'العشاء', 'Isha']
+                ['fajr', 'الفجر', 'Fajr', 'Fajr'],
+                ['sunrise', 'الشروق', 'Sunrise', 'Chourouq'],
+                ['dhuhr', 'الظهر', 'Dhuhr', 'Dhouhr'],
+                ['asr', 'العصر', 'Asr', 'Asr'],
+                ['maghrib', 'المغرب', 'Maghrib', 'Maghrib'],
+                ['isha', 'العشاء', 'Isha', 'Icha']
             ];
             var nextKey = null;
             for (var i = 0; i < pOrder.length; i++) {
@@ -2503,52 +2642,54 @@
             document.getElementById('hcal-prayers').innerHTML = pOrder.map(function (p) {
                 var isNext = (p[0] === nextKey);
                 return '<a class="hero-cal__p' + (isNext ? ' is-next' : '') + '" href="/prayer-times/">'
-                    + '<span class="hero-cal__p-name">' + (isAr ? p[1] : p[2]) + '</span>'
-                    + '<span class="hero-cal__p-time">' + T.formatTime(pt[p[0]], city.tz, isAr, prefs.use24) + '</span>'
+                    + '<span class="hero-cal__p-name">' + L(p[1], p[2], p[3]) + '</span>'
+                    + '<span class="hero-cal__p-time">' + T.formatTime(pt[p[0]], city.tz, lang, prefs.use24) + '</span>'
                     + '</a>';
             }).join('');
 
             // Calculation Method caption (Umm Al-Qura or user's selected method/madhab)
-            var methodName = T.getMethodLabel(pt.methodKey, isAr);
-            var madhabSuffix = prefs.madhab === 'hanafi' ? (isAr ? ' · الحنفي' : ' · Hanafi') : '';
+            var methodName = T.getMethodLabel(pt.methodKey, lang);
+            var madhabSuffix = prefs.madhab === 'hanafi' ? L(' · الحنفي', ' · Hanafi', ' · Hanafite') : '';
             document.getElementById('hcal-method').innerHTML =
-                (isAr ? 'المواقيت حسب: ' : 'Method: ') + '<strong>' + methodName + madhabSuffix + '</strong>';
+                L('المواقيت حسب: ', 'Method: ', 'Méthode : ') + '<strong>' + methodName + madhabSuffix + '</strong>';
 
             // Next New Moon Conjunction Full Details + Chronological Visual Timeline
             var nm = T.getNextNewMoonReport(city, prefs.hijriAdj, prefs.method, prefs.madhab);
-            var nmMon = isAr ? T.HIJRI_MONTHS_AR[nm.targetHm - 1] : T.HIJRI_MONTHS_EN[nm.targetHm - 1];
+            var nmMon = hMonths[nm.targetHm - 1];
             var bWd = T.getWeekday(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d);
-            document.getElementById('hcal-birth-title').textContent = isAr
-                ? 'ولادة هلال ' + nmMon + ' ' + T.toArDigits(nm.targetHy) + ' هـ'
-                : nmMon + ' ' + nm.targetHy + ' AH New Moon';
+            document.getElementById('hcal-birth-title').textContent = L(
+                'ولادة هلال ' + nmMon + ' ' + T.toArDigits(nm.targetHy) + ' هـ',
+                nmMon + ' ' + nm.targetHy + ' AH New Moon',
+                'Nouvelle lune · ' + nmMon + ' ' + nm.targetHy + ' H'
+            );
             document.getElementById('hcal-birth-dates').textContent =
-                (isAr ? T.WEEKDAYS_AR[bWd] + ' ' : T.WEEKDAYS_EN_SHORT[bWd] + ', ')
-                + T.formatHijriDate(nm.birthHijri, isAr)
-                + ' (' + T.formatGregorianDate(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d, isAr) + ')';
+                (isAr ? T.WEEKDAYS_AR[bWd] + ' ' : T.getWeekdays(lang, true)[bWd] + ', ')
+                + T.formatHijriDate(nm.birthHijri, lang)
+                + ' (' + T.formatGregorianDate(nm.birthLocal.y, nm.birthLocal.m, nm.birthLocal.d, lang) + ')';
             document.getElementById('hcal-birth-time').textContent =
-                (isAr ? 'الولادة ' : 'Birth ') + T.formatTime(nm.birthDate, city.tz, isAr, prefs.use24);
+                L('الولادة ', 'Birth ', 'Naiss. ') + T.formatTime(nm.birthDate, city.tz, lang, prefs.use24);
 
             // Build chronologically ordered 3-point visual timeline (Birth / Sunset / Moonset)
             var events = [
                 {
                     kind: 'birth',
                     t: nm.birthDate ? nm.birthDate.getTime() : 0,
-                    lbl: isAr ? 'ولادة القمر' : 'Moon Birth',
-                    val: T.formatTime(nm.birthDate, city.tz, isAr, prefs.use24),
+                    lbl: L('ولادة القمر', 'Moon Birth', 'Nouvelle lune'),
+                    val: T.formatTime(nm.birthDate, city.tz, lang, prefs.use24),
                     icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>'
                 },
                 {
                     kind: 'sun',
                     t: nm.sunset ? nm.sunset.getTime() : 0,
-                    lbl: isAr ? 'غروب الشمس' : 'Sunset',
-                    val: T.formatTime(nm.sunset, city.tz, isAr, prefs.use24),
+                    lbl: L('غروب الشمس', 'Sunset', 'Coucher soleil'),
+                    val: T.formatTime(nm.sunset, city.tz, lang, prefs.use24),
                     icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v4m-7 7h14M8 16a4 4 0 0 1 8 0"/></svg>'
                 },
                 {
                     kind: 'moon',
                     t: nm.moonset ? nm.moonset.getTime() : 0,
-                    lbl: isAr ? 'غروب القمر' : 'Moonset',
-                    val: T.formatTime(nm.moonset, city.tz, isAr, prefs.use24),
+                    lbl: L('غروب القمر', 'Moonset', 'Coucher lune'),
+                    val: T.formatTime(nm.moonset, city.tz, lang, prefs.use24),
                     icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'
                 }
             ].sort(function (a, b) { return a.t - b.t; });
@@ -2561,7 +2702,7 @@
                     + '</div>';
             }).join('');
 
-            document.getElementById('hcal-birth-note').textContent = T.formatCrescentHorizonNote(nm, isAr);
+            document.getElementById('hcal-birth-note').textContent = T.formatCrescentHorizonNote(nm, lang);
         }
 
         (function bindHeroGps() {
@@ -2569,7 +2710,6 @@
             if (!btn) return;
             btn.addEventListener('click', function () {
                 var T = window.TarteelaIslamic;
-                var isAr = !document.body.classList.contains('en');
                 if (!navigator.geolocation || !T) return;
                 btn.disabled = true;
                 navigator.geolocation.getCurrentPosition(function (pos) {
@@ -2577,42 +2717,25 @@
                     var prefs = T.loadPrefs();
                     prefs.city = T.buildGeoCity(pos.coords.latitude, pos.coords.longitude);
                     T.savePrefs(prefs);
-                    renderHeroCalendar();
+                    renderHeroCalendar(homeLang);
                 }, function () {
                     btn.disabled = false;
-                    alert(isAr ? 'تعذّر تحديد الموقع بالـ GPS. يمكنك اختيار مدينتك من صفحة المواقيت.' : 'Could not access GPS location. You can pick your city on the Prayer Times page.');
+                    alert(T.pick(
+                        homeLang,
+                        'تعذّر تحديد الموقع بالـ GPS. يمكنك اختيار مدينتك من صفحة المواقيت.',
+                        'Could not access GPS location. You can pick your city on the Prayer Times page.',
+                        'Impossible d\'accéder au GPS. Vous pouvez choisir votre ville sur la page Horaires de prière.'
+                    ));
                 }, { enableHighAccuracy: true, timeout: 10000 });
             });
         })();
 
-        function applyLang(lang) {
-            var isEn = lang === 'en';
-            document.body.classList.toggle('en', isEn);
-            document.documentElement.setAttribute('lang', isEn ? 'en' : 'ar');
-            document.documentElement.setAttribute('dir', isEn ? 'ltr' : 'rtl');
-            renderHeroCalendar();
-        }
-
-        function toggleLang() {
-            var next = document.body.classList.contains('en') ? 'ar' : 'en';
-            applyLang(next);
-            try { localStorage.setItem('tarteela_lang', next); } catch (e) {}
-        }
-
-        (function initLang() {
-            try {
-                var q = new URLSearchParams(window.location.search).get('lang');
-                if (q === 'en' || q === 'ar') {
-                    applyLang(q);
-                    localStorage.setItem('tarteela_lang', q);
-                    return;
-                }
-                if (localStorage.getItem('tarteela_lang') === 'en') {
-                    applyLang('en');
-                    return;
-                }
-            } catch (e) {}
-            renderHeroCalendar();
+        (function initHomeLang() {
+            var T = window.TarteelaIslamic;
+            if (!T) { renderHeroCalendar('ar'); return; }
+            T.initLang(function (ar, lg) {
+                renderHeroCalendar(lg || (ar ? 'ar' : 'en'));
+            });
         })();
     </script>
     <script src="/assets/js/mobile-nav.js"></script>

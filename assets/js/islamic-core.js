@@ -7,10 +7,10 @@
 
   var CITIES = [
     // Saudi Arabia (Makkah default #1)
-    { id: "makkah", ar: "مكة المكرمة", en: "Makkah", cAr: "السعودية", cEn: "Saudi Arabia", lat: 21.4225, lng: 39.8262, tz: "Asia/Riyadh", method: "UmmAlQura" },
-    { id: "madinah", ar: "المدينة المنورة", en: "Madinah", cAr: "السعودية", cEn: "Saudi Arabia", lat: 24.4672, lng: 39.6111, tz: "Asia/Riyadh", method: "UmmAlQura" },
-    { id: "riyadh", ar: "الرياض", en: "Riyadh", cAr: "السعودية", cEn: "Saudi Arabia", lat: 24.7136, lng: 46.6753, tz: "Asia/Riyadh", method: "UmmAlQura" },
-    { id: "jeddah", ar: "جدة", en: "Jeddah", cAr: "السعودية", cEn: "Saudi Arabia", lat: 21.4858, lng: 39.1925, tz: "Asia/Riyadh", method: "UmmAlQura" },
+    { id: "makkah", ar: "مكة المكرمة", en: "Makkah", fr: "La Mecque", cAr: "السعودية", cEn: "Saudi Arabia", cFr: "Arabie saoudite", lat: 21.4225, lng: 39.8262, tz: "Asia/Riyadh", method: "UmmAlQura" },
+    { id: "madinah", ar: "المدينة المنورة", en: "Madinah", fr: "Médine", cAr: "السعودية", cEn: "Saudi Arabia", cFr: "Arabie saoudite", lat: 24.4672, lng: 39.6111, tz: "Asia/Riyadh", method: "UmmAlQura" },
+    { id: "riyadh", ar: "الرياض", en: "Riyadh", fr: "Riyad", cAr: "السعودية", cEn: "Saudi Arabia", cFr: "Arabie saoudite", lat: 24.7136, lng: 46.6753, tz: "Asia/Riyadh", method: "UmmAlQura" },
+    { id: "jeddah", ar: "جدة", en: "Jeddah", fr: "Djeddah", cAr: "السعودية", cEn: "Saudi Arabia", cFr: "Arabie saoudite", lat: 21.4858, lng: 39.1925, tz: "Asia/Riyadh", method: "UmmAlQura" },
     { id: "dammam", ar: "الدمام", en: "Dammam", cAr: "السعودية", cEn: "Saudi Arabia", lat: 26.4207, lng: 50.0888, tz: "Asia/Riyadh", method: "UmmAlQura" },
     { id: "khobar", ar: "الخبر", en: "Al Khobar", cAr: "السعودية", cEn: "Saudi Arabia", lat: 26.2172, lng: 50.1971, tz: "Asia/Riyadh", method: "UmmAlQura" },
     { id: "dhahran", ar: "الظهران", en: "Dhahran", cAr: "السعودية", cEn: "Saudi Arabia", lat: 26.2361, lng: 50.0393, tz: "Asia/Riyadh", method: "UmmAlQura" },
@@ -36,17 +36,17 @@
     { id: "qatif", ar: "القطيف", en: "Qatif", cAr: "السعودية", cEn: "Saudi Arabia", lat: 26.5196, lng: 50.0115, tz: "Asia/Riyadh", method: "UmmAlQura" },
 
     // GCC
-    { id: "dubai", ar: "دبي", en: "Dubai", cAr: "الإمارات", cEn: "UAE", lat: 25.2048, lng: 55.2708, tz: "Asia/Dubai", method: "Dubai" },
+    { id: "dubai", ar: "دبي", en: "Dubai", fr: "Dubaï", cAr: "الإمارات", cEn: "UAE", lat: 25.2048, lng: 55.2708, tz: "Asia/Dubai", method: "Dubai" },
     { id: "abudhabi", ar: "أبوظبي", en: "Abu Dhabi", cAr: "الإمارات", cEn: "UAE", lat: 24.4539, lng: 54.3773, tz: "Asia/Dubai", method: "Dubai" },
     { id: "sharjah", ar: "الشارقة", en: "Sharjah", cAr: "الإمارات", cEn: "UAE", lat: 25.3463, lng: 55.4209, tz: "Asia/Dubai", method: "Dubai" },
-    { id: "kuwait", ar: "الكويت", en: "Kuwait City", cAr: "الكويت", cEn: "Kuwait", lat: 29.3759, lng: 47.9774, tz: "Asia/Kuwait", method: "Kuwait" },
+    { id: "kuwait", ar: "الكويت", en: "Kuwait City", fr: "Koweït", cAr: "الكويت", cEn: "Kuwait", lat: 29.3759, lng: 47.9774, tz: "Asia/Kuwait", method: "Kuwait" },
     { id: "doha", ar: "الدوحة", en: "Doha", cAr: "قطر", cEn: "Qatar", lat: 25.2854, lng: 51.531, tz: "Asia/Qatar", method: "Qatar" },
     { id: "manama", ar: "المنامة", en: "Manama", cAr: "البحرين", cEn: "Bahrain", lat: 26.2285, lng: 50.586, tz: "Asia/Bahrain", method: "UmmAlQura" },
     { id: "muscat", ar: "مسقط", en: "Muscat", cAr: "عُمان", cEn: "Oman", lat: 23.588, lng: 58.3829, tz: "Asia/Muscat", method: "UmmAlQura" },
     { id: "salalah", ar: "صلالة", en: "Salalah", cAr: "عُمان", cEn: "Oman", lat: 17.0151, lng: 54.0924, tz: "Asia/Muscat", method: "UmmAlQura" },
 
     // Levant, Egypt, Iraq, Yemen, Sudan
-    { id: "cairo", ar: "القاهرة", en: "Cairo", cAr: "مصر", cEn: "Egypt", lat: 30.0444, lng: 31.2357, tz: "Africa/Cairo", method: "Egyptian" },
+    { id: "cairo", ar: "القاهرة", en: "Cairo", fr: "Le Caire", cAr: "مصر", cEn: "Egypt", lat: 30.0444, lng: 31.2357, tz: "Africa/Cairo", method: "Egyptian" },
     { id: "alexandria", ar: "الإسكندرية", en: "Alexandria", cAr: "مصر", cEn: "Egypt", lat: 31.2001, lng: 29.9187, tz: "Africa/Cairo", method: "Egyptian" },
     { id: "giza", ar: "الجيزة", en: "Giza", cAr: "مصر", cEn: "Egypt", lat: 30.0131, lng: 31.2089, tz: "Africa/Cairo", method: "Egyptian" },
     { id: "mansoura", ar: "المنصورة", en: "Mansoura", cAr: "مصر", cEn: "Egypt", lat: 31.0409, lng: 31.3785, tz: "Africa/Cairo", method: "Egyptian" },
@@ -65,15 +65,16 @@
     { id: "aden", ar: "عدن", en: "Aden", cAr: "اليمن", cEn: "Yemen", lat: 12.7855, lng: 45.0187, tz: "Asia/Aden", method: "UmmAlQura" },
     { id: "khartoum", ar: "الخرطوم", en: "Khartoum", cAr: "السودان", cEn: "Sudan", lat: 15.5007, lng: 32.5599, tz: "Africa/Khartoum", method: "Egyptian" },
 
-    // North Africa
-    { id: "casablanca", ar: "الدار البيضاء", en: "Casablanca", cAr: "المغرب", cEn: "Morocco", lat: 33.5731, lng: -7.5898, tz: "Africa/Casablanca", method: "MuslimWorldLeague" },
-    { id: "rabat", ar: "الرباط", en: "Rabat", cAr: "المغرب", cEn: "Morocco", lat: 34.0209, lng: -6.8416, tz: "Africa/Casablanca", method: "MuslimWorldLeague" },
-    { id: "marrakesh", ar: "مراكش", en: "Marrakesh", cAr: "المغرب", cEn: "Morocco", lat: 31.6295, lng: -7.9811, tz: "Africa/Casablanca", method: "MuslimWorldLeague" },
-    { id: "algiers", ar: "الجزائر", en: "Algiers", cAr: "الجزائر", cEn: "Algeria", lat: 36.7538, lng: 3.0588, tz: "Africa/Algiers", method: "MuslimWorldLeague" },
-    { id: "oran", ar: "وهران", en: "Oran", cAr: "الجزائر", cEn: "Algeria", lat: 35.6969, lng: -0.6331, tz: "Africa/Algiers", method: "MuslimWorldLeague" },
-    { id: "tunis", ar: "تونس", en: "Tunis", cAr: "تونس", cEn: "Tunisia", lat: 36.8065, lng: 10.1815, tz: "Africa/Tunis", method: "MuslimWorldLeague" },
-    { id: "tripoli", ar: "طرابلس", en: "Tripoli", cAr: "ليبيا", cEn: "Libya", lat: 32.8872, lng: 13.1913, tz: "Africa/Tripoli", method: "Egyptian" },
-    { id: "nouakchott", ar: "نواكشوط", en: "Nouakchott", cAr: "موريتانيا", cEn: "Mauritania", lat: 18.0735, lng: -15.9582, tz: "Africa/Nouakchott", method: "MuslimWorldLeague" },
+    // North Africa & Francophone Africa
+    { id: "casablanca", ar: "الدار البيضاء", en: "Casablanca", fr: "Casablanca", cAr: "المغرب", cEn: "Morocco", cFr: "Maroc", lat: 33.5731, lng: -7.5898, tz: "Africa/Casablanca", method: "MuslimWorldLeague" },
+    { id: "rabat", ar: "الرباط", en: "Rabat", fr: "Rabat", cAr: "المغرب", cEn: "Morocco", cFr: "Maroc", lat: 34.0209, lng: -6.8416, tz: "Africa/Casablanca", method: "MuslimWorldLeague" },
+    { id: "marrakesh", ar: "مراكش", en: "Marrakesh", fr: "Marrakech", cAr: "المغرب", cEn: "Morocco", cFr: "Maroc", lat: 31.6295, lng: -7.9811, tz: "Africa/Casablanca", method: "MuslimWorldLeague" },
+    { id: "algiers", ar: "الجزائر", en: "Algiers", fr: "Alger", cAr: "الجزائر", cEn: "Algeria", cFr: "Algérie", lat: 36.7538, lng: 3.0588, tz: "Africa/Algiers", method: "MuslimWorldLeague" },
+    { id: "oran", ar: "وهران", en: "Oran", fr: "Oran", cAr: "الجزائر", cEn: "Algeria", cFr: "Algérie", lat: 35.6969, lng: -0.6331, tz: "Africa/Algiers", method: "MuslimWorldLeague" },
+    { id: "tunis", ar: "تونس", en: "Tunis", fr: "Tunis", cAr: "تونس", cEn: "Tunisia", cFr: "Tunisie", lat: 36.8065, lng: 10.1815, tz: "Africa/Tunis", method: "MuslimWorldLeague" },
+    { id: "tripoli", ar: "طرابلس", en: "Tripoli", fr: "Tripoli", cAr: "ليبيا", cEn: "Libya", cFr: "Libye", lat: 32.8872, lng: 13.1913, tz: "Africa/Tripoli", method: "Egyptian" },
+    { id: "nouakchott", ar: "نواكشوط", en: "Nouakchott", fr: "Nouakchott", cAr: "موريتانيا", cEn: "Mauritania", cFr: "Mauritanie", lat: 18.0735, lng: -15.9582, tz: "Africa/Nouakchott", method: "MuslimWorldLeague" },
+    { id: "dakar", ar: "داكار", en: "Dakar", fr: "Dakar", cAr: "السنغال", cEn: "Senegal", cFr: "Sénégal", lat: 14.7167, lng: -17.4677, tz: "Africa/Dakar", method: "MuslimWorldLeague" },
 
     // Turkey & Wider Muslim World
     { id: "istanbul", ar: "إسطنبول", en: "Istanbul", cAr: "تركيا", cEn: "Turkey", lat: 41.0082, lng: 28.9784, tz: "Europe/Istanbul", method: "Turkey" },
@@ -96,40 +97,48 @@
     { id: "capetown", ar: "كيب تاون", en: "Cape Town", cAr: "جنوب أفريقيا", cEn: "South Africa", lat: -33.9249, lng: 18.4241, tz: "Africa/Johannesburg", method: "MuslimWorldLeague" },
 
     // Europe, Americas, Australia
-    { id: "london", ar: "لندن", en: "London", cAr: "المملكة المتحدة", cEn: "United Kingdom", lat: 51.5074, lng: -0.1278, tz: "Europe/London", method: "MuslimWorldLeague" },
-    { id: "birmingham", ar: "برمنغهام", en: "Birmingham", cAr: "المملكة المتحدة", cEn: "United Kingdom", lat: 52.4862, lng: -1.8904, tz: "Europe/London", method: "MuslimWorldLeague" },
-    { id: "manchester", ar: "مانشستر", en: "Manchester", cAr: "المملكة المتحدة", cEn: "United Kingdom", lat: 53.4808, lng: -2.2426, tz: "Europe/London", method: "MuslimWorldLeague" },
-    { id: "paris", ar: "باريس", en: "Paris", cAr: "فرنسا", cEn: "France", lat: 48.8566, lng: 2.3522, tz: "Europe/Paris", method: "MuslimWorldLeague" },
-    { id: "berlin", ar: "برلين", en: "Berlin", cAr: "ألمانيا", cEn: "Germany", lat: 52.52, lng: 13.405, tz: "Europe/Berlin", method: "MuslimWorldLeague" },
-    { id: "amsterdam", ar: "أمستردام", en: "Amsterdam", cAr: "هولندا", cEn: "Netherlands", lat: 52.3676, lng: 4.9041, tz: "Europe/Amsterdam", method: "MuslimWorldLeague" },
-    { id: "madrid", ar: "مدريد", en: "Madrid", cAr: "إسبانيا", cEn: "Spain", lat: 40.4168, lng: -3.7038, tz: "Europe/Madrid", method: "MuslimWorldLeague" },
-    { id: "rome", ar: "روما", en: "Rome", cAr: "إيطاليا", cEn: "Italy", lat: 41.9028, lng: 12.4964, tz: "Europe/Rome", method: "MuslimWorldLeague" },
-    { id: "vienna", ar: "فيينا", en: "Vienna", cAr: "النمسا", cEn: "Austria", lat: 48.2082, lng: 16.3738, tz: "Europe/Vienna", method: "MuslimWorldLeague" },
-    { id: "stockholm", ar: "ستوكهولم", en: "Stockholm", cAr: "السويد", cEn: "Sweden", lat: 59.3293, lng: 18.0686, tz: "Europe/Stockholm", method: "MuslimWorldLeague" },
-    { id: "newyork", ar: "نيويورك", en: "New York", cAr: "الولايات المتحدة", cEn: "United States", lat: 40.7128, lng: -74.006, tz: "America/New_York", method: "NorthAmerica" },
-    { id: "washington", ar: "واشنطن", en: "Washington, D.C.", cAr: "الولايات المتحدة", cEn: "United States", lat: 38.9072, lng: -77.0369, tz: "America/New_York", method: "NorthAmerica" },
-    { id: "chicago", ar: "شيكاغو", en: "Chicago", cAr: "الولايات المتحدة", cEn: "United States", lat: 41.8781, lng: -87.6298, tz: "America/Chicago", method: "NorthAmerica" },
-    { id: "houston", ar: "هيوستن", en: "Houston", cAr: "الولايات المتحدة", cEn: "United States", lat: 29.7604, lng: -95.3698, tz: "America/Chicago", method: "NorthAmerica" },
-    { id: "losangeles", ar: "لوس أنجلوس", en: "Los Angeles", cAr: "الولايات المتحدة", cEn: "United States", lat: 34.0522, lng: -118.2437, tz: "America/Los_Angeles", method: "NorthAmerica" },
-    { id: "toronto", ar: "تورونتو", en: "Toronto", cAr: "كندا", cEn: "Canada", lat: 43.6532, lng: -79.3832, tz: "America/Toronto", method: "NorthAmerica" },
-    { id: "montreal", ar: "مونتريال", en: "Montreal", cAr: "كندا", cEn: "Canada", lat: 45.5017, lng: -73.5673, tz: "America/Toronto", method: "NorthAmerica" },
-    { id: "sydney", ar: "سيدني", en: "Sydney", cAr: "أستراليا", cEn: "Australia", lat: -33.8688, lng: 151.2093, tz: "Australia/Sydney", method: "MuslimWorldLeague" },
-    { id: "melbourne", ar: "ملبورن", en: "Melbourne", cAr: "أستراليا", cEn: "Australia", lat: -37.8136, lng: 144.9631, tz: "Australia/Melbourne", method: "MuslimWorldLeague" },
-    { id: "tokyo", ar: "طوكيو", en: "Tokyo", cAr: "اليابان", cEn: "Japan", lat: 35.6762, lng: 139.6503, tz: "Asia/Tokyo", method: "MuslimWorldLeague" }
+    { id: "london", ar: "لندن", en: "London", fr: "Londres", cAr: "المملكة المتحدة", cEn: "United Kingdom", cFr: "Royaume-Uni", lat: 51.5074, lng: -0.1278, tz: "Europe/London", method: "MuslimWorldLeague" },
+    { id: "birmingham", ar: "برمنغهام", en: "Birmingham", fr: "Birmingham", cAr: "المملكة المتحدة", cEn: "United Kingdom", cFr: "Royaume-Uni", lat: 52.4862, lng: -1.8904, tz: "Europe/London", method: "MuslimWorldLeague" },
+    { id: "manchester", ar: "مانشستر", en: "Manchester", fr: "Manchester", cAr: "المملكة المتحدة", cEn: "United Kingdom", cFr: "Royaume-Uni", lat: 53.4808, lng: -2.2426, tz: "Europe/London", method: "MuslimWorldLeague" },
+    { id: "paris", ar: "باريس", en: "Paris", fr: "Paris", cAr: "فرنسا", cEn: "France", cFr: "France", lat: 48.8566, lng: 2.3522, tz: "Europe/Paris", method: "UOIF" },
+    { id: "marseille", ar: "مرسيليا", en: "Marseille", fr: "Marseille", cAr: "فرنسا", cEn: "France", cFr: "France", lat: 43.2965, lng: 5.3698, tz: "Europe/Paris", method: "UOIF" },
+    { id: "lyon", ar: "ليون", en: "Lyon", fr: "Lyon", cAr: "فرنسا", cEn: "France", cFr: "France", lat: 45.764, lng: 4.8357, tz: "Europe/Paris", method: "UOIF" },
+    { id: "toulouse", ar: "تولوز", en: "Toulouse", fr: "Toulouse", cAr: "فرنسا", cEn: "France", cFr: "France", lat: 43.6047, lng: 1.4442, tz: "Europe/Paris", method: "UOIF" },
+    { id: "lille", ar: "ليل", en: "Lille", fr: "Lille", cAr: "فرنسا", cEn: "France", cFr: "France", lat: 50.6292, lng: 3.0573, tz: "Europe/Paris", method: "UOIF" },
+    { id: "strasbourg", ar: "ستراسبورغ", en: "Strasbourg", fr: "Strasbourg", cAr: "فرنسا", cEn: "France", cFr: "France", lat: 48.5734, lng: 7.7521, tz: "Europe/Paris", method: "UOIF" },
+    { id: "brussels", ar: "بروكسل", en: "Brussels", fr: "Bruxelles", cAr: "بلجيكا", cEn: "Belgium", cFr: "Belgique", lat: 50.8503, lng: 4.3517, tz: "Europe/Brussels", method: "UOIF" },
+    { id: "geneva", ar: "جنيف", en: "Geneva", fr: "Genève", cAr: "سويسرا", cEn: "Switzerland", cFr: "Suisse", lat: 46.2044, lng: 6.1432, tz: "Europe/Zurich", method: "MuslimWorldLeague" },
+    { id: "berlin", ar: "برلين", en: "Berlin", fr: "Berlin", cAr: "ألمانيا", cEn: "Germany", cFr: "Allemagne", lat: 52.52, lng: 13.405, tz: "Europe/Berlin", method: "MuslimWorldLeague" },
+    { id: "amsterdam", ar: "أمستردام", en: "Amsterdam", fr: "Amsterdam", cAr: "هولندا", cEn: "Netherlands", cFr: "Pays-Bas", lat: 52.3676, lng: 4.9041, tz: "Europe/Amsterdam", method: "MuslimWorldLeague" },
+    { id: "madrid", ar: "مدريد", en: "Madrid", fr: "Madrid", cAr: "إسبانيا", cEn: "Spain", cFr: "Espagne", lat: 40.4168, lng: -3.7038, tz: "Europe/Madrid", method: "MuslimWorldLeague" },
+    { id: "rome", ar: "روما", en: "Rome", fr: "Rome", cAr: "إيطاليا", cEn: "Italy", cFr: "Italie", lat: 41.9028, lng: 12.4964, tz: "Europe/Rome", method: "MuslimWorldLeague" },
+    { id: "vienna", ar: "فيينا", en: "Vienna", fr: "Vienne", cAr: "النمسا", cEn: "Austria", cFr: "Autriche", lat: 48.2082, lng: 16.3738, tz: "Europe/Vienna", method: "MuslimWorldLeague" },
+    { id: "stockholm", ar: "ستوكهولم", en: "Stockholm", fr: "Stockholm", cAr: "السويد", cEn: "Sweden", cFr: "Suède", lat: 59.3293, lng: 18.0686, tz: "Europe/Stockholm", method: "MuslimWorldLeague" },
+    { id: "newyork", ar: "نيويورك", en: "New York", fr: "New York", cAr: "الولايات المتحدة", cEn: "United States", cFr: "États-Unis", lat: 40.7128, lng: -74.006, tz: "America/New_York", method: "NorthAmerica" },
+    { id: "washington", ar: "واشنطن", en: "Washington, D.C.", fr: "Washington", cAr: "الولايات المتحدة", cEn: "United States", cFr: "États-Unis", lat: 38.9072, lng: -77.0369, tz: "America/New_York", method: "NorthAmerica" },
+    { id: "chicago", ar: "شيكاغو", en: "Chicago", fr: "Chicago", cAr: "الولايات المتحدة", cEn: "United States", cFr: "États-Unis", lat: 41.8781, lng: -87.6298, tz: "America/Chicago", method: "NorthAmerica" },
+    { id: "houston", ar: "هيوستن", en: "Houston", fr: "Houston", cAr: "الولايات المتحدة", cEn: "United States", cFr: "États-Unis", lat: 29.7604, lng: -95.3698, tz: "America/Chicago", method: "NorthAmerica" },
+    { id: "losangeles", ar: "لوس أنجلوس", en: "Los Angeles", fr: "Los Angeles", cAr: "الولايات المتحدة", cEn: "United States", cFr: "États-Unis", lat: 34.0522, lng: -118.2437, tz: "America/Los_Angeles", method: "NorthAmerica" },
+    { id: "toronto", ar: "تورونتو", en: "Toronto", fr: "Toronto", cAr: "كندا", cEn: "Canada", cFr: "Canada", lat: 43.6532, lng: -79.3832, tz: "America/Toronto", method: "NorthAmerica" },
+    { id: "montreal", ar: "مونتريال", en: "Montreal", fr: "Montréal", cAr: "كندا", cEn: "Canada", cFr: "Canada", lat: 45.5017, lng: -73.5673, tz: "America/Toronto", method: "NorthAmerica" },
+    { id: "sydney", ar: "سيدني", en: "Sydney", fr: "Sydney", cAr: "أستراليا", cEn: "Australia", cFr: "Australie", lat: -33.8688, lng: 151.2093, tz: "Australia/Sydney", method: "MuslimWorldLeague" },
+    { id: "melbourne", ar: "ملبورن", en: "Melbourne", fr: "Melbourne", cAr: "أستراليا", cEn: "Australia", cFr: "Australie", lat: -37.8136, lng: 144.9631, tz: "Australia/Melbourne", method: "MuslimWorldLeague" },
+    { id: "tokyo", ar: "طوكيو", en: "Tokyo", fr: "Tokyo", cAr: "اليابان", cEn: "Japan", cFr: "Japon", lat: 35.6762, lng: 139.6503, tz: "Asia/Tokyo", method: "MuslimWorldLeague" }
   ];
 
   var METHODS = [
-    { key: "UmmAlQura", ar: "تقويم أم القرى (مكة المكرمة)", en: "Umm Al-Qura (Makkah)" },
-    { key: "MuslimWorldLeague", ar: "رابطة العالم الإسلامي", en: "Muslim World League" },
-    { key: "Egyptian", ar: "الهيئة المصرية العامة للمساحة", en: "Egyptian General Authority" },
-    { key: "Dubai", ar: "دبي (الإمارات)", en: "Dubai (UAE)" },
-    { key: "Qatar", ar: "قطر", en: "Qatar" },
-    { key: "Kuwait", ar: "الكويت", en: "Kuwait" },
-    { key: "Turkey", ar: "رئاسة الشؤون الدينية (تركيا)", en: "Diyanet (Turkey)" },
-    { key: "Singapore", ar: "سنغافورة / إندونيسيا / ماليزيا", en: "Singapore / SE Asia" },
-    { key: "Karachi", ar: "جامعة العلوم الإسلامية (كراتشي)", en: "Karachi" },
-    { key: "NorthAmerica", ar: "أمريكا الشمالية (ISNA)", en: "North America (ISNA)" },
-    { key: "MoonsightingCommittee", ar: "لجنة تحري الهلال", en: "Moonsighting Committee" }
+    { key: "UmmAlQura", ar: "تقويم أم القرى (مكة المكرمة)", en: "Umm Al-Qura (Makkah)", fr: "Oumm al-Qoura (La Mecque)" },
+    { key: "UOIF", ar: "اتحاد المنظمات الإسلامية بفرنسا (UOIF 12°)", en: "France — UOIF (12°)", fr: "France — UOIF (12°)" },
+    { key: "MuslimWorldLeague", ar: "رابطة العالم الإسلامي", en: "Muslim World League", fr: "Ligue islamique mondiale (MWL)" },
+    { key: "Egyptian", ar: "الهيئة المصرية العامة للمساحة", en: "Egyptian General Authority", fr: "Autorité générale égyptienne" },
+    { key: "Dubai", ar: "دبي (الإمارات)", en: "Dubai (UAE)", fr: "Dubaï (Émirats arabes unis)" },
+    { key: "Qatar", ar: "قطر", en: "Qatar", fr: "Qatar" },
+    { key: "Kuwait", ar: "الكويت", en: "Kuwait", fr: "Koweït" },
+    { key: "Turkey", ar: "رئاسة الشؤون الدينية (تركيا)", en: "Diyanet (Turkey)", fr: "Diyanet (Turquie)" },
+    { key: "Singapore", ar: "سنغافورة / إندونيسيا / ماليزيا", en: "Singapore / SE Asia", fr: "Singapour / Asie du Sud-Est" },
+    { key: "Karachi", ar: "جامعة العلوم الإسلامية (كراتشي)", en: "Karachi", fr: "Université de Karachi" },
+    { key: "NorthAmerica", ar: "أمريكا الشمالية (ISNA)", en: "North America (ISNA)", fr: "Amérique du Nord (ISNA)" },
+    { key: "MoonsightingCommittee", ar: "لجنة تحري الهلال", en: "Moonsighting Committee", fr: "Comité d'observation lunaire" }
   ];
 
   var HIJRI_MONTHS_AR = [
@@ -140,6 +149,10 @@
     "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Ula", "Jumada al-Akhirah",
     "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhul-Qi'dah", "Dhul-Hijjah"
   ];
+  var HIJRI_MONTHS_FR = [
+    "Mouharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Joumada al-Oula", "Joumada al-Akhira",
+    "Rajab", "Cha'ban", "Ramadan", "Chawwal", "Dhou al-Qi'da", "Dhou al-Hijja"
+  ];
   var GREG_MONTHS_AR = [
     "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
     "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
@@ -148,32 +161,87 @@
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"
   ];
+  var GREG_MONTHS_FR = [
+    "janvier", "février", "mars", "avril", "mai", "juin",
+    "juillet", "août", "septembre", "octobre", "novembre", "décembre"
+  ];
   var WEEKDAYS_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
   var WEEKDAYS_AR_SHORT = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
   var WEEKDAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var WEEKDAYS_EN_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var WEEKDAYS_FR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var WEEKDAYS_FR_SHORT = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+
+  var COUNTRY_FR_MAP = {
+    "Saudi Arabia": "Arabie saoudite", "UAE": "Émirats arabes unis", "Kuwait": "Koweït",
+    "Bahrain": "Bahreïn", "Oman": "Oman", "Egypt": "Égypte", "Jordan": "Jordanie",
+    "Syria": "Syrie", "Lebanon": "Liban", "Iraq": "Irak", "Yemen": "Yémen",
+    "Sudan": "Soudan", "Turkey": "Turquie", "Indonesia": "Indonésie", "Malaysia": "Malaisie",
+    "Singapore": "Singapour", "India": "Inde", "Uzbekistan": "Ouzbékistan",
+    "Nigeria": "Nigéria", "South Africa": "Afrique du Sud"
+  };
 
   var OCCASIONS = {
-    "1-1":  { ar: "رأس السنة الهجرية", en: "Islamic New Year", kind: "major" },
-    "1-9":  { ar: "تاسوعاء", en: "Tasu'a", kind: "fast" },
-    "1-10": { ar: "يوم عاشوراء", en: "Day of Ashura", kind: "major" },
-    "9-1":  { ar: "أول أيام رمضان", en: "Start of Ramadan", kind: "major" },
-    "9-27": { ar: "ليلة ٢٧ رمضان", en: "27th of Ramadan", kind: "major" },
-    "10-1": { ar: "عيد الفطر المبارك", en: "Eid al-Fitr", kind: "eid" },
-    "12-1": { ar: "بداية عشر ذي الحجة", en: "First of Dhul-Hijjah", kind: "fast" },
-    "12-8": { ar: "يوم التروية", en: "Day of Tarwiyah", kind: "fast" },
-    "12-9": { ar: "يوم عرفة", en: "Day of Arafah", kind: "major" },
-    "12-10":{ ar: "عيد الأضحى المبارك", en: "Eid al-Adha", kind: "eid" },
-    "12-11":{ ar: "أيام التشريق", en: "Days of Tashreeq", kind: "tashreeq" },
-    "12-12":{ ar: "أيام التشريق", en: "Days of Tashreeq", kind: "tashreeq" },
-    "12-13":{ ar: "أيام التشريق", en: "Days of Tashreeq", kind: "tashreeq" }
+    "1-1":  { ar: "رأس السنة الهجرية", en: "Islamic New Year", fr: "Nouvel An hégirien", kind: "major" },
+    "1-9":  { ar: "تاسوعاء", en: "Tasu'a", fr: "Tassoua", kind: "fast" },
+    "1-10": { ar: "يوم عاشوراء", en: "Day of Ashura", fr: "Jour d'Achoura", kind: "major" },
+    "9-1":  { ar: "أول أيام رمضان", en: "Start of Ramadan", fr: "Début du Ramadan", kind: "major" },
+    "9-27": { ar: "ليلة ٢٧ رمضان", en: "27th of Ramadan", fr: "27e nuit du Ramadan", kind: "major" },
+    "10-1": { ar: "عيد الفطر المبارك", en: "Eid al-Fitr", fr: "Aïd al-Fitr", kind: "eid" },
+    "12-1": { ar: "بداية عشر ذي الحجة", en: "First of Dhul-Hijjah", fr: "Début de Dhou al-Hijja", kind: "fast" },
+    "12-8": { ar: "يوم التروية", en: "Day of Tarwiyah", fr: "Jour de Tarwiya", kind: "fast" },
+    "12-9": { ar: "يوم عرفة", en: "Day of Arafah", fr: "Jour d'Arafat", kind: "major" },
+    "12-10":{ ar: "عيد الأضحى المبارك", en: "Eid al-Adha", fr: "Aïd al-Adha", kind: "eid" },
+    "12-11":{ ar: "أيام التشريق", en: "Days of Tashreeq", fr: "Jours de Tachriq", kind: "tashreeq" },
+    "12-12":{ ar: "أيام التشريق", en: "Days of Tashreeq", fr: "Jours de Tachriq", kind: "tashreeq" },
+    "12-13":{ ar: "أيام التشريق", en: "Days of Tashreeq", fr: "Jours de Tachriq", kind: "tashreeq" }
   };
+
+  function normLang(l) {
+    if (l === true || l === "ar") return "ar";
+    if (l === "fr") return "fr";
+    return "en";
+  }
+
+  function pick(lang, ar, en, fr) {
+    var lg = normLang(lang);
+    return lg === "ar" ? ar : (lg === "fr" ? (fr !== undefined ? fr : en) : en);
+  }
+
+  function getCityName(city, lang) {
+    var lg = normLang(lang);
+    if (lg === "ar") return city.ar;
+    if (lg === "fr") return city.fr || city.en;
+    return city.en;
+  }
+
+  function getCityCountry(city, lang) {
+    var lg = normLang(lang);
+    if (lg === "ar") return city.cAr || "";
+    if (lg === "fr") return city.cFr || COUNTRY_FR_MAP[city.cEn] || city.cEn || "";
+    return city.cEn || "";
+  }
+
+  function getHijriMonths(lang) {
+    var lg = normLang(lang);
+    return lg === "ar" ? HIJRI_MONTHS_AR : (lg === "fr" ? HIJRI_MONTHS_FR : HIJRI_MONTHS_EN);
+  }
+  function getGregMonths(lang) {
+    var lg = normLang(lang);
+    return lg === "ar" ? GREG_MONTHS_AR : (lg === "fr" ? GREG_MONTHS_FR : GREG_MONTHS_EN);
+  }
+  function getWeekdays(lang, isShort) {
+    var lg = normLang(lang);
+    if (lg === "ar") return isShort ? WEEKDAYS_AR_SHORT : WEEKDAYS_AR;
+    if (lg === "fr") return isShort ? WEEKDAYS_FR_SHORT : WEEKDAYS_FR;
+    return isShort ? WEEKDAYS_EN_SHORT : WEEKDAYS_EN;
+  }
 
   function toArDigits(s) {
     return String(s).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
   }
-  function fmtNum(n, isAr) {
-    return isAr ? toArDigits(n) : String(n);
+  function fmtNum(n, lang) {
+    return normLang(lang) === "ar" ? toArDigits(n) : String(n);
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -276,16 +344,24 @@
     return hd === 13 || hd === 14 || hd === 15;
   }
 
-  function formatHijriDate(h, isAr) {
-    if (isAr) {
+  function formatHijriDate(h, lang) {
+    var lg = normLang(lang);
+    if (lg === "ar") {
       return toArDigits(h.hd) + " " + HIJRI_MONTHS_AR[h.hm - 1] + " " + toArDigits(h.hy) + " هـ";
+    }
+    if (lg === "fr") {
+      return h.hd + " " + HIJRI_MONTHS_FR[h.hm - 1] + " " + h.hy + " H";
     }
     return h.hd + " " + HIJRI_MONTHS_EN[h.hm - 1] + " " + h.hy + " AH";
   }
 
-  function formatGregorianDate(y, m, d, isAr) {
-    if (isAr) {
+  function formatGregorianDate(y, m, d, lang) {
+    var lg = normLang(lang);
+    if (lg === "ar") {
       return toArDigits(d) + " " + GREG_MONTHS_AR[m - 1] + " " + toArDigits(y) + " م";
+    }
+    if (lg === "fr") {
+      return (d === 1 ? "1er " : d + " ") + GREG_MONTHS_FR[m - 1] + " " + y;
     }
     return GREG_MONTHS_EN[m - 1] + " " + d + ", " + y;
   }
@@ -347,6 +423,7 @@
 
   function guessMethodForCoords(lat, lng) {
     if (lat >= 16 && lat <= 33 && lng >= 34 && lng <= 56) return "UmmAlQura";
+    if (lat >= 41.3 && lat <= 51.5 && lng >= -5.2 && lng <= 9.6) return "UOIF";
     if (lat >= 22 && lat <= 32 && lng >= 24 && lng <= 36) return "Egyptian";
     if (lat >= 36 && lat <= 42 && lng >= 26 && lng <= 45) return "Turkey";
     if (lat >= -11 && lat <= 8 && lng >= 95 && lng <= 141) return "Singapore";
@@ -375,8 +452,15 @@
 
   function buildAdhanParams(methodKey, madhabKey, lat) {
     var A = global.adhan;
-    var factory = A.CalculationMethod[methodKey] || A.CalculationMethod.UmmAlQura;
-    var params = factory();
+    var params;
+    if (methodKey === "UOIF") {
+      params = A.CalculationMethod.Other();
+      params.fajrAngle = 12;
+      params.ishaAngle = 12;
+    } else {
+      var factory = A.CalculationMethod[methodKey] || A.CalculationMethod.UmmAlQura;
+      params = factory();
+    }
     params.madhab = (madhabKey === "hanafi") ? A.Madhab.Hanafi : A.Madhab.Shafi;
     if (Math.abs(lat) >= 48) {
       params.highLatitudeRule = A.HighLatitudeRule.recommended(new A.Coordinates(lat, 0));
@@ -408,39 +492,45 @@
     };
   }
 
-  function formatTime(date, tz, isAr, use24) {
+  function formatTime(date, tz, lang, use24) {
     if (!date || isNaN(date.getTime())) return "—";
+    var lg = normLang(lang);
     try {
+      var force24 = use24 || (lg === "fr" && use24 !== false);
       var opts = {
         timeZone: tz,
         hour: "2-digit",
         minute: "2-digit",
-        hour12: !use24
+        hour12: (lg === "fr") ? false : !use24
       };
-      var locale = isAr ? "ar-SA-u-nu-arab" : "en-US";
-      var str = new Intl.DateTimeFormat(locale, opts).format(date);
-      return str;
+      if (lg === "fr" && use24 === false) {
+        // Respect explicit 24h/12h toggle in French too (French defaults nicely to 24h when use24 is true, or 24h in fr-FR)
+        opts.hour12 = false;
+      }
+      var locale = lg === "ar" ? "ar-SA-u-nu-arab" : (lg === "fr" ? "fr-FR" : "en-US");
+      return new Intl.DateTimeFormat(locale, opts).format(date);
     } catch (e) {
       var h = date.getHours(), mn = pad2(date.getMinutes());
-      if (use24) return fmtNum(pad2(h) + ":" + mn, isAr);
-      var suffix = h >= 12 ? (isAr ? "م" : "PM") : (isAr ? "ص" : "AM");
+      if (use24 || lg === "fr") return fmtNum(pad2(h) + ":" + mn, lg);
+      var suffix = h >= 12 ? (lg === "ar" ? "م" : "PM") : (lg === "ar" ? "ص" : "AM");
       var h12 = h % 12 || 12;
-      return fmtNum(h12 + ":" + mn, isAr) + " " + suffix;
+      return fmtNum(h12 + ":" + mn, lg) + " " + suffix;
     }
   }
 
-  function formatCountdown(ms, isAr) {
+  function formatCountdown(ms, lang) {
     if (ms < 0) ms = 0;
     var totalSec = Math.floor(ms / 1000);
     var h = Math.floor(totalSec / 3600);
     var m = Math.floor((totalSec % 3600) / 60);
     var s = totalSec % 60;
     var txt = pad2(h) + ":" + pad2(m) + ":" + pad2(s);
-    return isAr ? toArDigits(txt) : txt;
+    return normLang(lang) === "ar" ? toArDigits(txt) : txt;
   }
 
   function normalizeAr(s) {
     return (s || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[أإآ]/g, "ا")
       .replace(/ة/g, "ه")
       .replace(/ى/g, "ي")
@@ -454,14 +544,19 @@
     return CITIES.filter(function (c) {
       return normalizeAr(c.ar).indexOf(q) !== -1
         || normalizeAr(c.cAr).indexOf(q) !== -1
-        || c.en.toLowerCase().indexOf(q) !== -1
-        || c.cEn.toLowerCase().indexOf(q) !== -1;
+        || normalizeAr(c.en).indexOf(q) !== -1
+        || normalizeAr(c.cEn).indexOf(q) !== -1
+        || normalizeAr(c.fr || "").indexOf(q) !== -1
+        || normalizeAr(c.cFr || COUNTRY_FR_MAP[c.cEn] || "").indexOf(q) !== -1;
     }).slice(0, 14);
   }
 
-  function getMethodLabel(key, isAr) {
+  function getMethodLabel(key, lang) {
+    var lg = normLang(lang);
     for (var i = 0; i < METHODS.length; i++) {
-      if (METHODS[i].key === key) return isAr ? METHODS[i].ar : METHODS[i].en;
+      if (METHODS[i].key === key) {
+        return lg === "ar" ? METHODS[i].ar : (lg === "fr" ? (METHODS[i].fr || METHODS[i].en) : METHODS[i].en);
+      }
     }
     return key;
   }
@@ -495,12 +590,18 @@
     var enName = near.distKm < 25 ? ("My Location (" + near.city.en + ")")
                : near.distKm < 180 ? ("My Location (near " + near.city.en + ")")
                : "My Location (GPS)";
+    var frCity = near.city.fr || near.city.en;
+    var frName = near.distKm < 25 ? ("Ma position (" + frCity + ")")
+               : near.distKm < 180 ? ("Ma position (près de " + frCity + ")")
+               : "Ma position (GPS)";
     return {
       id: "geo",
       ar: arName,
       en: enName,
+      fr: frName,
       cAr: toArDigits(lat.toFixed(2)) + "°، " + toArDigits(lng.toFixed(2)) + "°",
       cEn: lat.toFixed(2) + "°, " + lng.toFixed(2) + "°",
+      cFr: lat.toFixed(2) + "°, " + lng.toFixed(2) + "°",
       lat: lat,
       lng: lng,
       tz: tz,
@@ -657,20 +758,23 @@
       set: set,
       fraction: frac,
       phase: phase,
-      phaseLabelAr: moonPhaseLabel(phase, true),
-      phaseLabelEn: moonPhaseLabel(phase, false)
+      phaseLabelAr: moonPhaseLabel(phase, "ar"),
+      phaseLabelEn: moonPhaseLabel(phase, "en"),
+      phaseLabelFr: moonPhaseLabel(phase, "fr")
     };
   }
 
-  function moonPhaseLabel(phase, isAr) {
-    if (phase < 0.03 || phase > 0.97) return isAr ? "محاق (ولادة القمر)" : "New Moon";
-    if (phase < 0.22) return isAr ? "هلال متزايد" : "Waxing Crescent";
-    if (phase < 0.28) return isAr ? "التربيع الأول" : "First Quarter";
-    if (phase < 0.47) return isAr ? "أحدب متزايد" : "Waxing Gibbous";
-    if (phase < 0.53) return isAr ? "بدر مكتمل" : "Full Moon";
-    if (phase < 0.72) return isAr ? "أحدب متناقص" : "Waning Gibbous";
-    if (phase < 0.78) return isAr ? "التربيع الأخير" : "Last Quarter";
-    return isAr ? "هلال متناقص" : "Waning Crescent";
+  function moonPhaseLabel(phaseOrObj, lang) {
+    var phase = (phaseOrObj && typeof phaseOrObj === "object") ? phaseOrObj.phase : phaseOrObj;
+    var lg = normLang(lang);
+    if (phase < 0.03 || phase > 0.97) return pick(lg, "محاق (ولادة القمر)", "New Moon", "Nouvelle lune");
+    if (phase < 0.22) return pick(lg, "هلال متزايد", "Waxing Crescent", "Premier croissant");
+    if (phase < 0.28) return pick(lg, "التربيع الأول", "First Quarter", "Premier quartier");
+    if (phase < 0.47) return pick(lg, "أحدب متزايد", "Waxing Gibbous", "Gibbeuse croissante");
+    if (phase < 0.53) return pick(lg, "بدر مكتمل", "Full Moon", "Pleine lune");
+    if (phase < 0.72) return pick(lg, "أحدب متناقص", "Waning Gibbous", "Gibbeuse décroissante");
+    if (phase < 0.78) return pick(lg, "التربيع الأخير", "Last Quarter", "Dernier quartier");
+    return pick(lg, "هلال متناقص", "Waning Crescent", "Dernier croissant");
   }
 
   function moonPhaseSvg(phase, size) {
@@ -776,92 +880,172 @@
     return getConjunctionForHijriMonth(city, nextH.hy, nextH.hm, adj, methodSetting, madhabKey);
   }
 
-  function formatLagLabel(rep, isAr) {
+  function formatLagLabel(rep, lang) {
+    var lg = normLang(lang);
     if (rep.ageAtSunsetMin !== null && rep.ageAtSunsetMin <= 0) {
-      return isAr ? "يولد بعد الغروب" : "Born after sunset";
+      return pick(lg, "يولد بعد الغروب", "Born after sunset", "Naît après le coucher");
     }
     if (rep.lagMin === null) return "—";
     if (rep.lagMin > 0) {
-      return isAr
-        ? "يمكث " + toArDigits(rep.lagMin) + " د بعد الغروب"
-        : "Stays " + rep.lagMin + "m after sunset";
+      return pick(lg,
+        "يمكث " + toArDigits(rep.lagMin) + " د بعد الغروب",
+        "Stays " + rep.lagMin + "m after sunset",
+        "Reste " + rep.lagMin + " min après le coucher"
+      );
     }
     if (rep.lagMin < 0) {
-      return isAr
-        ? "يغرب قبل الشمس بـ " + toArDigits(Math.abs(rep.lagMin)) + " د"
-        : "Sets " + Math.abs(rep.lagMin) + "m before sunset";
+      return pick(lg,
+        "يغرب قبل الشمس بـ " + toArDigits(Math.abs(rep.lagMin)) + " د",
+        "Sets " + Math.abs(rep.lagMin) + "m before sunset",
+        "Se couche " + Math.abs(rep.lagMin) + " min avant"
+      );
     }
-    return isAr ? "يغرب مع الشمس" : "Sets with sunset";
+    return pick(lg, "يغرب مع الشمس", "Sets with sunset", "Se couche avec le soleil");
   }
 
-  function formatAgeAtSunset(ageMin, isAr) {
+  function formatAgeAtSunset(ageMin, lang) {
+    var lg = normLang(lang);
     if (ageMin === null) return "—";
     if (ageMin <= 0) {
       var afterH = Math.floor(Math.abs(ageMin) / 60), afterM = Math.abs(ageMin) % 60;
-      return isAr
-        ? "بعد الغروب بـ " + toArDigits(afterH) + " س " + toArDigits(afterM) + " د"
-        : afterH + "h " + afterM + "m after sunset";
+      return pick(lg,
+        "بعد الغروب بـ " + toArDigits(afterH) + " س " + toArDigits(afterM) + " د",
+        afterH + "h " + afterM + "m after sunset",
+        afterH + "h " + afterM + "min après le coucher"
+      );
     }
     var h = Math.floor(ageMin / 60), mn = ageMin % 60;
-    return isAr
-      ? toArDigits(h) + " س " + toArDigits(mn) + " د"
-      : h + "h " + mn + "m";
+    return pick(lg,
+      toArDigits(h) + " س " + toArDigits(mn) + " د",
+      h + "h " + mn + "m",
+      h + "h " + mn + "min"
+    );
   }
 
-  function formatCrescentHorizonNote(rep, isAr) {
+  function formatCrescentHorizonNote(rep, lang) {
+    var lg = normLang(lang);
     if (rep.ageAtSunsetMin !== null && rep.ageAtSunsetMin <= 0) {
       var ah = Math.floor(Math.abs(rep.ageAtSunsetMin) / 60);
       var am = Math.abs(rep.ageAtSunsetMin) % 60;
       var durAr = (ah > 0 ? toArDigits(ah) + " س " : "") + toArDigits(am) + " د";
       var durEn = (ah > 0 ? ah + "h " : "") + am + "m";
+      var durFr = (ah > 0 ? ah + "h " : "") + am + "min";
       if (rep.lagMin !== null && rep.lagMin < 0) {
-        return isAr
-          ? "يولد بعد غروب الشمس بـ " + durAr + " · ويغرب قبلها بـ " + toArDigits(Math.abs(rep.lagMin)) + " د"
-          : "Born " + durEn + " after sunset · Sets " + Math.abs(rep.lagMin) + "m before sunset";
+        return pick(lg,
+          "يولد بعد غروب الشمس بـ " + durAr + " · ويغرب قبلها بـ " + toArDigits(Math.abs(rep.lagMin)) + " د",
+          "Born " + durEn + " after sunset · Sets " + Math.abs(rep.lagMin) + "m before sunset",
+          "Naît " + durFr + " après le coucher · Se couche " + Math.abs(rep.lagMin) + " min avant"
+        );
       }
-      return isAr
-        ? "يولد بعد غروب الشمس بـ " + durAr + " (تُتحرّى الرؤية مساء الغد)"
-        : "Born " + durEn + " after sunset (sighting next evening)";
+      return pick(lg,
+        "يولد بعد غروب الشمس بـ " + durAr + " (تُتحرّى الرؤية مساء الغد)",
+        "Born " + durEn + " after sunset (sighting next evening)",
+        "Naît " + durFr + " après le coucher (observation le lendemain)"
+      );
     }
     if (rep.lagMin !== null && rep.lagMin > 0) {
-      return isAr
-        ? "يولد قبل الغروب · ويمكث بالأفق " + toArDigits(rep.lagMin) + " دقيقة بعد غروب الشمس"
-        : "Born before sunset · Stays " + rep.lagMin + "m above horizon after sunset";
+      return pick(lg,
+        "يولد قبل الغروب · ويمكث بالأفق " + toArDigits(rep.lagMin) + " دقيقة بعد غروب الشمس",
+        "Born before sunset · Stays " + rep.lagMin + "m above horizon after sunset",
+        "Naît avant le coucher · Reste " + rep.lagMin + " min après le coucher du soleil"
+      );
     }
     if (rep.lagMin !== null && rep.lagMin < 0) {
-      return isAr
-        ? "يولد قبل الغروب · ويغرب قبل الشمس بـ " + toArDigits(Math.abs(rep.lagMin)) + " دقيقة"
-        : "Born before sunset · Sets " + Math.abs(rep.lagMin) + "m before sunset";
+      return pick(lg,
+        "يولد قبل الغروب · ويغرب قبل الشمس بـ " + toArDigits(Math.abs(rep.lagMin)) + " دقيقة",
+        "Born before sunset · Sets " + Math.abs(rep.lagMin) + "m before sunset",
+        "Naît avant le coucher · Se couche " + Math.abs(rep.lagMin) + " min avant le soleil"
+      );
     }
-    return isAr ? "يولد قبل الغروب ويغرب مع الشمس" : "Born before sunset · Sets with sunset";
+    return pick(lg, "يولد قبل الغروب ويغرب مع الشمس", "Born before sunset · Sets with sunset", "Naît avant et se couche avec le soleil");
   }
 
-  // Bilingual shared language controller (same localStorage key as index.html)
+  // Trilingual shared language controller (ar | en | fr) + sleek 3-way switcher
+  function injectLangSwitchStyles() {
+    if (document.getElementById("tarteela-lang-sw-style")) return;
+    var st = document.createElement("style");
+    st.id = "tarteela-lang-sw-style";
+    st.textContent = [
+      "[data-lang-fr]{display:none;}",
+      "body.fr{font-family:'IBM Plex Sans','Cairo',-apple-system,sans-serif;direction:ltr;}",
+      "body.fr [data-lang-ar],body.fr [data-lang-en]{display:none;}",
+      "body.fr [data-lang-fr]{display:block;}",
+      "span[data-lang-fr],a[data-lang-fr]{display:none;}",
+      "body.fr span[data-lang-fr],body.fr a[data-lang-fr]{display:inline;}",
+      "body.en [data-lang-fr],body.en span[data-lang-fr],body.en a[data-lang-fr]{display:none;}",
+      "body.fr .city-search input{padding:10px 14px 10px 38px;}",
+      ".lang-switch{display:inline-flex;align-items:center;background:rgba(255,255,255,0.08);border:1px solid rgba(250,244,232,0.22);border-radius:999px;padding:2px;gap:2px;direction:ltr;}",
+      ".lang-sw-btn{border:none;background:transparent;color:rgba(250,244,232,0.78);font-family:inherit;font-size:0.76rem;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;transition:all 0.14s ease;line-height:1.2;}",
+      ".lang-sw-btn:hover{color:#FAF4E8;background:rgba(255,255,255,0.1);}",
+      ".lang-sw-btn.is-active{background:linear-gradient(135deg,#F9CD81,#D49B2A);color:#071832;}"
+    ].join("\n");
+    document.head.appendChild(st);
+  }
+
   function initLang(onChange) {
-    function apply(lang) {
-      var isEn = lang === "en";
-      document.body.classList.toggle("en", isEn);
-      document.documentElement.setAttribute("lang", isEn ? "en" : "ar");
-      document.documentElement.setAttribute("dir", isEn ? "ltr" : "rtl");
-      if (onChange) onChange(!isEn);
+    injectLangSwitchStyles();
+    var currentLang = "ar";
+
+    function syncSwitcherButtons() {
+      document.querySelectorAll(".lang-sw-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b.dataset.lang === currentLang);
+      });
     }
+
+    function apply(lang) {
+      currentLang = (lang === "en" || lang === "fr") ? lang : "ar";
+      document.body.classList.toggle("en", currentLang === "en");
+      document.body.classList.toggle("fr", currentLang === "fr");
+      document.documentElement.setAttribute("lang", currentLang);
+      document.documentElement.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+      syncSwitcherButtons();
+      if (onChange) onChange(currentLang === "ar", currentLang);
+    }
+
+    function setLang(lang) {
+      var clean = (lang === "en" || lang === "fr") ? lang : "ar";
+      try { localStorage.setItem("tarteela_lang", clean); } catch (e) {}
+      apply(clean);
+    }
+
+    // Auto-upgrade any .lang-toggle button in the page into a sleek 3-way (عربي | EN | FR) switcher
+    var oldBtn = document.querySelector(".lang-toggle");
+    if (oldBtn && !document.querySelector(".lang-switch")) {
+      var sw = document.createElement("div");
+      sw.className = "lang-switch";
+      sw.setAttribute("role", "group");
+      sw.setAttribute("aria-label", "Language");
+      sw.innerHTML =
+        '<button type="button" class="lang-sw-btn" data-lang="ar">عربي</button>'
+        + '<button type="button" class="lang-sw-btn" data-lang="en">EN</button>'
+        + '<button type="button" class="lang-sw-btn" data-lang="fr">FR</button>';
+      oldBtn.parentNode.replaceChild(sw, oldBtn);
+      sw.querySelectorAll(".lang-sw-btn").forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.dataset.lang); });
+      });
+    }
+
+    var initialLang = "ar";
     try {
       var q = new URLSearchParams(window.location.search).get("lang");
-      if (q === "en" || q === "ar") {
+      var saved = localStorage.getItem("tarteela_lang");
+      if (q === "ar" || q === "en" || q === "fr") {
         localStorage.setItem("tarteela_lang", q);
-        apply(q);
-      } else if (localStorage.getItem("tarteela_lang") === "en") {
-        apply("en");
-      } else {
-        apply("ar");
+        initialLang = q;
+      } else if (saved === "en" || saved === "fr") {
+        initialLang = saved;
       }
-    } catch (e) { apply("ar"); }
+    } catch (e) {}
+    apply(initialLang);
 
-    return function toggle() {
-      var next = document.body.classList.contains("en") ? "ar" : "en";
-      try { localStorage.setItem("tarteela_lang", next); } catch (e) {}
-      apply(next);
+    var fn = function toggle() {
+      var order = ["ar", "en", "fr"];
+      var next = order[(order.indexOf(currentLang) + 1) % 3];
+      setLang(next);
     };
+    fn.setLang = setLang;
+    fn.getLang = function () { return currentLang; };
+    return fn;
   }
 
   global.TarteelaIslamic = {
@@ -869,12 +1053,23 @@
     METHODS: METHODS,
     HIJRI_MONTHS_AR: HIJRI_MONTHS_AR,
     HIJRI_MONTHS_EN: HIJRI_MONTHS_EN,
+    HIJRI_MONTHS_FR: HIJRI_MONTHS_FR,
     GREG_MONTHS_AR: GREG_MONTHS_AR,
     GREG_MONTHS_EN: GREG_MONTHS_EN,
+    GREG_MONTHS_FR: GREG_MONTHS_FR,
     WEEKDAYS_AR: WEEKDAYS_AR,
     WEEKDAYS_AR_SHORT: WEEKDAYS_AR_SHORT,
     WEEKDAYS_EN: WEEKDAYS_EN,
     WEEKDAYS_EN_SHORT: WEEKDAYS_EN_SHORT,
+    WEEKDAYS_FR: WEEKDAYS_FR,
+    WEEKDAYS_FR_SHORT: WEEKDAYS_FR_SHORT,
+    normLang: normLang,
+    pick: pick,
+    getCityName: getCityName,
+    getCityCountry: getCityCountry,
+    getHijriMonths: getHijriMonths,
+    getGregMonths: getGregMonths,
+    getWeekdays: getWeekdays,
     toArDigits: toArDigits,
     fmtNum: fmtNum,
     gregorianToHijri: gregorianToHijri,
@@ -900,6 +1095,7 @@
     searchCities: searchCities,
     getMethodLabel: getMethodLabel,
     getMoonTimesInCity: getMoonTimesInCity,
+    moonPhaseLabel: moonPhaseLabel,
     moonPhaseSvg: moonPhaseSvg,
     getConjunctionForHijriMonth: getConjunctionForHijriMonth,
     getNewMoonsForHijriYear: getNewMoonsForHijriYear,
