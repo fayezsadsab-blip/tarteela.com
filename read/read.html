@@ -1195,103 +1195,53 @@
   });
   btnStop.addEventListener("click", resetAudio);
 
-  // ---- Word-meaning popover ----------------------------------------------
-  // Long-press (touch) or click (mouse) a word that has a root → show its six
-  // short dictionary glosses. The index is fetched lazily on first use.
-  var MEAN_URL = root.dataset.meanings || "";
-  if (MEAN_URL) {
-    var meanData = null, meanPromise = null, pop = null;
-
-    function loadMeanings() {
-      if (meanData) return Promise.resolve(meanData);
-      if (!meanPromise) {
-        meanPromise = fetch(MEAN_URL, { credentials: "same-origin" })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (j) { meanData = j; return j; })
-          .catch(function (e) { meanPromise = null; throw e; });
-      }
-      return meanPromise;
-    }
-    function esc(s) {
-      return (s || "").replace(/[&<>"]/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-      });
-    }
-    function closePop() { if (pop) { pop.remove(); pop = null; } }
-    // Outside-tap closes. Runs in the capture phase BEFORE the word's own click
-    // handler, so the tap that OPENS a popover (pop is still null here) never
-    // closes it; only a later tap outside the open sheet does.
-    document.addEventListener("click", function (e) {
-      if (pop && !pop.contains(e.target)) closePop();
-    }, true);
-    function place(anchor) {
-      if (!pop) return;
-      var r = anchor.getBoundingClientRect();
-      var w = Math.min(330, window.innerWidth - 20);
-      pop.style.width = w + "px";
-      var left = r.left + r.width / 2 - w / 2;
-      left = Math.max(10, Math.min(left, window.innerWidth - w - 10));
-      pop.style.left = left + "px";
-      var h = pop.offsetHeight;
-      var top = r.top - h - 10;
-      if (top < 10) top = r.bottom + 10;                 // flip below if no room above
-      top = Math.min(top, window.innerHeight - h - 10);
-      pop.style.top = Math.max(10, top) + "px";
-    }
-    function openPop(wordEl) {
-      var rid = wordEl.getAttribute("data-root");
-      if (!rid) return;
-      closePop();
-      pop = document.createElement("div");
-      pop.className = "word-pop";
-      pop.innerHTML = '<div class="word-pop-msg">…</div>';
-      document.body.appendChild(pop);
-      place(wordEl);
-      loadMeanings().then(function (data) {
-        if (!pop) return;
-        var e = data[rid];
-        if (!e) { pop.innerHTML = '<div class="word-pop-msg">لا يوجد مدخل معجمي.</div>'; place(wordEl); return; }
-        var html = '<button class="word-pop-close" aria-label="إغلاق">×</button>'
-          + '<div class="word-pop-root">الجذر: <bdi>' + esc(e.r) + "</bdi></div>"
-          + '<div class="word-pop-body">';
-        e.g.forEach(function (g) {
-          html += '<div class="word-pop-src">' + esc(g.s) + "</div>"
-                + '<div class="word-pop-gloss">' + esc(g.t) + "</div>";
-        });
-        html += "</div>";
-        pop.innerHTML = html;
-        pop.querySelector(".word-pop-close").addEventListener("click", closePop);
-        place(wordEl);
-      }).catch(function () {
-        if (pop) { pop.innerHTML = '<div class="word-pop-msg">تعذّر تحميل المعاني.</div>'; place(wordEl); }
-      });
-    }
-
+  // ---- Structured Word-Meaning Card (Al-Diwan UX + adab_dict.db) ----------
+  // Tap / click any word with a root → resolve exact surface word in the ayah,
+  // show concise form-specific meaning, Maqayis core essence, and tabbed
+  // classical lexicons with prioritized paragraphs & full unabridged toggle.
+  (function bindWordMeaningCard() {
     function wordAt(t) { return t && t.closest ? t.closest(".word.has-root[data-root]") : null; }
 
-    // Simple tap / click a word with a root → open its meaning (mobile + desktop).
+    function findWordIndexInAyah(wordEl, ayahKey) {
+      if (!ayahKey) return -1;
+      var words = spread.querySelectorAll('.word[data-ayah="' + ayahKey + '"]');
+      for (var i = 0; i < words.length; i++) {
+        if (words[i] === wordEl) return i;
+      }
+      return -1;
+    }
+
     spread.addEventListener("click", function (e) {
       var w = wordAt(e.target);
-      if (!w) return;
+      if (!w || !window.TarteelaDict) return;
       e.preventDefault();
-      openPop(w);
+      var rid = w.getAttribute("data-root");
+      if (!rid) return;
+      var key = w.getAttribute("data-ayah") || "";
+      var parts = key.split(":");
+      var s = parseInt(parts[0], 10) || 0;
+      var a = parseInt(parts[1], 10) || 0;
+      var idx = findWordIndexInAyah(w, key);
+      window.TarteelaDict.openMushafWord({
+        rootId: rid,
+        surah: s,
+        ayah: a,
+        wordIdx: idx,
+        rootsBase: "/read/dict/roots/",
+        dictBase: "/read/dict/"
+      });
     });
-    // Suppress the iOS text-callout if a word is long-pressed anyway.
+
     spread.addEventListener("contextmenu", function (e) {
       if (wordAt(e.target)) e.preventDefault();
     });
-    // Dismiss on PAGE scroll / resize / page change — but NOT when the user is
-    // scrolling INSIDE the popover (that scroll's target is the sheet itself).
-    window.addEventListener("scroll", function (e) {
-      var t = e.target;
-      if (pop && t && t.nodeType && pop.contains(t)) return;   // scrolling inside the sheet
-      closePop();                                              // page scroll → dismiss
-    }, true);
-    window.addEventListener("resize", closePop);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+
     var _origGo = go;
-    go = function (n) { closePop(); _origGo(n); };
-  }
+    go = function (n) {
+      if (window.TarteelaDict) window.TarteelaDict.closeWordModal();
+      _origGo(n);
+    };
+  })();
 
   // ---- Ayah number tap → open Tarteela Ayah Share Card modal --------------
   spread.addEventListener("click", function (e) {
@@ -1319,6 +1269,7 @@
   render();
 })();
 </script>
+<script src="/assets/js/dict-client.js"></script>
 <script src="/assets/js/ayah-share.js"></script>
 
 </main>
