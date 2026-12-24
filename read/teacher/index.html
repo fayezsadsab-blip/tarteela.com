@@ -827,6 +827,13 @@ html[dir="ltr"] .t-flip-ltr {
     </div>
   </div>
 
+  <div class="t-range-row" id="range-surah" hidden>
+    <div class="t-field">
+      <label for="sel-scope-surah" id="txt-scope-surah">اختر السورة</label>
+      <select id="sel-scope-surah" class="t-select"></select>
+    </div>
+  </div>
+
   <div class="t-range-row" id="range-ayahs" hidden>
     <div class="t-field">
       <label for="sel-ayah-from" id="txt-ayah-from">من الآية</label>
@@ -973,6 +980,7 @@ html[dir="ltr"] .t-flip-ltr {
       scAyahsSub: "من آية إلى آية",
       scPages: "نطاق صفحات",
       scPagesSub: "من صفحة إلى صفحة",
+      scopeSurahLbl: "اختر السورة",
       ayahFrom: "من الآية",
       ayahTo: "إلى الآية",
       pageFrom: "من صفحة",
@@ -1041,6 +1049,7 @@ html[dir="ltr"] .t-flip-ltr {
       scAyahsSub: "From ayah to ayah",
       scPages: "Page Range",
       scPagesSub: "From page to page",
+      scopeSurahLbl: "Choose Surah",
       ayahFrom: "From Ayah",
       ayahTo: "To Ayah",
       pageFrom: "From Page",
@@ -1109,6 +1118,7 @@ html[dir="ltr"] .t-flip-ltr {
       scAyahsSub: "D'un verset à l'autre",
       scPages: "Plage de pages",
       scPagesSub: "D'une page à l'autre",
+      scopeSurahLbl: "Choisir la sourate",
       ayahFrom: "Du verset",
       ayahTo: "Au verset",
       pageFrom: "De la page",
@@ -1174,6 +1184,8 @@ html[dir="ltr"] .t-flip-ltr {
     btnPagePrev: document.getElementById("btn-page-prev"),
     btnPageNext: document.getElementById("btn-page-next"),
     selReciter: document.getElementById("sel-reciter"),
+    selScopeSurah: document.getElementById("sel-scope-surah"),
+    rangeSurah: document.getElementById("range-surah"),
     selAyahFrom: document.getElementById("sel-ayah-from"),
     selAyahTo: document.getElementById("sel-ayah-to"),
     selPageFrom: document.getElementById("sel-page-from"),
@@ -1296,12 +1308,15 @@ html[dir="ltr"] .t-flip-ltr {
     if (!SURAHS_INDEX.length) return;
     const prevS = String(state.surahId);
     const prevP = String(state.pageNo);
-    els.selSurah.innerHTML = SURAHS_INDEX.map(s =>
+    const surahOptsHtml = SURAHS_INDEX.map(s =>
       currentLang === "ar"
         ? `<option value="${s.id}">${fmtNum(s.id)}. ${s.name_ar}</option>`
         : `<option value="${s.id}">${s.id}. ${s.name_en}</option>`
     ).join("");
+    els.selSurah.innerHTML = surahOptsHtml;
     els.selSurah.value = prevS;
+    els.selScopeSurah.innerHTML = surahOptsHtml;
+    els.selScopeSurah.value = prevS;
 
     const pShort = L().pageShort;
     const topPageOpts = [];
@@ -1345,6 +1360,7 @@ html[dir="ltr"] .t-flip-ltr {
     document.getElementById("txt-sc-ayahs-sub").textContent = t.scAyahsSub;
     document.getElementById("txt-sc-pages").textContent = t.scPages;
     document.getElementById("txt-sc-pages-sub").textContent = t.scPagesSub;
+    document.getElementById("txt-scope-surah").textContent = t.scopeSurahLbl;
     document.getElementById("txt-ayah-from").textContent = t.ayahFrom;
     document.getElementById("txt-ayah-to").textContent = t.ayahTo;
     document.getElementById("txt-page-from").textContent = t.pageFrom;
@@ -1554,6 +1570,8 @@ html[dir="ltr"] .t-flip-ltr {
     document.querySelectorAll("[data-lscope]").forEach(btn => {
       btn.classList.toggle("is-active", btn.dataset.lscope === state.lessonScope);
     });
+    els.rangeSurah.hidden = (state.lessonScope !== "surah" && state.lessonScope !== "ayahs");
+    els.selScopeSurah.value = String(state.surahId);
     els.rangeAyahs.hidden = (state.lessonScope !== "ayahs");
     els.rangePages.hidden = (state.lessonScope !== "pages");
   }
@@ -2265,6 +2283,23 @@ html[dir="ltr"] .t-flip-ltr {
   els.btnDismissTip.addEventListener("click", dismissWelcome);
 
   els.selSurah.addEventListener("change", () => jumpToSurah(Number(els.selSurah.value), 1));
+  els.selScopeSurah.addEventListener("change", async () => {
+    const sid = Number(els.selScopeSurah.value);
+    const s = SURAHS_BY_ID[sid];
+    if (!s) return;
+    stopAll(false);
+    state.surahId = sid;
+    state.pageNo = s.pages[0];
+    state.ayahFrom = 1;
+    state.ayahTo = s.ayah_count;
+    state.wordGrades = {};
+    els.selSurah.value = String(sid);
+    await populateAyahRangeSelectors(sid);
+    buildQueue();
+    await ensureSurahData(sid);
+    updateStepUI();
+    if (currentItem()) await loadMushafPage(currentItem().p);
+  });
   els.selPage.addEventListener("change", () => jumpToPage(Number(els.selPage.value)));
   els.btnPagePrev.addEventListener("click", () => { if (state.pageNo > 1) jumpToPage(state.pageNo - 1); });
   els.btnPageNext.addEventListener("click", () => { if (state.pageNo < 604) jumpToPage(state.pageNo + 1); });
