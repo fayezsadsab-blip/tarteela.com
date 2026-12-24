@@ -254,29 +254,32 @@ body.teacher-page {
   padding-top: 8px;
 }
 
-/* Full-Viewport Open Mushaf Stage — Zero Scroll */
+/* Full-Viewport Open Mushaf Stage — Zero Scroll, Full Height */
 .t-stage {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding: 8px 12px;
+  padding: 6px 10px;
   overflow: hidden;
 }
 .t-stage .mushaf-v1-page {
-  width: 100%;
-  max-width: 580px;
-  min-width: 0;
+  width: auto;
+  height: 100% !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  aspect-ratio: auto !important;
   margin: 0 auto;
-  padding: 12px 20px 10px;
-  box-shadow: 0 6px 24px rgba(14, 36, 68, 0.11);
+  padding: 12px 24px 10px !important;
+  box-shadow: 0 6px 24px rgba(14, 36, 68, 0.12);
   overflow: hidden;
   border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
 }
 .t-stage .mushaf-strip {
   margin-bottom: 4px;
@@ -533,8 +536,8 @@ body.teacher-page {
   </div>
 
   <div class="t-field">
-    <label>تكرار القارئ</label>
-    <div class="t-pills" role="group" aria-label="تكرار القارئ">
+    <label>تكرار الترديد لكل آية</label>
+    <div class="t-pills" role="group" aria-label="تكرار الترديد لكل آية">
       <button type="button" class="t-pill is-active" data-repeat="1">×1</button>
       <button type="button" class="t-pill" data-repeat="2">×2</button>
       <button type="button" class="t-pill" data-repeat="3">×3</button>
@@ -638,6 +641,7 @@ body.teacher-page {
     phraseIdx: 0,
     scope: "ayah",
     repeat: 1,
+    completedRounds: 0,
     currentPage: null,
     lessonActive: false,
     isPlaying: false,
@@ -767,7 +771,7 @@ body.teacher-page {
     savePrefs();
   }
 
-  /* Fit the entire Mushaf page cleanly inside the available viewport (zero vertical & horizontal scroll) */
+  /* Fill 100% of available viewport height, derive Mushaf width & font size from it */
   function fitMushafPage() {
     const page = els.stage.querySelector(".mushaf-v1-page");
     const body = els.stage.querySelector(".mushaf-body");
@@ -776,48 +780,43 @@ body.teacher-page {
     const stageStyle = getComputedStyle(els.stage);
     const padX = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
     const padY = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
-    const availW = Math.max(240, els.stage.clientWidth - padX);
-    const availH = Math.max(260, els.stage.clientHeight - padY);
+    const availW = Math.max(260, els.stage.clientWidth - padX);
+    const availH = Math.max(280, els.stage.clientHeight - padY);
 
     const visibleLines = Array.from(body.querySelectorAll(".mline:not(.t-line-hidden)"));
     const lineCount = Math.max(1, visibleLines.length);
 
-    // Classic Madinah Mushaf aspect ratio (~0.66) for full pages, wider for short focused surahs
-    const targetW = lineCount >= 10
-      ? Math.min(availW, Math.max(320, Math.round(availH * 0.72)))
-      : Math.min(availW, 560);
+    // Full height Mushaf! Width follows authentic Madinah Mushaf proportion (~0.68 of height),
+    // capped only by available viewport width.
+    const targetW = Math.min(availW, Math.round(availH * 0.68));
     page.style.width = targetW + "px";
-    page.style.maxHeight = availH + "px";
-    page.style.height = (lineCount >= 10 ? availH : "auto") + (lineCount >= 10 ? "px" : "");
+    page.style.height = availH + "px";
 
-    const stripH = (page.querySelector(".mushaf-strip")?.offsetHeight || 26);
-    const footH  = (page.querySelector(".mushaf-footer")?.offsetHeight || 24);
+    const stripH = (page.querySelector(".mushaf-strip")?.offsetHeight || 28);
+    const footH  = (page.querySelector(".mushaf-footer")?.offsetHeight || 26);
     const pageStyle = getComputedStyle(page);
     const pagePadY = parseFloat(pageStyle.paddingTop) + parseFloat(pageStyle.paddingBottom);
-    const bodyAvailH = Math.max(160, availH - stripH - footH - pagePadY - 14);
+    const bodyAvailH = Math.max(180, availH - stripH - footH - pagePadY - 12);
     const bodyAvailW = body.clientWidth;
     if (!bodyAvailW) return;
 
-    // Initial font size bounded by BOTH vertical line slot AND horizontal width
-    const perLineH = bodyAvailH / lineCount;
-    let basePx = Math.min(28, Math.max(12, perLineH * 0.57, Math.min(26, bodyAvailW / 16.5)));
-    if (lineCount >= 10) {
-      basePx = Math.min(basePx, perLineH * 0.60);
-    }
+    // Derive font size directly from page height & width (no low 28px ceiling!)
+    const perLineH = bodyAvailH / Math.max(lineCount, 7);
+    let basePx = Math.min(44, Math.max(13, Math.min(perLineH * 0.64, bodyAvailW / 14.8)));
 
     const ayahLines = Array.from(body.querySelectorAll(".mline--ayah:not(.t-line-hidden)"));
     const basmalaLines = Array.from(body.querySelectorAll(".mline--basmala:not(.t-line-hidden)"));
     const banners = Array.from(body.querySelectorAll(".surah-banner-asset"));
     banners.forEach(b => {
-      b.style.maxHeight = Math.max(26, Math.min(44, perLineH * 1.15)) + "px";
+      b.style.maxHeight = Math.max(30, Math.min(58, perLineH * 1.15)) + "px";
     });
     basmalaLines.forEach(b => {
-      b.style.fontSize = Math.min(26, basePx * 1.05).toFixed(1) + "px";
+      b.style.fontSize = Math.min(40, basePx * 1.06).toFixed(1) + "px";
     });
 
-    // Fit horizontally per line so zero line ever overflows horizontally
+    // Fit each line horizontally to the full Mushaf width
     ayahLines.forEach(ln => {
-      ln.style.lineHeight = lineCount >= 12 ? "1.48" : "1.75";
+      ln.style.lineHeight = lineCount >= 12 ? "1.52" : "1.8";
       ln.style.fontSize = basePx.toFixed(2) + "px";
       const sw = ln.scrollWidth;
       if (sw > bodyAvailW + 1) {
@@ -826,13 +825,13 @@ body.teacher-page {
       }
     });
 
-    // Final vertical safety check: if page still slightly exceeds availH, scale uniformly
-    if (page.scrollHeight > availH + 2) {
-      const ratio = (availH - 4) / page.scrollHeight;
+    // Final vertical guard: keep total content strictly inside availH (zero clipping)
+    if (body.scrollHeight > bodyAvailH + 2) {
+      const ratio = (bodyAvailH - 4) / body.scrollHeight;
       ayahLines.forEach(ln => {
         const cur = parseFloat(ln.style.fontSize) || basePx;
         ln.style.fontSize = Math.max(11, cur * ratio).toFixed(2) + "px";
-        ln.style.lineHeight = "1.38";
+        ln.style.lineHeight = "1.4";
       });
     }
   }
@@ -856,6 +855,7 @@ body.teacher-page {
     const idx = Math.max(0, state.surahData.ayahs.findIndex(x => x.a === initialAyahNo));
     state.ayahIdx = idx;
     state.phraseIdx = 0;
+    state.completedRounds = 0;
     state.currentPage = null;
 
     updateStepUI();
@@ -1094,45 +1094,39 @@ body.teacher-page {
     const runId = ++playRunId;
     state.isPlaying = true;
 
-    const totalRepeats = state.repeat;
-    for (let rep = 1; rep <= totalRepeats; rep++) {
-      if (runId !== playRunId) return;
-      const repNote = totalRepeats > 1 ? ` (${toArNum(rep)}/${toArNum(totalRepeats)})` : "";
-      setDockStatus(`🔊 استمع للقارئ${repNote}…`);
+    const roundNote = state.repeat > 1
+      ? ` (الدورة ${toArNum(state.completedRounds + 1)} من ${toArNum(state.repeat)})`
+      : "";
+    setDockStatus(`🔊 استمع للقارئ${roundNote}…`);
 
-      await new Promise((resolve) => {
-        els.audio.src = url;
-        els.audio.onended = () => resolve();
-        els.audio.onerror = () => resolve();
+    await new Promise((resolve) => {
+      els.audio.src = url;
+      els.audio.onended = () => resolve();
+      els.audio.onerror = () => resolve();
 
-        const startPlay = () => {
-          if (runId !== playRunId) { resolve(); return; }
-          if (seg.isPhrase && seg.startMs !== null && seg.endMs !== null) {
-            els.audio.currentTime = Math.max(0, (seg.startMs - 40) / 1000);
-            const durMs = Math.max(400, (seg.endMs - seg.startMs) + 180);
-            els.audio.play().then(() => {
-              phraseTimer = setTimeout(() => {
-                els.audio.pause();
-                resolve();
-              }, durMs);
-            }).catch(() => resolve());
-          } else {
-            els.audio.play().catch(() => resolve());
-          }
-        };
-
-        if (seg.isPhrase) {
-          els.audio.onloadedmetadata = startPlay;
-          els.audio.load();
+      const startPlay = () => {
+        if (runId !== playRunId) { resolve(); return; }
+        if (seg.isPhrase && seg.startMs !== null && seg.endMs !== null) {
+          els.audio.currentTime = Math.max(0, (seg.startMs - 40) / 1000);
+          const durMs = Math.max(400, (seg.endMs - seg.startMs) + 180);
+          els.audio.play().then(() => {
+            phraseTimer = setTimeout(() => {
+              els.audio.pause();
+              resolve();
+            }, durMs);
+          }).catch(() => resolve());
         } else {
-          startPlay();
+          els.audio.play().catch(() => resolve());
         }
-      });
+      };
 
-      if (rep < totalRepeats && runId === playRunId) {
-        await new Promise(r => setTimeout(r, 420));
+      if (seg.isPhrase) {
+        els.audio.onloadedmetadata = startPlay;
+        els.audio.load();
+      } else {
+        startPlay();
       }
-    }
+    });
 
     if (runId !== playRunId) return;
     state.isPlaying = false;
@@ -1327,7 +1321,15 @@ body.teacher-page {
         playTone(523, 110, 0, 0.07);
         playTone(659, 160, 120, 0.07);
         if (state.lessonActive) {
-          if (canStepNext()) {
+          state.completedRounds++;
+          if (state.completedRounds < state.repeat) {
+            setDockStatus(`🌟 أحسنت (${toArNum(state.completedRounds)} من ${toArNum(state.repeat)}) — نكررها مرة أخرى للتثبيت…`);
+            nextStepTimer = setTimeout(() => {
+              if (!state.lessonActive) return;
+              playCurrent(true);
+            }, 850);
+          } else if (canStepNext()) {
+            state.completedRounds = 0;
             setDockStatus("🌟 أحسنت! الانتقال للتالي…");
             nextStepTimer = setTimeout(() => {
               if (!state.lessonActive) return;
@@ -1335,6 +1337,7 @@ body.teacher-page {
               playCurrent(true);
             }, 800);
           } else {
+            state.completedRounds = 0;
             setDockStatus("🎉 ما شاء الله! أتممت السورة بنجاح!");
             stopAll(false);
           }
@@ -1371,6 +1374,7 @@ body.teacher-page {
 
   function stepNav(dir, keepLesson = false) {
     stopAll(keepLesson);
+    state.completedRounds = 0;
     const s = state.surahData;
     if (!s) return;
     const seg = activeSegment();
@@ -1442,6 +1446,7 @@ body.teacher-page {
   document.querySelectorAll("[data-repeat]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.repeat = Number(btn.dataset.repeat);
+      state.completedRounds = 0;
       document.querySelectorAll("[data-repeat]").forEach(b => b.classList.toggle("is-active", b === btn));
     });
   });
