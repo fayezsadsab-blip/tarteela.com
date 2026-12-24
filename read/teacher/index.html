@@ -333,6 +333,46 @@ body.teacher-page {
   text-align: center;
   line-height: 1.5;
 }
+.t-mic-box {
+  background: #faf6eb;
+  border: 1px solid #e7decb;
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.t-mic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.t-mic-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--t-navy);
+}
+.t-mic-btn {
+  border: 1px solid var(--t-navy);
+  background: #fff;
+  color: var(--t-navy);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.t-mic-btn:hover { background: #eef3fa; }
+.t-mic-help {
+  font-size: 0.73rem;
+  color: #991b1b;
+  line-height: 1.55;
+  margin: 0;
+}
+.t-mic-help[hidden] { display: none; }
 
 /* First-time gentle guide pill (auto-dismissed after first lesson start) */
 .t-welcome {
@@ -721,6 +761,16 @@ body.teacher-page {
     <span>ابدأ الحصة بهذا النطاق</span>
   </button>
 
+  <div class="t-mic-box" id="mic-box">
+    <div class="t-mic-row">
+      <span class="t-mic-status" id="mic-status-txt">🎙️ حالة الميكروفون: بانتظار التفعيل</span>
+      <button type="button" class="t-mic-btn" id="btn-enable-mic">تفعيل الميكروفون</button>
+    </div>
+    <p class="t-mic-help" id="mic-help-txt" hidden>
+      رفض المتصفح الوصول للميكروفون. لإعادة تفعيله: اضغط أيقونة الإعدادات/القفل بجانب عنوان الموقع بالأعلى ← فعّل <strong>الميكروفون</strong> ← ثم أعد تحميل الصفحة.
+    </p>
+  </div>
+
   <p class="t-pop-privacy">
     🔒 الميكروفون اختياري ولا يعمل إلا أثناء الحصة — يُعالج الصوت لحظياً ولا يُحفظ أبداً.
   </p>
@@ -807,6 +857,9 @@ body.teacher-page {
     btnDockScope: document.getElementById("btn-dock-scope"),
     btnCloseSheet: document.getElementById("btn-close-sheet"),
     btnSheetStart: document.getElementById("btn-sheet-start"),
+    micStatusTxt: document.getElementById("mic-status-txt"),
+    btnEnableMic: document.getElementById("btn-enable-mic"),
+    micHelpTxt: document.getElementById("mic-help-txt"),
     backdrop: document.getElementById("sheet-backdrop"),
     sheet: document.getElementById("settings-sheet"),
     welcomeTip: document.getElementById("welcome-tip"),
@@ -1262,7 +1315,35 @@ body.teacher-page {
       els.selPageFrom.value = String(state.pageFrom);
       els.selPageTo.value = String(state.pageTo);
       updateScopeLabels();
+      refreshMicStatus();
     }
+  }
+
+  async function refreshMicStatus() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      els.micStatusTxt.textContent = "⚠️ المتصفح لا يدعم الميكروفون";
+      els.btnEnableMic.disabled = true;
+      return;
+    }
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        const perm = await navigator.permissions.query({ name: "microphone" });
+        if (perm.state === "granted") {
+          els.micStatusTxt.textContent = "🟢 الميكروفون مفعّل وجاهز";
+          els.btnEnableMic.textContent = "اختبار الميكروفون";
+          els.micHelpTxt.hidden = true;
+          return;
+        }
+        if (perm.state === "denied") {
+          els.micStatusTxt.textContent = "🔴 الميكروفون محظور في المتصفح";
+          els.btnEnableMic.textContent = "أعد المحاولة";
+          els.micHelpTxt.hidden = false;
+          return;
+        }
+      }
+    } catch (_) {}
+    els.micStatusTxt.textContent = "🎙️ الميكروفون جاهز للتفعيل";
+    els.btnEnableMic.textContent = "تفعيل الميكروفون";
   }
 
   function stopPlayback() {
@@ -1304,9 +1385,15 @@ body.teacher-page {
           ? { echoCancellation: true, noiseSuppression: true }
           : { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
+      els.micStatusTxt.textContent = "🟢 الميكروفون مفعّل وجاهز";
+      els.btnEnableMic.textContent = "اختبار الميكروفون";
+      els.micHelpTxt.hidden = true;
       return true;
     } catch (_) {
-      setDockStatus("⚠️ يرجى السماح بصلاحية الميكروفون للبدء بالحصة.");
+      els.micStatusTxt.textContent = "🔴 الميكروفون غير مسموح";
+      els.btnEnableMic.textContent = "أعد المحاولة";
+      els.micHelpTxt.hidden = false;
+      setDockStatus("⚠️ الميكروفون غير مفعّل — افتح «نطاق الحصة» لتفعيله");
       return false;
     }
   }
@@ -1823,6 +1910,15 @@ body.teacher-page {
   els.btnSheetStart.addEventListener("click", () => {
     if (!state.lessonActive) startLesson();
     else toggleSheet(false);
+  });
+  els.btnEnableMic.addEventListener("click", async () => {
+    unlockAudio();
+    const ok = await ensureMic(true);
+    if (ok) {
+      if (isIOS || !state.lessonActive) releaseMic();
+      playTone(659, 120, 0, 0.07);
+      setDockStatus("🟢 تم تفعيل الميكروفون بنجاح — اضغط «ابدأ الحصة»");
+    }
   });
   els.btnLesson.addEventListener("click", () => startLesson());
   els.btnRec.addEventListener("click", () => {
