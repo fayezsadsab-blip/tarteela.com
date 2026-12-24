@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/read/static/style.css">
 <style>
 :root {
@@ -43,6 +43,9 @@ html, body {
   background: var(--t-bg);
   color: var(--t-text);
   font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+html[lang="en"], html[lang="fr"] {
+  font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
 }
 
 body.teacher-page {
@@ -78,7 +81,7 @@ body.teacher-page {
   color: #fff;
   text-decoration: none;
   font-weight: 800;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   white-space: nowrap;
 }
 .t-brand img { border-radius: 6px; flex: 0 0 auto; }
@@ -93,7 +96,7 @@ body.teacher-page {
 }
 .t-top-sel {
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 700;
   color: #fff;
   background: rgba(255, 255, 255, 0.12);
@@ -102,7 +105,7 @@ body.teacher-page {
   padding: 4px 8px;
   outline: none;
   cursor: pointer;
-  max-width: 170px;
+  max-width: 175px;
 }
 .t-top-sel option {
   color: #0e2444;
@@ -145,9 +148,9 @@ body.teacher-page {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 8px;
   cursor: pointer;
   display: inline-flex;
@@ -162,6 +165,97 @@ body.teacher-page {
   background: var(--t-gold);
   border-color: var(--t-gold);
   color: #0e2444;
+}
+
+/* Shared Tarteela Language Switcher Pill */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(250, 244, 232, 0.24);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  direction: ltr;
+}
+.lang-switch button {
+  background: transparent;
+  border: 0;
+  color: #e6eef9;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.25;
+  transition: background 0.15s, color 0.15s;
+}
+.lang-switch button.is-active {
+  background: #F9CD81;
+  color: #071832;
+}
+
+/* Unified Site Navigation Popover (matches all 8 Tarteela site pages) */
+.t-nav-pop {
+  position: fixed;
+  top: 50px;
+  inset-inline-end: 12px;
+  z-index: 62;
+  width: min(300px, calc(100vw - 24px));
+  background: linear-gradient(165deg, rgba(7, 24, 50, 0.98) 0%, rgba(15, 52, 96, 0.98) 100%);
+  border: 1.5px solid rgba(249, 205, 129, 0.36);
+  border-radius: 16px;
+  padding: 12px;
+  color: #FAF4E8;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.t-nav-pop.is-open { display: flex; }
+.t-nav-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #F9CD81;
+  padding: 0 2px 4px;
+  border-bottom: 1px solid rgba(249, 205, 129, 0.2);
+}
+.t-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.t-nav-tile {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border-radius: 11px;
+  background: rgba(250, 244, 232, 0.07);
+  border: 1px solid rgba(249, 205, 129, 0.16);
+  color: #FAF4E8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-nav-tile:hover { background: rgba(249, 205, 129, 0.18); text-decoration: none; }
+.t-nav-tile.is-current {
+  background: rgba(249, 205, 129, 0.2);
+  border-color: rgba(249, 205, 129, 0.65);
+  color: #F9CD81;
+}
+.t-nav-pop-lang {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  border-top: 1px solid rgba(249, 205, 129, 0.18);
 }
 
 /* Modal Backdrop & Easy Lesson Setup Sheet */
@@ -181,7 +275,7 @@ body.teacher-page {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 60;
-  width: min(410px, calc(100vw - 24px));
+  width: min(420px, calc(100vw - 24px));
   max-height: calc(100dvh - 36px);
   overflow-y: auto;
   background: #fff;
@@ -228,7 +322,7 @@ body.teacher-page {
 .t-select {
   width: 100%;
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 700;
   color: var(--t-navy);
   background: #faf8f3;
@@ -253,13 +347,13 @@ body.teacher-page {
   border-radius: 10px;
   padding: 8px 10px;
   cursor: pointer;
-  text-align: right;
+  text-align: start;
   display: flex;
   flex-direction: column;
   gap: 1px;
   transition: all 0.15s;
 }
-.t-scope-card strong { font-size: 0.85rem; font-weight: 800; }
+.t-scope-card strong { font-size: 0.84rem; font-weight: 800; }
 .t-scope-card span   { font-size: 0.72rem; color: var(--t-muted); font-weight: 600; }
 .t-scope-card.is-active {
   background: var(--t-navy);
@@ -291,7 +385,7 @@ body.teacher-page {
   border: 0;
   background: transparent;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--t-muted);
   padding: 6px 8px;
@@ -315,7 +409,7 @@ body.teacher-page {
   background: linear-gradient(135deg, #d4af57, #b98e2f);
   color: #0e2444;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   font-weight: 800;
   padding: 10px 14px;
   border-radius: 11px;
@@ -326,13 +420,7 @@ body.teacher-page {
   gap: 7px;
 }
 .t-sheet-start svg { width: 16px; height: 16px; }
-.t-pop-privacy {
-  font-size: 0.73rem;
-  color: var(--t-muted);
-  margin: 0;
-  text-align: center;
-  line-height: 1.5;
-}
+
 .t-mic-box {
   background: #faf6eb;
   border: 1px solid #e7decb;
@@ -349,7 +437,7 @@ body.teacher-page {
   gap: 8px;
 }
 .t-mic-status {
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 700;
   color: var(--t-navy);
 }
@@ -358,7 +446,7 @@ body.teacher-page {
   background: #fff;
   color: var(--t-navy);
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 800;
   padding: 5px 10px;
   border-radius: 8px;
@@ -374,7 +462,15 @@ body.teacher-page {
 }
 .t-mic-help[hidden] { display: none; }
 
-/* First-time gentle guide pill (auto-dismissed after first lesson start) */
+.t-pop-privacy {
+  font-size: 0.73rem;
+  color: var(--t-muted);
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* First-time gentle guide pill */
 .t-welcome {
   position: fixed;
   bottom: 84px;
@@ -409,7 +505,7 @@ body.teacher-page {
   flex: 0 0 auto;
 }
 
-/* Full-Viewport Authentic Madinah Mushaf Stage */
+/* Full-Viewport Authentic Madinah Mushaf Stage (ALWAYS RTL Arabic) */
 .t-stage {
   flex: 1 1 auto;
   min-height: 0;
@@ -419,6 +515,7 @@ body.teacher-page {
   justify-content: center;
   padding: 6px 10px;
   overflow: hidden;
+  direction: rtl;
 }
 .t-stage .mushaf-v1-page {
   width: auto;
@@ -498,7 +595,7 @@ body.teacher-page {
   color: #9a6e17;
 }
 
-/* Compact Bottom Dock (RTL: Right = السابق ->, Left = <- التالي) */
+/* Compact Bottom Dock */
 .t-dock {
   flex: 0 0 auto;
   z-index: 50;
@@ -617,11 +714,17 @@ body.teacher-page {
 }
 .t-btn--ghost:hover { background: rgba(255, 255, 255, 0.2); }
 
-@media (max-width: 640px) {
+/* Flip SVG direction cleanly in LTR languages (EN / FR) */
+html[dir="ltr"] .t-flip-ltr {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 720px) {
   .t-header { padding: 6px 8px; gap: 5px; }
   .t-brand span { display: none; }
-  .t-top-sel { font-size: 0.78rem; padding: 4px 6px; max-width: 132px; }
-  .t-top-sel--page { max-width: 68px; }
+  .t-top-sel { font-size: 0.76rem; padding: 4px 6px; max-width: 122px; }
+  .t-top-sel--page { max-width: 64px; }
+  .t-head-lang { display: none; }
   .t-icon-btn { font-size: 0.75rem; padding: 4px 8px; }
   .t-icon-btn .t-hide-sm { display: none; }
   .t-stage { padding: 4px 6px; }
@@ -644,111 +747,125 @@ body.teacher-page {
 
 <header class="t-header">
   <div class="t-head-right">
-    <a class="t-brand" href="/" title="ترتيلا — الرئيسية">
-      <img src="/assets/icon.png" alt="ترتيلا" width="26" height="26">
-      <span>المصحف المعلّم</span>
+    <a class="t-brand" href="/" title="Tarteela">
+      <img src="/assets/icon.png" alt="Tarteela" width="26" height="26">
+      <span id="txt-brand">المصحف المعلّم</span>
     </a>
   </div>
 
   <div class="t-head-pickers">
-    <select id="sel-surah" class="t-top-sel" aria-label="السورة"></select>
+    <select id="sel-surah" class="t-top-sel" aria-label="Surah"></select>
     <div class="t-page-nav">
-      <button type="button" class="t-page-step" id="btn-page-prev" title="الصفحة السابقة" aria-label="الصفحة السابقة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      <button type="button" class="t-page-step" id="btn-page-prev" aria-label="Previous Page">
+        <svg class="t-flip-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
-      <select id="sel-page" class="t-top-sel t-top-sel--page" aria-label="الصفحة"></select>
-      <button type="button" class="t-page-step" id="btn-page-next" title="الصفحة التالية" aria-label="الصفحة التالية">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <select id="sel-page" class="t-top-sel t-top-sel--page" aria-label="Page"></select>
+      <button type="button" class="t-page-step" id="btn-page-next" aria-label="Next Page">
+        <svg class="t-flip-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
     </div>
   </div>
 
   <div class="t-head-left">
     <button type="button" class="t-icon-btn" id="btn-settings" aria-expanded="false" aria-controls="settings-sheet">
-      <span>⚙️</span><span class="t-hide-sm">نطاق الحصة</span>
+      <span>⚙️</span><span class="t-hide-sm" id="txt-scope-btn">نطاق الحصة</span>
     </button>
-    <a class="t-icon-btn" href="/read/" title="المصحف">المصحف</a>
+    <div class="lang-switch t-head-lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ar">عربي</button>
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="fr">FR</button>
+    </div>
+    <button type="button" class="t-icon-btn" id="btn-menu" aria-expanded="false" aria-controls="site-nav-pop">
+      <span>☰</span><span class="t-hide-sm" id="txt-menu-btn">القائمة</span>
+    </button>
   </div>
 </header>
 
-<!-- Easy Lesson Setup Sheet (accessible from Top Bar OR Bottom Scope Chip) -->
+<!-- Unified Tarteela Site Menu Popover -->
+<nav class="t-nav-pop" id="site-nav-pop" aria-label="Site Navigation">
+  <div class="t-nav-pop-head">
+    <span id="txt-nav-head">أقسام ترتيلا</span>
+    <button type="button" class="t-sheet-close" id="btn-close-nav" style="width:24px;height:24px;font-size:0.9rem;" aria-label="Close">×</button>
+  </div>
+  <div class="t-nav-grid" id="site-nav-grid"></div>
+  <div class="t-nav-pop-lang">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ar">عربي</button>
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="fr">FR</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Easy Lesson Setup Sheet -->
 <div class="t-backdrop" id="sheet-backdrop"></div>
-<aside class="t-sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-label="إعدادات حصة التعليم">
+<aside class="t-sheet" id="settings-sheet" role="dialog" aria-modal="true">
   <div class="t-sheet-head">
-    <span>إعدادات حصة التعليم</span>
-    <button type="button" class="t-sheet-close" id="btn-close-sheet" aria-label="إغلاق">×</button>
+    <span id="txt-sheet-title">إعدادات حصة التعليم</span>
+    <button type="button" class="t-sheet-close" id="btn-close-sheet" aria-label="Close">×</button>
   </div>
 
   <div class="t-field">
-    <label>اختر نطاق التسميع</label>
-    <div class="t-scope-grid" role="radiogroup" aria-label="نطاق التسميع">
+    <label id="txt-lbl-scope">اختر نطاق التسميع</label>
+    <div class="t-scope-grid" role="radiogroup">
       <button type="button" class="t-scope-card is-active" data-lscope="page">
-        <strong>كل الصفحة</strong>
-        <span id="lbl-scope-page">آيات الصفحة الحالية</span>
+        <strong id="txt-sc-page">كل الصفحة</strong>
+        <span id="lbl-scope-page">صفحة ١</span>
       </button>
       <button type="button" class="t-scope-card" data-lscope="surah">
-        <strong>كل السورة</strong>
-        <span id="lbl-scope-surah">كامل السورة الحالية</span>
+        <strong id="txt-sc-surah">كل السورة</strong>
+        <span id="lbl-scope-surah">السورة الحالية</span>
       </button>
       <button type="button" class="t-scope-card" data-lscope="ayahs">
-        <strong>نطاق آيات</strong>
-        <span>من آية إلى آية</span>
+        <strong id="txt-sc-ayahs">نطاق آيات</strong>
+        <span id="txt-sc-ayahs-sub">من آية إلى آية</span>
       </button>
       <button type="button" class="t-scope-card" data-lscope="pages">
-        <strong>نطاق صفحات</strong>
-        <span>من صفحة إلى صفحة</span>
+        <strong id="txt-sc-pages">نطاق صفحات</strong>
+        <span id="txt-sc-pages-sub">من صفحة إلى صفحة</span>
       </button>
     </div>
   </div>
 
-  <!-- Ayah Range Inputs -->
   <div class="t-range-row" id="range-ayahs" hidden>
     <div class="t-field">
-      <label for="sel-ayah-from">من الآية</label>
+      <label for="sel-ayah-from" id="txt-ayah-from">من الآية</label>
       <select id="sel-ayah-from" class="t-select"></select>
     </div>
     <div class="t-field">
-      <label for="sel-ayah-to">إلى الآية</label>
+      <label for="sel-ayah-to" id="txt-ayah-to">إلى الآية</label>
       <select id="sel-ayah-to" class="t-select"></select>
     </div>
   </div>
 
-  <!-- Page Range Inputs -->
   <div class="t-range-row" id="range-pages" hidden>
     <div class="t-field">
-      <label for="sel-page-from">من صفحة</label>
+      <label for="sel-page-from" id="txt-page-from">من صفحة</label>
       <select id="sel-page-from" class="t-select"></select>
     </div>
     <div class="t-field">
-      <label for="sel-page-to">إلى صفحة</label>
+      <label for="sel-page-to" id="txt-page-to">إلى صفحة</label>
       <select id="sel-page-to" class="t-select"></select>
     </div>
   </div>
 
   <div class="t-field">
-    <label for="sel-reciter">القارئ</label>
-    <select id="sel-reciter" class="t-select">
-      <option value="Alafasy_128kbps" data-timing="alafasy" selected>مشاري العفاسي</option>
-      <option value="Ghamadi_40kbps" data-timing="">سعد الغامدي</option>
-      <option value="Muhammad_Ayyoub_128kbps" data-timing="">محمد أيوب</option>
-      <option value="Husary_128kbps" data-timing="husary">محمود الحصري</option>
-      <option value="Minshawy_Murattal_128kbps" data-timing="">المنشاوي — مرتل</option>
-      <option value="Maher_AlMuaiqly_64kbps" data-timing="">ماهر المعيقلي</option>
-    </select>
+    <label for="sel-reciter" id="txt-lbl-reciter">القارئ</label>
+    <select id="sel-reciter" class="t-select"></select>
   </div>
 
   <div class="t-sheet-row2">
     <div class="t-field">
-      <label>الترديد</label>
-      <div class="t-pills" role="group" aria-label="طريقة الترديد">
-        <button type="button" class="t-pill is-active" data-unit="ayah">آية كاملة</button>
+      <label id="txt-lbl-unit">الترديد</label>
+      <div class="t-pills" role="group">
+        <button type="button" class="t-pill is-active" data-unit="ayah" id="txt-unit-ayah">آية كاملة</button>
         <button type="button" class="t-pill" data-unit="phrase" id="btn-unit-phrase">شطر الآية</button>
       </div>
     </div>
 
     <div class="t-field">
-      <label>التكرار لكل آية</label>
-      <div class="t-pills" role="group" aria-label="التكرار لكل آية">
+      <label id="txt-lbl-repeat">التكرار لكل آية</label>
+      <div class="t-pills" role="group">
         <button type="button" class="t-pill is-active" data-repeat="1">×1</button>
         <button type="button" class="t-pill" data-repeat="2">×2</button>
         <button type="button" class="t-pill" data-repeat="3">×3</button>
@@ -757,8 +874,8 @@ body.teacher-page {
   </div>
 
   <button type="button" class="t-sheet-start" id="btn-sheet-start">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,4 5,12 18,20"></polygon></svg>
-    <span>ابدأ الحصة بهذا النطاق</span>
+    <svg class="t-flip-ltr" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,4 5,12 18,20"></polygon></svg>
+    <span id="txt-sheet-start">ابدأ الحصة بهذا النطاق</span>
   </button>
 
   <div class="t-mic-box" id="mic-box">
@@ -766,59 +883,44 @@ body.teacher-page {
       <span class="t-mic-status" id="mic-status-txt">🎙️ حالة الميكروفون: بانتظار التفعيل</span>
       <button type="button" class="t-mic-btn" id="btn-enable-mic">تفعيل الميكروفون</button>
     </div>
-    <p class="t-mic-help" id="mic-help-txt" hidden>
-      رفض المتصفح الوصول للميكروفون. لإعادة تفعيله: اضغط أيقونة الإعدادات/القفل بجانب عنوان الموقع بالأعلى ← فعّل <strong>الميكروفون</strong> ← ثم أعد تحميل الصفحة.
-    </p>
+    <p class="t-mic-help" id="mic-help-txt" hidden></p>
   </div>
 
-  <p class="t-pop-privacy">
-    🔒 الميكروفون اختياري ولا يعمل إلا أثناء الحصة — يُعالج الصوت لحظياً ولا يُحفظ أبداً.
-  </p>
+  <p class="t-pop-privacy" id="txt-privacy"></p>
 </aside>
 
 <!-- Gentle First-Time Guide -->
 <div class="t-welcome" id="welcome-tip" hidden>
-  <span>اضغط <strong>ابدأ الحصة</strong> ← استمع للقارئ ← ردّد بعد النغمة، أو انقر على أي آية</span>
-  <button type="button" id="btn-dismiss-tip" aria-label="إغلاق التلميح">×</button>
+  <span id="txt-welcome"></span>
+  <button type="button" id="btn-dismiss-tip" aria-label="Close">×</button>
 </div>
 
-<!-- Authentic Full-Page Madinah Mushaf -->
-<main class="t-stage" id="mushaf-stage" aria-live="polite">
-  <div style="padding: 40px; text-align: center; color: #5d6879;">جارٍ تحميل صفحة المصحف…</div>
+<!-- Authentic Full-Page Madinah Mushaf (Always Arabic RTL) -->
+<main class="t-stage" id="mushaf-stage" dir="rtl" aria-live="polite">
+  <div style="padding: 40px; text-align: center; color: #5d6879;" id="txt-loading">جارٍ تحميل صفحة المصحف…</div>
 </main>
 
-<!-- Compact Bottom Dock — True Arabic RTL SVG Arrows (Right = Back, Left = Forward/Play) -->
+<!-- Compact Bottom Dock -->
 <footer class="t-dock">
   <div class="t-dock-inner">
     <div class="t-dock-top">
-      <div class="t-dock-status" id="dock-status">
-        <span>جاهز — اضغط «ابدأ الحصة»</span>
-      </div>
-      <button type="button" class="t-scope-chip" id="btn-dock-scope" title="تغيير نطاق الحصة والقارئ">
-        كل الصفحة ▾
-      </button>
+      <div class="t-dock-status" id="dock-status"></div>
+      <button type="button" class="t-scope-chip" id="btn-dock-scope"></button>
     </div>
 
     <div class="t-dock-actions">
-      <!-- Rightmost in RTL: Previous (arrow points RIGHT →) -->
-      <button type="button" class="t-btn t-btn--ghost" id="btn-prev" title="الآية السابقة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        <span>السابق</span>
+      <button type="button" class="t-btn t-btn--ghost" id="btn-prev">
+        <svg class="t-flip-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        <span id="txt-prev">السابق</span>
       </button>
 
-      <!-- Primary Lesson Button (Play triangle points LEFT ◀ for Arabic RTL) -->
-      <button type="button" class="t-btn t-btn--lesson" id="btn-lesson">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,4 5,12 18,20"></polygon></svg>
-        <span>ابدأ الحصة</span>
-      </button>
+      <button type="button" class="t-btn t-btn--lesson" id="btn-lesson"></button>
 
-      <!-- Manual Recite / Check -->
       <button type="button" class="t-btn t-btn--rec" id="btn-rec">🎙️ ردّد</button>
 
-      <!-- Leftmost in RTL: Next (arrow points LEFT ←) -->
-      <button type="button" class="t-btn t-btn--ghost" id="btn-next" title="الآية التالية">
-        <span>التالي</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <button type="button" class="t-btn t-btn--ghost" id="btn-next">
+        <span id="txt-next">التالي</span>
+        <svg class="t-flip-ltr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
     </div>
   </div>
@@ -834,8 +936,236 @@ body.teacher-page {
   const API_BASE = (params.get("api") || "https://tts.fayezam.com").replace(/\/+$/, "");
   const PREF_KEY = "tarteela-teacher-v2";
   const TIP_KEY  = "tarteela-teacher-tip-seen";
+  const LANG_KEY = "tarteela_lang";
 
-  const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,4 5,12 18,20"></polygon></svg>';
+  const RECITERS = [
+    { id: "Alafasy_128kbps", timing: "alafasy", ar: "مشاري العفاسي", en: "Mishary Alafasy", fr: "Mishary Alafasy" },
+    { id: "Ghamadi_40kbps", timing: "", ar: "سعد الغامدي", en: "Saad Al-Ghamdi", fr: "Saad Al-Ghamdi" },
+    { id: "Muhammad_Ayyoub_128kbps", timing: "", ar: "محمد أيوب", en: "Muhammad Ayyub", fr: "Muhammad Ayyub" },
+    { id: "Husary_128kbps", timing: "husary", ar: "محمود الحصري", en: "Mahmoud Al-Husary", fr: "Mahmoud Al-Housary" },
+    { id: "Minshawy_Murattal_128kbps", timing: "", ar: "المنشاوي — مرتل", en: "Al-Minshawi (Murattal)", fr: "Al-Minshawi (Murattal)" },
+    { id: "Maher_AlMuaiqly_64kbps", timing: "", ar: "ماهر المعيقلي", en: "Maher Al-Muaiqly", fr: "Maher Al-Muaiqly" },
+  ];
+
+  const SITE_LINKS = [
+    { href: "/", ar: "الرئيسية", en: "Home", fr: "Accueil" },
+    { href: "/read/", ar: "المصحف", en: "Mushaf", fr: "Moushaf" },
+    { href: "/read/teacher/", ar: "المعلّم", en: "Teacher", fr: "Enseignant", current: true },
+    { href: "/prayer-times/", ar: "مواقيت الصلاة", en: "Prayer Times", fr: "Prières" },
+    { href: "/qibla/", ar: "القبلة", en: "Qibla", fr: "Qibla" },
+    { href: "/calendar/", ar: "التقويم", en: "Calendar", fr: "Calendrier" },
+    { href: "/read/dict/", ar: "المعجم", en: "Dictionary", fr: "Lexique" },
+    { href: "/read/names/", ar: "أسماء الله الحسنى", en: "99 Names", fr: "99 Noms" },
+  ];
+
+  const I18N = {
+    ar: {
+      pageTitle: "المصحف المعلّم — ترتيلا",
+      brand: "المصحف المعلّم",
+      scopeBtn: "نطاق الحصة",
+      menuBtn: "القائمة",
+      navHead: "أقسام ترتيلا",
+      sheetTitle: "إعدادات حصة التعليم",
+      lblScope: "اختر نطاق التسميع",
+      scPage: "كل الصفحة",
+      scSurah: "كل السورة",
+      scAyahs: "نطاق آيات",
+      scAyahsSub: "من آية إلى آية",
+      scPages: "نطاق صفحات",
+      scPagesSub: "من صفحة إلى صفحة",
+      ayahFrom: "من الآية",
+      ayahTo: "إلى الآية",
+      pageFrom: "من صفحة",
+      pageTo: "إلى صفحة",
+      lblReciter: "القارئ",
+      lblUnit: "الترديد",
+      unitAyah: "آية كاملة",
+      unitPhrase: "شطر الآية",
+      lblRepeat: "التكرار لكل آية",
+      sheetStart: "ابدأ الحصة بهذا النطاق",
+      privacy: "🔒 الميكروفون اختياري ولا يعمل إلا أثناء الحصة — يُعالج الصوت لحظياً ولا يُحفظ أبداً.",
+      welcome: "اضغط <strong>ابدأ الحصة</strong> ← استمع للقارئ ← ردّد بعد النغمة، أو انقر على أي آية",
+      prev: "السابق",
+      next: "التالي",
+      startLesson: "ابدأ الحصة",
+      stopLesson: "إيقاف الحصة",
+      recite: "🎙️ ردّد",
+      checkNow: "✓ تحقق",
+      pageShort: "ص",
+      pageWord: "صفحة",
+      surahWord: "سورة",
+      ayahWord: "آية",
+      phraseWord: "الشطر",
+      allPageChip: (p) => `كل الصفحة (ص ${p})`,
+      surahChip: (n) => `سورة ${n}`,
+      ayahsChip: (n, a, b) => `${n} (${a}–${b})`,
+      pagesChip: (a, b) => `ص ${a}–${b}`,
+      micGranted: "🟢 الميكروفون مفعّل وجاهز",
+      micTest: "اختبار الميكروفون",
+      micDenied: "🔴 الميكروفون محظور في المتصفح",
+      micRetry: "أعد المحاولة",
+      micReady: "🎙️ الميكروفون جاهز للتفعيل",
+      micEnable: "تفعيل الميكروفون",
+      micUnsupported: "⚠️ المتصفح لا يدعم الميكروفون",
+      micHelp: "رفض المتصفح الوصول للميكروفون. لإعادة تفعيله: اضغط أيقونة الإعدادات/القفل بجانب عنوان الموقع بالأعلى ← فعّل <strong>الميكروفون</strong> ← ثم أعد تحميل الصفحة.",
+      micEnabledToast: "🟢 تم تفعيل الميكروفون بنجاح — اضغط «ابدأ الحصة»",
+      micNeedOpen: "⚠️ الميكروفون غير مفعّل — افتح «نطاق الحصة» لتفعيله",
+      stopped: "تم إيقاف الحصة — اضغط «ابدأ الحصة» للمتابعة",
+      listeningReciter: (r) => `🔊 استمع للقارئ${r}…`,
+      roundOf: (a, b) => ` (الدورة ${a} من ${b})`,
+      yourTurnManual: "دورك الآن — اضغط «ردّد» للتسميع",
+      yourTurnLive: "🎙️ دورك الآن — ردّد الآية…",
+      noSpeechRepeat: "لم يُسمع صوت — سيعيد القارئ الآية الآن…",
+      noSpeechOnce: "لم يُسمع صوت — اضغط للمحاولة مرة أخرى",
+      tooShort: "التسجيل قصير جداً — حاول مرة أخرى",
+      checking: "⏳ جارٍ التحقق من التلاوة…",
+      goodRepeat: (a, b) => `🌟 أحسنت (${a} من ${b}) — نكررها للتثبيت…`,
+      goodNext: "🌟 أحسنت! الانتقال للتالي…",
+      goodDone: "🎉 ما شاء الله! أتممت نطاق الحصة بنجاح!",
+      goodOnce: "🌟 أحسنت! تلاوة صحيحة بالكامل",
+      errRepeat: (m) => `🔴 خطأ في ${m} كلمة — استمع وأعد المحاولة…`,
+      errOnce: (m) => `🔴 خطأ في ${m} كلمة — انقر على الكلمة الحمراء للاستماع`,
+      netErr: "⚠️ تعذّر الاتصال مؤقتاً — حاول مرة أخرى",
+    },
+    en: {
+      pageTitle: "Teaching Mushaf — Tarteela",
+      brand: "Teaching Mushaf",
+      scopeBtn: "Lesson Scope",
+      menuBtn: "Menu",
+      navHead: "Tarteela Sections",
+      sheetTitle: "Lesson Settings",
+      lblScope: "Choose recitation scope",
+      scPage: "Full Page",
+      scSurah: "Full Surah",
+      scAyahs: "Ayah Range",
+      scAyahsSub: "From ayah to ayah",
+      scPages: "Page Range",
+      scPagesSub: "From page to page",
+      ayahFrom: "From Ayah",
+      ayahTo: "To Ayah",
+      pageFrom: "From Page",
+      pageTo: "To Page",
+      lblReciter: "Reciter",
+      lblUnit: "Recitation Unit",
+      unitAyah: "Full Ayah",
+      unitPhrase: "By Phrase",
+      lblRepeat: "Repeat per Ayah",
+      sheetStart: "Start Lesson with This Scope",
+      privacy: "🔒 Microphone is optional and only active during a lesson — audio is processed transiently and never stored.",
+      welcome: "Tap <strong>Start Lesson</strong> → listen → repeat after the chime, or tap any ayah",
+      prev: "Prev",
+      next: "Next",
+      startLesson: "Start Lesson",
+      stopLesson: "Stop Lesson",
+      recite: "🎙️ Recite",
+      checkNow: "✓ Check",
+      pageShort: "P.",
+      pageWord: "Page",
+      surahWord: "Surah",
+      ayahWord: "Ayah",
+      phraseWord: "Phrase",
+      allPageChip: (p) => `Full Page (P. ${p})`,
+      surahChip: (n) => `Surah ${n}`,
+      ayahsChip: (n, a, b) => `${n} (${a}–${b})`,
+      pagesChip: (a, b) => `P. ${a}–${b}`,
+      micGranted: "🟢 Microphone enabled & ready",
+      micTest: "Test Mic",
+      micDenied: "🔴 Microphone blocked by browser",
+      micRetry: "Try Again",
+      micReady: "🎙️ Microphone ready to enable",
+      micEnable: "Enable Mic",
+      micUnsupported: "⚠️ Browser does not support microphone",
+      micHelp: "Your browser blocked microphone access. Tap the lock/settings icon in the address bar → allow <strong>Microphone</strong> → reload the page.",
+      micEnabledToast: "🟢 Microphone enabled — tap Start Lesson",
+      micNeedOpen: "⚠️ Microphone not enabled — open Lesson Scope to enable",
+      stopped: "Lesson paused — tap Start Lesson to continue",
+      listeningReciter: (r) => `🔊 Listen to reciter${r}…`,
+      roundOf: (a, b) => ` (Round ${a}/${b})`,
+      yourTurnManual: "Your turn — tap Recite",
+      yourTurnLive: "🎙️ Your turn — recite now…",
+      noSpeechRepeat: "No voice heard — repeating ayah…",
+      noSpeechOnce: "No voice heard — tap to try again",
+      tooShort: "Recording too short — try again",
+      checking: "⏳ Checking your recitation…",
+      goodRepeat: (a, b) => `🌟 Well done (${a}/${b}) — repeating to reinforce…`,
+      goodNext: "🌟 Well done! Moving to next…",
+      goodDone: "🎉 MashaAllah! Lesson scope completed!",
+      goodOnce: "🌟 Well done! 100% accurate",
+      errRepeat: (m) => `🔴 ${m} word(s) need correction — listen & retry…`,
+      errOnce: (m) => `🔴 ${m} word(s) need correction — tap red word to hear`,
+      netErr: "⚠️ Temporary connection issue — please retry",
+    },
+    fr: {
+      pageTitle: "Moushaf Enseignant — Tarteela",
+      brand: "Moushaf Enseignant",
+      scopeBtn: "Portée",
+      menuBtn: "Menu",
+      navHead: "Sections Tarteela",
+      sheetTitle: "Paramètres de la séance",
+      lblScope: "Choisir la portée",
+      scPage: "Page entière",
+      scSurah: "Sourate entière",
+      scAyahs: "Plage de versets",
+      scAyahsSub: "D'un verset à l'autre",
+      scPages: "Plage de pages",
+      scPagesSub: "D'une page à l'autre",
+      ayahFrom: "Du verset",
+      ayahTo: "Au verset",
+      pageFrom: "De la page",
+      pageTo: "À la page",
+      lblReciter: "Récitateur",
+      lblUnit: "Découpage",
+      unitAyah: "Verset entier",
+      unitPhrase: "Par segment",
+      lblRepeat: "Répétitions",
+      sheetStart: "Démarrer la séance",
+      privacy: "🔒 Le micro est optionnel et actif uniquement pendant la séance — l'audio n'est jamais enregistré.",
+      welcome: "Appuyez sur <strong>Démarrer</strong> → écoutez → répétez après le bip, ou touchez un verset",
+      prev: "Préc.",
+      next: "Suiv.",
+      startLesson: "Démarrer",
+      stopLesson: "Arrêter",
+      recite: "🎙️ Réciter",
+      checkNow: "✓ Vérifier",
+      pageShort: "P.",
+      pageWord: "Page",
+      surahWord: "Sourate",
+      ayahWord: "Verset",
+      phraseWord: "Segment",
+      allPageChip: (p) => `Page entière (P. ${p})`,
+      surahChip: (n) => `Sourate ${n}`,
+      ayahsChip: (n, a, b) => `${n} (${a}–${b})`,
+      pagesChip: (a, b) => `P. ${a}–${b}`,
+      micGranted: "🟢 Micro activé et prêt",
+      micTest: "Tester",
+      micDenied: "🔴 Micro bloqué par le navigateur",
+      micRetry: "Réessayer",
+      micReady: "🎙️ Micro prêt à être activé",
+      micEnable: "Activer le micro",
+      micUnsupported: "⚠️ Navigateur non compatible avec le micro",
+      micHelp: "Le navigateur bloque le micro. Touchez l'icône de cadenas/paramètres dans la barre d'adresse → autorisez le <strong>Microphone</strong> → rechargez.",
+      micEnabledToast: "🟢 Micro activé — appuyez sur Démarrer",
+      micNeedOpen: "⚠️ Micro non activé — ouvrez « Portée » pour l'activer",
+      stopped: "Séance en pause — appuyez sur Démarrer",
+      listeningReciter: (r) => `🔊 Écoutez le récitateur${r}…`,
+      roundOf: (a, b) => ` (Tour ${a}/${b})`,
+      yourTurnManual: "À vous — appuyez sur Réciter",
+      yourTurnLive: "🎙️ À vous — récitez maintenant…",
+      noSpeechRepeat: "Aucune voix détectée — répétition…",
+      noSpeechOnce: "Aucune voix détectée — réessayez",
+      tooShort: "Enregistrement trop court — réessayez",
+      checking: "⏳ Vérification en cours…",
+      goodRepeat: (a, b) => `🌟 Bravo (${a}/${b}) — nouvelle répétition…`,
+      goodNext: "🌟 Bravo ! Passage au suivant…",
+      goodDone: "🎉 MashaAllah ! Séance terminée avec succès !",
+      goodOnce: "🌟 Bravo ! Récitation parfaite",
+      errRepeat: (m) => `🔴 ${m} mot(s) à corriger — écoutez et réessayez…`,
+      errOnce: (m) => `🔴 ${m} mot(s) à corriger — touchez un mot rouge`,
+      netErr: "⚠️ Problème de connexion — veuillez réessayer",
+    },
+  };
+
+  const PLAY_SVG = '<svg class="t-flip-ltr" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,4 5,12 18,20"></polygon></svg>';
   const STOP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>';
 
   const els = {
@@ -854,6 +1184,10 @@ body.teacher-page {
     lblScopeSurah: document.getElementById("lbl-scope-surah"),
     btnUnitPhrase: document.getElementById("btn-unit-phrase"),
     btnSettings: document.getElementById("btn-settings"),
+    btnMenu: document.getElementById("btn-menu"),
+    btnCloseNav: document.getElementById("btn-close-nav"),
+    siteNavPop: document.getElementById("site-nav-pop"),
+    siteNavGrid: document.getElementById("site-nav-grid"),
     btnDockScope: document.getElementById("btn-dock-scope"),
     btnCloseSheet: document.getElementById("btn-close-sheet"),
     btnSheetStart: document.getElementById("btn-sheet-start"),
@@ -875,23 +1209,26 @@ body.teacher-page {
 
   let SURAHS_INDEX = [];
   let SURAHS_BY_ID = {};
-  let PAGES_MAP = {};        // "1".."604" -> [[s, a, wc], ...]
-  let PAGES_META = {};       // "1".."604" -> [surahName, firstWords]
+  let PAGES_MAP = {};
+  let PAGES_META = {};
   const surahCache = {};
   const pageCache = {};
 
+  let currentLang = "ar";
+  function L() { return I18N[currentLang] || I18N.ar; }
+
   const state = {
-    lessonScope: "page",     // 'page' | 'surah' | 'ayahs' | 'pages'
+    lessonScope: "page",
     surahId: 1,
     pageNo: 1,
     ayahFrom: 1,
     ayahTo: 7,
     pageFrom: 1,
     pageTo: 2,
-    unit: "ayah",            // 'ayah' | 'phrase'
+    unit: "ayah",
     repeat: 1,
     completedRounds: 0,
-    queue: [],               // [{ s, a, p, wc }]
+    queue: [],
     qIdx: 0,
     phraseIdx: 0,
     renderedPage: null,
@@ -931,7 +1268,107 @@ body.teacher-page {
   }
 
   function pad3(n) { return String(n).padStart(3, "0"); }
-  function toArNum(n) { return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]); }
+  function fmtNum(n) {
+    return currentLang === "ar"
+      ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d])
+      : String(n);
+  }
+  function surahLabel(s) {
+    if (!s) return "";
+    return currentLang === "ar" ? s.name_ar : (s.name_en || s.name_ar);
+  }
+
+  function renderSiteNav() {
+    els.siteNavGrid.innerHTML = SITE_LINKS.map(item =>
+      `<a class="t-nav-tile ${item.current ? "is-current" : ""}" href="${item.href}">${item[currentLang]}</a>`
+    ).join("");
+  }
+
+  function renderRecitersSelect() {
+    const prev = els.selReciter.value || "Alafasy_128kbps";
+    els.selReciter.innerHTML = RECITERS.map(r =>
+      `<option value="${r.id}" data-timing="${r.timing}">${r[currentLang]}</option>`
+    ).join("");
+    if (RECITERS.some(r => r.id === prev)) els.selReciter.value = prev;
+  }
+
+  function renderSurahAndPageSelects() {
+    if (!SURAHS_INDEX.length) return;
+    const prevS = String(state.surahId);
+    const prevP = String(state.pageNo);
+    els.selSurah.innerHTML = SURAHS_INDEX.map(s =>
+      currentLang === "ar"
+        ? `<option value="${s.id}">${fmtNum(s.id)}. ${s.name_ar}</option>`
+        : `<option value="${s.id}">${s.id}. ${s.name_en}</option>`
+    ).join("");
+    els.selSurah.value = prevS;
+
+    const pShort = L().pageShort;
+    const topPageOpts = [];
+    const rangePageOpts = [];
+    for (let p = 1; p <= 604; p++) {
+      topPageOpts.push(`<option value="${p}">${pShort} ${fmtNum(p)}</option>`);
+      const m = PAGES_META[String(p)];
+      const desc = m ? ` · ${m[0]} — ${m[1]}` : "";
+      rangePageOpts.push(`<option value="${p}">${pShort} ${fmtNum(p)}${desc}</option>`);
+    }
+    els.selPage.innerHTML = topPageOpts.join("");
+    els.selPage.value = prevP;
+    const rHtml = rangePageOpts.join("");
+    els.selPageFrom.innerHTML = rHtml;
+    els.selPageTo.innerHTML = rHtml;
+    els.selPageFrom.value = String(state.pageFrom);
+    els.selPageTo.value = String(state.pageTo);
+  }
+
+  function applyLang(lang) {
+    currentLang = (lang === "en" || lang === "fr") ? lang : "ar";
+    const t = L();
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+    document.title = t.pageTitle;
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.setLang === currentLang);
+    });
+
+    document.getElementById("txt-brand").textContent = t.brand;
+    document.getElementById("txt-scope-btn").textContent = t.scopeBtn;
+    document.getElementById("txt-menu-btn").textContent = t.menuBtn;
+    document.getElementById("txt-nav-head").textContent = t.navHead;
+    document.getElementById("txt-sheet-title").textContent = t.sheetTitle;
+    document.getElementById("txt-lbl-scope").textContent = t.lblScope;
+    document.getElementById("txt-sc-page").textContent = t.scPage;
+    document.getElementById("txt-sc-surah").textContent = t.scSurah;
+    document.getElementById("txt-sc-ayahs").textContent = t.scAyahs;
+    document.getElementById("txt-sc-ayahs-sub").textContent = t.scAyahsSub;
+    document.getElementById("txt-sc-pages").textContent = t.scPages;
+    document.getElementById("txt-sc-pages-sub").textContent = t.scPagesSub;
+    document.getElementById("txt-ayah-from").textContent = t.ayahFrom;
+    document.getElementById("txt-ayah-to").textContent = t.ayahTo;
+    document.getElementById("txt-page-from").textContent = t.pageFrom;
+    document.getElementById("txt-page-to").textContent = t.pageTo;
+    document.getElementById("txt-lbl-reciter").textContent = t.lblReciter;
+    document.getElementById("txt-lbl-unit").textContent = t.lblUnit;
+    document.getElementById("txt-unit-ayah").textContent = t.unitAyah;
+    document.getElementById("btn-unit-phrase").textContent = t.unitPhrase;
+    document.getElementById("txt-lbl-repeat").textContent = t.lblRepeat;
+    document.getElementById("txt-sheet-start").textContent = t.sheetStart;
+    document.getElementById("txt-privacy").textContent = t.privacy;
+    document.getElementById("txt-welcome").innerHTML = t.welcome;
+    document.getElementById("txt-prev").textContent = t.prev;
+    document.getElementById("txt-next").textContent = t.next;
+    els.micHelpTxt.innerHTML = t.micHelp;
+
+    renderSiteNav();
+    renderRecitersSelect();
+    renderSurahAndPageSelects();
+    populateAyahRangeSelectors(state.surahId);
+    refreshMicStatus();
+    if (!state.isRecording) els.btnRec.textContent = t.recite;
+    updateStepUI();
+  }
 
   function savePrefs() {
     try {
@@ -972,9 +1409,7 @@ body.teacher-page {
     } catch (_) {}
   }
 
-  function currentItem() {
-    return state.queue[state.qIdx] || null;
-  }
+  function currentItem() { return state.queue[state.qIdx] || null; }
 
   function timingKey() {
     const opt = els.selReciter.selectedOptions[0];
@@ -1045,7 +1480,7 @@ body.teacher-page {
     const opts = [];
     for (let i = 1; i <= s.ayah_count; i++) {
       const txt = snips[i] ? ` — ${snips[i]}` : "";
-      opts.push(`<option value="${i}">${toArNum(i)}.${txt}</option>`);
+      opts.push(`<option value="${i}">${fmtNum(i)}.${txt}</option>`);
     }
     const html = opts.join("");
     els.selAyahFrom.innerHTML = html;
@@ -1103,16 +1538,17 @@ body.teacher-page {
   }
 
   function updateScopeLabels() {
+    const t = L();
     const s = SURAHS_BY_ID[state.surahId];
-    const sName = s ? s.name_ar : "";
-    els.lblScopePage.textContent = `صفحة ${toArNum(state.pageNo)}`;
-    els.lblScopeSurah.textContent = sName ? `سورة ${sName}` : "السورة الحالية";
+    const sName = surahLabel(s);
+    els.lblScopePage.textContent = `${t.pageWord} ${fmtNum(state.pageNo)}`;
+    els.lblScopeSurah.textContent = sName ? `${t.surahWord} ${sName}` : t.scSurah;
 
     let chip = "";
-    if (state.lessonScope === "page") chip = `كل الصفحة (ص ${toArNum(state.pageNo)})`;
-    else if (state.lessonScope === "surah") chip = `سورة ${sName}`;
-    else if (state.lessonScope === "ayahs") chip = `${sName} (${toArNum(state.ayahFrom)}–${toArNum(state.ayahTo)})`;
-    else if (state.lessonScope === "pages") chip = `ص ${toArNum(state.pageFrom)}–${toArNum(state.pageTo)}`;
+    if (state.lessonScope === "page") chip = t.allPageChip(fmtNum(state.pageNo));
+    else if (state.lessonScope === "surah") chip = t.surahChip(sName);
+    else if (state.lessonScope === "ayahs") chip = t.ayahsChip(sName, fmtNum(state.ayahFrom), fmtNum(state.ayahTo));
+    else if (state.lessonScope === "pages") chip = t.pagesChip(fmtNum(state.pageFrom), fmtNum(state.pageTo));
     els.btnDockScope.textContent = `${chip} ▾`;
 
     document.querySelectorAll("[data-lscope]").forEach(btn => {
@@ -1122,13 +1558,12 @@ body.teacher-page {
     els.rangePages.hidden = (state.lessonScope !== "pages");
   }
 
-  function setDockStatus(html) {
-    els.dockStatus.innerHTML = html;
-  }
+  function setDockStatus(html) { els.dockStatus.innerHTML = html; }
 
   function updateStepUI() {
     const item = currentItem();
     if (!item) return;
+    const t = L();
     const s = SURAHS_BY_ID[item.s];
     const seg = activeSegment();
     state.surahId = item.s;
@@ -1141,19 +1576,18 @@ body.teacher-page {
 
     els.btnLesson.classList.toggle("is-active", state.lessonActive);
     els.btnLesson.innerHTML = state.lessonActive
-      ? `${STOP_SVG}<span>إيقاف الحصة</span>`
-      : `${PLAY_SVG}<span>ابدأ الحصة</span>`;
+      ? `${STOP_SVG}<span>${t.stopLesson}</span>`
+      : `${PLAY_SVG}<span>${t.startLesson}</span>`;
     els.btnPrev.disabled = (state.qIdx === 0 && (!seg.isPhrase || state.phraseIdx === 0));
     els.btnNext.disabled = (state.qIdx === state.queue.length - 1 && (!seg.isPhrase || state.phraseIdx >= seg.phraseCount - 1));
 
     if (!state.lessonActive && !state.isPlaying && !state.isRecording && !state.isAnalyzing) {
-      const segTxt = seg.isPhrase ? ` · الشطر ${toArNum(seg.phraseNo)}/${toArNum(seg.phraseCount)}` : "";
-      setDockStatus(`سورة ${s ? s.name_ar : ""} · آية ${toArNum(item.a)} (${toArNum(state.qIdx + 1)}/${toArNum(state.queue.length)})${segTxt}`);
+      const segTxt = seg.isPhrase ? ` · ${t.phraseWord} ${fmtNum(seg.phraseNo)}/${fmtNum(seg.phraseCount)}` : "";
+      setDockStatus(`${t.surahWord} ${surahLabel(s)} · ${t.ayahWord} ${fmtNum(item.a)} (${fmtNum(state.qIdx + 1)}/${fmtNum(state.queue.length)})${segTxt}`);
     }
     savePrefs();
   }
 
-  /* Fill 100% of available viewport height with authentic Madinah Mushaf proportions */
   function fitMushafPage() {
     const page = els.stage.querySelector(".mushaf-v1-page");
     const body = els.stage.querySelector(".mushaf-body");
@@ -1227,12 +1661,11 @@ body.teacher-page {
 
     if (!pageCache[pageNo]) {
       const res = await fetch(`/read/pages/${pad3(pageNo)}.html`);
-      if (!res.ok) throw new Error("تعذّر تحميل صفحة المصحف");
+      if (!res.ok) throw new Error("Failed to load Mushaf page");
       pageCache[pageNo] = await res.text();
     }
     els.stage.innerHTML = pageCache[pageNo];
 
-    // Tag 1-based word positions per ayah (preserving 100% authentic Madinah Mushaf page!)
     const counters = {};
     els.stage.querySelectorAll(".word").forEach(sp => {
       const key = sp.dataset.ayah || "";
@@ -1240,7 +1673,6 @@ body.teacher-page {
       sp.dataset.pos = String(counters[key]);
     });
 
-    // Clicking any ayah on the Mushaf jumps to it directly
     els.stage.querySelectorAll(".word, .end-mark").forEach(el => {
       el.addEventListener("click", async () => {
         const ref = el.dataset.ayah || "";
@@ -1251,7 +1683,6 @@ body.teacher-page {
 
         let idx = state.queue.findIndex(x => x.s === sNo && x.a === aNo);
         if (idx < 0) {
-          // Clicked an ayah outside current range -> switch cleanly to current page scope starting at that ayah
           state.lessonScope = "page";
           state.pageNo = pageNo;
           state.surahId = sNo;
@@ -1265,9 +1696,7 @@ body.teacher-page {
         await ensureSurahData(sNo);
         updateStepUI();
         applyHighlights();
-        if (wasMissed || state.lessonActive) {
-          playCurrent(state.lessonActive);
-        }
+        if (wasMissed || state.lessonActive) playCurrent(state.lessonActive);
       });
     });
 
@@ -1290,13 +1719,9 @@ body.teacher-page {
       const pos = Number(sp.dataset.pos || 0);
       const gradeKey = `${ref}:${pos}`;
       const grade = state.wordGrades[gradeKey];
-      if (grade === "correct") {
-        sp.classList.add("t-w-correct");
-      } else if (grade === "missed") {
-        sp.classList.add("t-w-missed");
-      } else if (ref === targetRef && pos >= seg.wordStart && pos <= seg.wordEnd) {
-        sp.classList.add("t-w-active");
-      }
+      if (grade === "correct") sp.classList.add("t-w-correct");
+      else if (grade === "missed") sp.classList.add("t-w-missed");
+      else if (ref === targetRef && pos >= seg.wordStart && pos <= seg.wordEnd) sp.classList.add("t-w-active");
     });
 
     els.stage.querySelectorAll(".end-mark").forEach(em => {
@@ -1304,8 +1729,17 @@ body.teacher-page {
     });
   }
 
+  function toggleNav(force) {
+    const open = typeof force === "boolean" ? force : !els.siteNavPop.classList.contains("is-open");
+    if (open) toggleSheet(false);
+    els.siteNavPop.classList.toggle("is-open", open);
+    els.btnMenu.classList.toggle("is-open", open);
+    els.btnMenu.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
   function toggleSheet(force) {
     const open = typeof force === "boolean" ? force : !els.sheet.classList.contains("is-open");
+    if (open) toggleNav(false);
     els.sheet.classList.toggle("is-open", open);
     els.backdrop.classList.toggle("is-open", open);
     els.btnSettings.classList.toggle("is-open", open);
@@ -1320,8 +1754,9 @@ body.teacher-page {
   }
 
   async function refreshMicStatus() {
+    const t = L();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      els.micStatusTxt.textContent = "⚠️ المتصفح لا يدعم الميكروفون";
+      els.micStatusTxt.textContent = t.micUnsupported;
       els.btnEnableMic.disabled = true;
       return;
     }
@@ -1329,21 +1764,21 @@ body.teacher-page {
       if (navigator.permissions && navigator.permissions.query) {
         const perm = await navigator.permissions.query({ name: "microphone" });
         if (perm.state === "granted") {
-          els.micStatusTxt.textContent = "🟢 الميكروفون مفعّل وجاهز";
-          els.btnEnableMic.textContent = "اختبار الميكروفون";
+          els.micStatusTxt.textContent = t.micGranted;
+          els.btnEnableMic.textContent = t.micTest;
           els.micHelpTxt.hidden = true;
           return;
         }
         if (perm.state === "denied") {
-          els.micStatusTxt.textContent = "🔴 الميكروفون محظور في المتصفح";
-          els.btnEnableMic.textContent = "أعد المحاولة";
+          els.micStatusTxt.textContent = t.micDenied;
+          els.btnEnableMic.textContent = t.micRetry;
           els.micHelpTxt.hidden = false;
           return;
         }
       }
     } catch (_) {}
-    els.micStatusTxt.textContent = "🎙️ الميكروفون جاهز للتفعيل";
-    els.btnEnableMic.textContent = "تفعيل الميكروفون";
+    els.micStatusTxt.textContent = t.micReady;
+    els.btnEnableMic.textContent = t.micEnable;
   }
 
   function stopPlayback() {
@@ -1370,13 +1805,14 @@ body.teacher-page {
   }
 
   async function ensureMic(forceFresh = false) {
+    const t = L();
     const existingTrack = mediaStream && mediaStream.getAudioTracks && mediaStream.getAudioTracks()[0];
     if (!forceFresh && mediaStream && mediaStream.active && existingTrack && existingTrack.readyState === "live" && !existingTrack.muted) {
       return true;
     }
     releaseMic();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setDockStatus("⚠️ المتصفح لا يدعم التسجيل الصوتي هنا.");
+      setDockStatus(t.micUnsupported);
       return false;
     }
     try {
@@ -1385,15 +1821,15 @@ body.teacher-page {
           ? { echoCancellation: true, noiseSuppression: true }
           : { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
-      els.micStatusTxt.textContent = "🟢 الميكروفون مفعّل وجاهز";
-      els.btnEnableMic.textContent = "اختبار الميكروفون";
+      els.micStatusTxt.textContent = t.micGranted;
+      els.btnEnableMic.textContent = t.micTest;
       els.micHelpTxt.hidden = true;
       return true;
     } catch (_) {
-      els.micStatusTxt.textContent = "🔴 الميكروفون غير مسموح";
-      els.btnEnableMic.textContent = "أعد المحاولة";
+      els.micStatusTxt.textContent = t.micDenied;
+      els.btnEnableMic.textContent = t.micRetry;
       els.micHelpTxt.hidden = false;
-      setDockStatus("⚠️ الميكروفون غير مفعّل — افتح «نطاق الحصة» لتفعيله");
+      setDockStatus(t.micNeedOpen);
       return false;
     }
   }
@@ -1407,7 +1843,7 @@ body.teacher-page {
     stopMeter();
     state.isRecording = false;
     els.btnRec.classList.remove("is-recording");
-    els.btnRec.textContent = "🎙️ ردّد";
+    els.btnRec.textContent = L().recite;
     if (!keepLesson) {
       state.lessonActive = false;
       releaseMic();
@@ -1418,15 +1854,16 @@ body.teacher-page {
   async function startLesson() {
     unlockAudio();
     toggleSheet(false);
+    toggleNav(false);
     dismissWelcome();
     if (state.lessonActive) {
       stopAll(false);
-      setDockStatus("تم إيقاف الحصة — اضغط «ابدأ الحصة» للمتابعة");
+      setDockStatus(L().stopped);
       return;
     }
     const ok = await ensureMic(false);
     if (!ok) return;
-    if (isIOS) releaseMic(); // Release before reciter audio so iOS plays loudly on speaker; re-acquired cleanly on record
+    if (isIOS) releaseMic();
     state.lessonActive = true;
     updateStepUI();
     playCurrent(true);
@@ -1441,6 +1878,7 @@ body.teacher-page {
     await loadMushafPage(item.p);
     updateStepUI();
 
+    const t = L();
     const seg = activeSegment();
     const folder = els.selReciter.value;
     const url = `https://everyayah.com/data/${folder}/${pad3(item.s)}${pad3(item.a)}.mp3`;
@@ -1448,9 +1886,9 @@ body.teacher-page {
     state.isPlaying = true;
 
     const roundNote = state.repeat > 1
-      ? ` (الدورة ${toArNum(state.completedRounds + 1)} من ${toArNum(state.repeat)})`
+      ? t.roundOf(fmtNum(state.completedRounds + 1), fmtNum(state.repeat))
       : "";
-    setDockStatus(`🔊 استمع للقارئ${roundNote}…`);
+    setDockStatus(t.listeningReciter(roundNote));
 
     await new Promise((resolve) => {
       els.audio.src = url;
@@ -1488,7 +1926,7 @@ body.teacher-page {
       playTone(880, 100, 0, 0.06);
       startRecording();
     } else {
-      setDockStatus("دورك الآن — اضغط «ردّد» للتسميع");
+      setDockStatus(L().yourTurnManual);
     }
   }
 
@@ -1496,14 +1934,12 @@ body.teacher-page {
     if (state.isAnalyzing) return;
     unlockAudio();
     toggleSheet(false);
+    toggleNav(false);
     dismissWelcome();
     stopPlayback();
 
     const ok = await ensureMic(isIOS);
-    if (!ok) {
-      stopAll(false);
-      return;
-    }
+    if (!ok) { stopAll(false); return; }
 
     const item = currentItem();
     if (!item) return;
@@ -1536,20 +1972,21 @@ body.teacher-page {
     mediaRecorder.onstop = async () => {
       stopMeter();
       if (!state.lessonActive || isIOS) releaseMic();
+      const t = L();
       if (vadTimedOutNoSpeech) {
         if (state.lessonActive) {
-          setDockStatus("لم يُسمع صوت — سيعيد القارئ الآية الآن…");
+          setDockStatus(t.noSpeechRepeat);
           nextStepTimer = setTimeout(() => {
             if (state.lessonActive) playCurrent(true);
           }, 900);
         } else {
-          setDockStatus("لم يُسمع صوت — اضغط للمحاولة مرة أخرى");
+          setDockStatus(t.noSpeechOnce);
         }
         return;
       }
       const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || chosenMime || "audio/mp4" });
       if (blob.size < 300) {
-        setDockStatus("التسجيل قصير جداً — حاول مرة أخرى");
+        setDockStatus(t.tooShort);
         return;
       }
       await submitForGrading({
@@ -1561,14 +1998,13 @@ body.teacher-page {
       });
     };
 
-    // On iOS Safari, start() without timeslice produces clean, valid MP4/AAC containers
     if (isIOS) mediaRecorder.start();
     else mediaRecorder.start(250);
 
     state.isRecording = true;
     els.btnRec.classList.add("is-recording");
-    els.btnRec.textContent = "✓ تحقق";
-    setDockStatus(`<span>🎙️ دورك الآن — ردّد الآية…</span><span class="t-wave" id="live-wave"><span></span><span></span><span></span><span></span></span>`);
+    els.btnRec.textContent = L().checkNow;
+    setDockStatus(`<span>${L().yourTurnLive}</span><span class="t-wave" id="live-wave"><span></span><span></span><span></span><span></span></span>`);
 
     try {
       const ctx = unlockAudio();
@@ -1625,7 +2061,6 @@ body.teacher-page {
               stopRecordingAndGrade();
               return;
             }
-            // Only auto-timeout for silence if the mic analyser is actually receiving live audio samples
             if (!speechStarted && everSawSignal && elapsed > 9500) {
               vadTimedOutNoSpeech = true;
               stopRecordingAndGrade();
@@ -1643,17 +2078,15 @@ body.teacher-page {
     if (!state.isRecording || !mediaRecorder) return;
     state.isRecording = false;
     els.btnRec.classList.remove("is-recording");
-    els.btnRec.textContent = "🎙️ ردّد";
-    if (mediaRecorder.state !== "inactive") {
-      mediaRecorder.stop();
-    }
+    els.btnRec.textContent = L().recite;
+    if (mediaRecorder.state !== "inactive") mediaRecorder.stop();
   }
 
   async function callCheckEndpoint(rec, engine) {
-    const t = (rec.blob.type || "").toLowerCase();
-    const ext = (t.includes("mp4") || t.includes("aac")) ? ".m4a"
-              : t.includes("ogg") ? ".ogg"
-              : t.includes("wav") ? ".wav"
+    const tp = (rec.blob.type || "").toLowerCase();
+    const ext = (tp.includes("mp4") || tp.includes("aac")) ? ".m4a"
+              : tp.includes("ogg") ? ".ogg"
+              : tp.includes("wav") ? ".wav"
               : ".webm";
     const fd = new FormData();
     fd.append("audio", rec.blob, "recitation" + ext);
@@ -1664,10 +2097,7 @@ body.teacher-page {
     if (rec.wordStart !== null) fd.append("word_start", String(rec.wordStart));
     if (rec.wordEnd !== null) fd.append("word_end", String(rec.wordEnd));
 
-    const resp = await fetch(`${API_BASE}/api/tarteela/check`, {
-      method: "POST",
-      body: fd,
-    });
+    const resp = await fetch(`${API_BASE}/api/tarteela/check`, { method: "POST", body: fd });
     const data = await resp.json();
     if (!resp.ok || !data.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
     return data;
@@ -1676,7 +2106,7 @@ body.teacher-page {
   async function submitForGrading(rec) {
     state.isAnalyzing = true;
     els.btnRec.disabled = true;
-    setDockStatus("⏳ جارٍ التحقق من التلاوة…");
+    setDockStatus(L().checking);
 
     try {
       let data;
@@ -1691,6 +2121,7 @@ body.teacher-page {
       });
       applyHighlights();
 
+      const t = L();
       const missed = data.score.total - data.score.correct;
       if (missed === 0) {
         playTone(523, 110, 0, 0.07);
@@ -1698,14 +2129,14 @@ body.teacher-page {
         if (state.lessonActive) {
           state.completedRounds++;
           if (state.completedRounds < state.repeat) {
-            setDockStatus(`🌟 أحسنت (${toArNum(state.completedRounds)} من ${toArNum(state.repeat)}) — نكررها للتثبيت…`);
+            setDockStatus(t.goodRepeat(fmtNum(state.completedRounds), fmtNum(state.repeat)));
             nextStepTimer = setTimeout(() => {
               if (!state.lessonActive) return;
               playCurrent(true);
             }, 850);
           } else if (canStepNext()) {
             state.completedRounds = 0;
-            setDockStatus("🌟 أحسنت! الانتقال للتالي…");
+            setDockStatus(t.goodNext);
             nextStepTimer = setTimeout(() => {
               if (!state.lessonActive) return;
               stepNav(1, true);
@@ -1713,26 +2144,26 @@ body.teacher-page {
             }, 800);
           } else {
             state.completedRounds = 0;
-            setDockStatus("🎉 ما شاء الله! أتممت نطاق الحصة بنجاح!");
+            setDockStatus(t.goodDone);
             stopAll(false);
           }
         } else {
-          setDockStatus("🌟 أحسنت! تلاوة صحيحة بالكامل");
+          setDockStatus(t.goodOnce);
         }
       } else {
         playTone(310, 175, 0, 0.07);
         if (state.lessonActive) {
-          setDockStatus(`🔴 خطأ في ${toArNum(missed)} كلمة — استمع وأعد المحاولة…`);
+          setDockStatus(t.errRepeat(fmtNum(missed)));
           nextStepTimer = setTimeout(() => {
             if (!state.lessonActive) return;
             playCurrent(true);
           }, 1700);
         } else {
-          setDockStatus(`🔴 خطأ في ${toArNum(missed)} كلمة — انقر على الكلمة الحمراء للاستماع`);
+          setDockStatus(t.errOnce(fmtNum(missed)));
         }
       }
     } catch (_) {
-      setDockStatus("⚠️ تعذّر الاتصال مؤقتاً — حاول مرة أخرى");
+      setDockStatus(L().netErr);
     } finally {
       state.isAnalyzing = false;
       els.btnRec.disabled = false;
@@ -1787,7 +2218,7 @@ body.teacher-page {
     state.pageTo = s.pages[s.pages.length - 1];
     state.wordGrades = {};
     if (state.lessonScope === "pages") state.lessonScope = "surah";
-    populateAyahRangeSelectors(sid);
+    await populateAyahRangeSelectors(sid);
     buildQueue({ s: sid, a: startAyah });
     await ensureSurahData(sid);
     updateStepUI();
@@ -1806,7 +2237,7 @@ body.teacher-page {
     if (state.lessonScope !== "page" && state.lessonScope !== "pages") {
       state.lessonScope = "page";
     }
-    populateAyahRangeSelectors(state.surahId);
+    await populateAyahRangeSelectors(state.surahId);
     buildQueue();
     await ensureSurahData(state.surahId);
     updateStepUI();
@@ -1814,27 +2245,36 @@ body.teacher-page {
   }
 
   // Events
+  document.querySelectorAll("[data-set-lang]").forEach(btn => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.setLang));
+  });
+
   els.btnSettings.addEventListener("click", () => toggleSheet());
   els.btnDockScope.addEventListener("click", () => toggleSheet(true));
   els.btnCloseSheet.addEventListener("click", () => toggleSheet(false));
-  els.backdrop.addEventListener("click", () => toggleSheet(false));
+  els.backdrop.addEventListener("click", () => { toggleSheet(false); toggleNav(false); });
+  els.btnMenu.addEventListener("click", (e) => { e.stopPropagation(); toggleNav(); });
+  els.btnCloseNav.addEventListener("click", () => toggleNav(false));
+  document.addEventListener("click", (e) => {
+    if (els.siteNavPop.classList.contains("is-open") &&
+        !els.siteNavPop.contains(e.target) &&
+        e.target !== els.btnMenu) {
+      toggleNav(false);
+    }
+  });
   els.btnDismissTip.addEventListener("click", dismissWelcome);
 
   els.selSurah.addEventListener("change", () => jumpToSurah(Number(els.selSurah.value), 1));
   els.selPage.addEventListener("change", () => jumpToPage(Number(els.selPage.value)));
-  els.btnPagePrev.addEventListener("click", () => {
-    if (state.pageNo > 1) jumpToPage(state.pageNo - 1);
-  });
-  els.btnPageNext.addEventListener("click", () => {
-    if (state.pageNo < 604) jumpToPage(state.pageNo + 1);
-  });
+  els.btnPagePrev.addEventListener("click", () => { if (state.pageNo > 1) jumpToPage(state.pageNo - 1); });
+  els.btnPageNext.addEventListener("click", () => { if (state.pageNo < 604) jumpToPage(state.pageNo + 1); });
 
   document.querySelectorAll("[data-lscope]").forEach(btn => {
     btn.addEventListener("click", async () => {
       stopAll(false);
       state.lessonScope = btn.dataset.lscope;
       if (state.lessonScope === "ayahs") {
-        populateAyahRangeSelectors(state.surahId);
+        await populateAyahRangeSelectors(state.surahId);
       } else if (state.lessonScope === "pages") {
         state.pageFrom = state.pageNo;
         state.pageTo = Math.min(604, state.pageNo + 1);
@@ -1917,7 +2357,7 @@ body.teacher-page {
     if (ok) {
       if (isIOS || !state.lessonActive) releaseMic();
       playTone(659, 120, 0, 0.07);
-      setDockStatus("🟢 تم تفعيل الميكروفون بنجاح — اضغط «ابدأ الحصة»");
+      setDockStatus(L().micEnabledToast);
     }
   });
   els.btnLesson.addEventListener("click", () => startLesson());
@@ -1936,6 +2376,16 @@ body.teacher-page {
 
   (async function init() {
     try {
+      const qLang = (params.get("lang") || "").toLowerCase();
+      let initLang = "ar";
+      if (qLang === "ar" || qLang === "en" || qLang === "fr") initLang = qLang;
+      else {
+        try {
+          const savedLang = localStorage.getItem(LANG_KEY);
+          if (savedLang === "en" || savedLang === "fr" || savedLang === "ar") initLang = savedLang;
+        } catch (_) {}
+      }
+
       const [sRes, pRes] = await Promise.all([
         fetch("/read/teacher/surahs.json"),
         fetch("/read/teacher/pages-map.json"),
@@ -1946,22 +2396,7 @@ body.teacher-page {
       PAGES_MAP = pPayload.pages || pPayload;
       PAGES_META = pPayload.meta || {};
 
-      els.selSurah.innerHTML = SURAHS_INDEX.map(s =>
-        `<option value="${s.id}">${toArNum(s.id)}. ${s.name_ar}</option>`
-      ).join("");
-
-      const topPageOpts = [];
-      const rangePageOpts = [];
-      for (let p = 1; p <= 604; p++) {
-        topPageOpts.push(`<option value="${p}">ص ${toArNum(p)}</option>`);
-        const m = PAGES_META[String(p)];
-        const desc = m ? ` · ${m[0]} — ${m[1]}` : "";
-        rangePageOpts.push(`<option value="${p}">ص ${toArNum(p)}${desc}</option>`);
-      }
-      els.selPage.innerHTML = topPageOpts.join("");
-      const rHtml = rangePageOpts.join("");
-      els.selPageFrom.innerHTML = rHtml;
-      els.selPageTo.innerHTML = rHtml;
+      applyLang(initLang);
 
       const saved = loadPrefs();
       if (saved && saved.r && els.selReciter.querySelector(`option[value="${saved.r}"]`)) {
@@ -1985,14 +2420,14 @@ body.teacher-page {
       } else if (saved && saved.p >= 1 && saved.p <= 604) {
         await jumpToPage(saved.p);
       } else {
-        await jumpToPage(596); // سورة الضحى وما حولها — صفحة خفيفة وواضحة لأول تجربة
+        await jumpToPage(596);
       }
 
       try {
         if (!localStorage.getItem(TIP_KEY)) els.welcomeTip.hidden = false;
       } catch (_) {}
     } catch (err) {
-      els.stage.innerHTML = `<div style="padding:32px;color:#b91c1c;">تعذّر تحميل المصحف المعلّم: ${err.message}</div>`;
+      els.stage.innerHTML = `<div style="padding:32px;color:#b91c1c;">${err.message}</div>`;
     }
   })();
 })();
