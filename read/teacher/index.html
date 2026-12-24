@@ -854,12 +854,28 @@ body.teacher-page {
   let mediaRecorder = null;
   let mediaStream = null;
   let recordedChunks = [];
-  let audioCtx = null;
+  let sharedAudioCtx = null;
+  let micSource = null;
   let analyser = null;
   let meterRaf = null;
   let phraseTimer = null;
   let nextStepTimer = null;
   let playRunId = 0;
+
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function unlockAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new AC();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(() => {});
+      return sharedAudioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
 
   function pad3(n) { return String(n).padStart(3, "0"); }
   function toArNum(n) { return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]); }
@@ -888,7 +904,8 @@ body.teacher-page {
 
   function playTone(freq, durMs = 115, delayMs = 0, vol = 0.07) {
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = unlockAudio();
+      if (!ctx) return;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
@@ -899,7 +916,6 @@ body.teacher-page {
       const t0 = ctx.currentTime + delayMs / 1000;
       osc.start(t0);
       osc.stop(t0 + durMs / 1000);
-      setTimeout(() => ctx.close().catch(() => {}), delayMs + durMs + 150);
     } catch (_) {}
   }
 
@@ -1261,8 +1277,8 @@ body.teacher-page {
 
   function stopMeter() {
     if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; }
-    if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
-    analyser = null;
+    if (micSource) { try { micSource.disconnect(); } catch (_) {} micSource = null; }
+    if (analyser) { try { analyser.disconnect(); } catch (_) {} analyser = null; }
   }
 
   function releaseMic() {
@@ -1272,15 +1288,21 @@ body.teacher-page {
     }
   }
 
-  async function ensureMic() {
-    if (mediaStream && mediaStream.active) return true;
+  async function ensureMic(forceFresh = false) {
+    const existingTrack = mediaStream && mediaStream.getAudioTracks && mediaStream.getAudioTracks()[0];
+    if (!forceFresh && mediaStream && mediaStream.active && existingTrack && existingTrack.readyState === "live" && !existingTrack.muted) {
+      return true;
+    }
+    releaseMic();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setDockStatus("⚠️ المتصفح لا يدعم التسجيل الصوتي هنا.");
       return false;
     }
     try {
       mediaStream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        audio: isIOS
+          ? { echoCancellation: true, noiseSuppression: true }
+          : { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
       return true;
     } catch (_) {
@@ -1307,6 +1329,7 @@ body.teacher-page {
   }
 
   async function startLesson() {
+    unlockAudio();
     toggleSheet(false);
     dismissWelcome();
     if (state.lessonActive) {
@@ -1314,8 +1337,9 @@ body.teacher-page {
       setDockStatus("تم إيقاف الحصة — اضغط «ابدأ الحصة» للمتابعة");
       return;
     }
-    const ok = await ensureMic();
+    const ok = await ensureMic(false);
     if (!ok) return;
+    if (isIOS) releaseMic(); // Release before reciter audio so iOS plays loudly on speaker; re-acquired cleanly on record
     state.lessonActive = true;
     updateStepUI();
     playCurrent(true);
@@ -1323,6 +1347,7 @@ body.teacher-page {
 
   async function playCurrent(allowAutoRec = true) {
     stopAll(state.lessonActive);
+    if (isIOS) releaseMic();
     const item = currentItem();
     if (!item) return;
     await ensureSurahData(item.s);
@@ -1382,11 +1407,12 @@ body.teacher-page {
 
   async function startRecording() {
     if (state.isAnalyzing) return;
+    unlockAudio();
     toggleSheet(false);
     dismissWelcome();
     stopPlayback();
 
-    const ok = await ensureMic();
+    const ok = await ensureMic(isIOS);
     if (!ok) {
       stopAll(false);
       return;
@@ -1400,10 +1426,16 @@ body.teacher-page {
     }
     applyHighlights();
 
-    const mimeTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    const mimeTypes = isIOS
+      ? ["audio/mp4", "audio/aac", "audio/webm;codecs=opus", "audio/webm"]
+      : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
     const chosenMime = mimeTypes.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
     recordedChunks = [];
-    mediaRecorder = chosenMime ? new MediaRecorder(mediaStream, { mimeType: chosenMime }) : new MediaRecorder(mediaStream);
+    try {
+      mediaRecorder = chosenMime ? new MediaRecorder(mediaStream, { mimeType: chosenMime }) : new MediaRecorder(mediaStream);
+    } catch (_) {
+      mediaRecorder = new MediaRecorder(mediaStream);
+    }
 
     mediaRecorder.ondataavailable = (e) => {
       if (e.data && e.data.size > 0) recordedChunks.push(e.data);
@@ -1416,7 +1448,7 @@ body.teacher-page {
 
     mediaRecorder.onstop = async () => {
       stopMeter();
-      if (!state.lessonActive) releaseMic();
+      if (!state.lessonActive || isIOS) releaseMic();
       if (vadTimedOutNoSpeech) {
         if (state.lessonActive) {
           setDockStatus("لم يُسمع صوت — سيعيد القارئ الآية الآن…");
@@ -1428,8 +1460,8 @@ body.teacher-page {
         }
         return;
       }
-      const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-      if (blob.size < 400) {
+      const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || chosenMime || "audio/mp4" });
+      if (blob.size < 300) {
         setDockStatus("التسجيل قصير جداً — حاول مرة أخرى");
         return;
       }
@@ -1442,72 +1474,81 @@ body.teacher-page {
       });
     };
 
-    mediaRecorder.start(200);
+    // On iOS Safari, start() without timeslice produces clean, valid MP4/AAC containers
+    if (isIOS) mediaRecorder.start();
+    else mediaRecorder.start(250);
+
     state.isRecording = true;
     els.btnRec.classList.add("is-recording");
     els.btnRec.textContent = "✓ تحقق";
     setDockStatus(`<span>🎙️ دورك الآن — ردّد الآية…</span><span class="t-wave" id="live-wave"><span></span><span></span><span></span><span></span></span>`);
 
     try {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const src = audioCtx.createMediaStreamSource(mediaStream);
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 512;
-      src.connect(analyser);
-      const timeBuf = new Uint8Array(analyser.fftSize);
-      const startedAt = performance.now();
-      let noiseFloor = 0.012;
-      let noiseSamples = 0;
-      let speechStarted = false;
-      let speechStartAt = 0;
-      let lastSpeechAt = 0;
+      const ctx = unlockAudio();
+      if (ctx) {
+        if (ctx.state === "suspended") await ctx.resume();
+        micSource = ctx.createMediaStreamSource(mediaStream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 512;
+        micSource.connect(analyser);
+        const timeBuf = new Uint8Array(analyser.fftSize);
+        const startedAt = performance.now();
+        let noiseFloor = 0.008;
+        let noiseSamples = 0;
+        let speechStarted = false;
+        let speechStartAt = 0;
+        let lastSpeechAt = 0;
+        let everSawSignal = false;
 
-      const loop = () => {
-        if (!state.isRecording || !analyser) return;
-        analyser.getByteTimeDomainData(timeBuf);
-        let sq = 0;
-        for (let i = 0; i < timeBuf.length; i++) {
-          const v = (timeBuf[i] - 128) / 128;
-          sq += v * v;
-        }
-        const rms = Math.sqrt(sq / timeBuf.length);
-        const now = performance.now();
-        const elapsed = now - startedAt;
+        const loop = () => {
+          if (!state.isRecording || !analyser) return;
+          analyser.getByteTimeDomainData(timeBuf);
+          let sq = 0;
+          for (let i = 0; i < timeBuf.length; i++) {
+            const v = (timeBuf[i] - 128) / 128;
+            sq += v * v;
+          }
+          const rms = Math.sqrt(sq / timeBuf.length);
+          if (rms > 0.001) everSawSignal = true;
+          const now = performance.now();
+          const elapsed = now - startedAt;
 
-        const waveEl = document.getElementById("live-wave");
-        if (waveEl) {
-          const lvl = Math.min(1, rms * 10);
-          Array.from(waveEl.children).forEach((bar, i) => {
-            const h = Math.max(4, Math.min(16, Math.round(lvl * (11 + (i % 2) * 6))));
-            bar.style.height = h + "px";
-          });
-        }
+          const waveEl = document.getElementById("live-wave");
+          if (waveEl) {
+            const lvl = Math.min(1, rms * 14);
+            Array.from(waveEl.children).forEach((bar, i) => {
+              const h = Math.max(4, Math.min(16, Math.round(lvl * (11 + (i % 2) * 6))));
+              bar.style.height = h + "px";
+            });
+          }
 
-        if (elapsed < 300) {
-          noiseSamples++;
-          noiseFloor = ((noiseFloor * (noiseSamples - 1)) + rms) / noiseSamples;
-        } else {
-          const speechThresh = Math.max(0.022, noiseFloor * 2.4);
-          if (rms > speechThresh) {
-            if (!speechStarted) {
-              speechStarted = true;
-              speechStartAt = now;
+          if (elapsed < 320) {
+            noiseSamples++;
+            noiseFloor = ((noiseFloor * (noiseSamples - 1)) + rms) / noiseSamples;
+          } else {
+            const speechThresh = Math.max(isIOS ? 0.012 : 0.018, noiseFloor * 2.1);
+            if (rms > speechThresh) {
+              if (!speechStarted) {
+                speechStarted = true;
+                speechStartAt = now;
+              }
+              lastSpeechAt = now;
             }
-            lastSpeechAt = now;
+            if (speechStarted && (now - speechStartAt) > 450 && (now - lastSpeechAt) > 1200) {
+              stopRecordingAndGrade();
+              return;
+            }
+            // Only auto-timeout for silence if the mic analyser is actually receiving live audio samples
+            if (!speechStarted && everSawSignal && elapsed > 9500) {
+              vadTimedOutNoSpeech = true;
+              stopRecordingAndGrade();
+              return;
+            }
           }
-          if (speechStarted && (now - speechStartAt) > 500 && (now - lastSpeechAt) > 1150) {
-            stopRecordingAndGrade();
-            return;
-          }
-          if (!speechStarted && elapsed > 9000) {
-            vadTimedOutNoSpeech = true;
-            stopRecordingAndGrade();
-            return;
-          }
-        }
+          meterRaf = requestAnimationFrame(loop);
+        };
         meterRaf = requestAnimationFrame(loop);
-      };
-      meterRaf = requestAnimationFrame(loop);
+      }
     } catch (_) {}
   }
 
@@ -1522,7 +1563,11 @@ body.teacher-page {
   }
 
   async function callCheckEndpoint(rec, engine) {
-    const ext = (rec.blob.type || "").includes("mp4") ? ".m4a" : ".webm";
+    const t = (rec.blob.type || "").toLowerCase();
+    const ext = (t.includes("mp4") || t.includes("aac")) ? ".m4a"
+              : t.includes("ogg") ? ".ogg"
+              : t.includes("wav") ? ".wav"
+              : ".webm";
     const fd = new FormData();
     fd.append("audio", rec.blob, "recitation" + ext);
     fd.append("surah", String(rec.surah));
