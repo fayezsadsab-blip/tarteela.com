@@ -97,14 +97,14 @@ body.teacher-page {
   padding: 4px 8px;
   outline: none;
   cursor: pointer;
-  max-width: 175px;
+  max-width: 170px;
 }
 .t-top-sel option {
   color: #0e2444;
   background: #fff;
 }
-.t-top-sel--ayah {
-  max-width: 72px;
+.t-top-sel--page {
+  max-width: 82px;
 }
 
 .t-head-left {
@@ -137,66 +137,121 @@ body.teacher-page {
   color: #0e2444;
 }
 
-/* Floating Settings Popover (keeps main view 100% open Mushaf) */
-.t-popover {
+/* Modal Backdrop & Easy Lesson Setup Sheet */
+.t-backdrop {
   position: fixed;
-  top: 52px;
-  left: 12px;
+  inset: 0;
+  z-index: 55;
+  background: rgba(10, 22, 42, 0.42);
+  backdrop-filter: blur(2px);
+  display: none;
+}
+.t-backdrop.is-open { display: block; }
+
+.t-sheet {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 60;
-  width: min(330px, calc(100vw - 24px));
+  width: min(410px, calc(100vw - 24px));
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
   background: #fff;
   border: 1px solid #dfd4bc;
-  border-radius: 14px;
-  padding: 14px;
-  box-shadow: 0 14px 36px rgba(14, 36, 68, 0.24);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 18px 48px rgba(14, 36, 68, 0.28);
   display: none;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
 }
-.t-popover.is-open { display: flex; }
-.t-pop-head {
+.t-sheet.is-open { display: flex; }
+.t-sheet-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
   color: var(--t-navy);
   border-bottom: 1px solid #efe7d6;
-  padding-bottom: 7px;
+  padding-bottom: 8px;
 }
-.t-pop-close {
+.t-sheet-close {
   border: 0;
   background: #f3ede0;
   color: var(--t-navy);
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 1.05rem;
   font-weight: 800;
   cursor: pointer;
 }
 .t-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 .t-field label {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--t-muted);
 }
 .t-select {
   width: 100%;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--t-navy);
   background: #faf8f3;
   border: 1px solid #d9ceb8;
   border-radius: 9px;
-  padding: 6px 10px;
+  padding: 7px 10px;
   outline: none;
   cursor: pointer;
 }
+
+/* 4-choice Lesson Scope Grid */
+.t-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.t-scope-card {
+  border: 1.5px solid #dfd4bc;
+  background: #faf8f3;
+  color: var(--t-navy);
+  font-family: inherit;
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  transition: all 0.15s;
+}
+.t-scope-card strong { font-size: 0.85rem; font-weight: 800; }
+.t-scope-card span   { font-size: 0.72rem; color: var(--t-muted); font-weight: 600; }
+.t-scope-card.is-active {
+  background: var(--t-navy);
+  border-color: var(--t-navy);
+  color: #fff;
+}
+.t-scope-card.is-active span { color: #f4d68c; }
+
+.t-range-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #faf6eb;
+  border: 1px solid #e7decb;
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+.t-range-row[hidden] { display: none; }
+
 .t-pills {
   display: flex;
   background: #f3ede0;
@@ -209,10 +264,10 @@ body.teacher-page {
   border: 0;
   background: transparent;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--t-muted);
-  padding: 5px 8px;
+  padding: 6px 8px;
   border-radius: 7px;
   cursor: pointer;
   white-space: nowrap;
@@ -222,39 +277,72 @@ body.teacher-page {
   color: #fff;
 }
 .t-pill:disabled { opacity: 0.4; cursor: not-allowed; }
-.t-page-tabs {
-  display: flex;
-  gap: 5px;
-  overflow-x: auto;
-  padding-bottom: 2px;
+
+.t-sheet-row2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
 }
-.t-page-tab {
-  flex: 0 0 auto;
-  border: 1px solid #d9ceb8;
-  background: #faf8f3;
-  color: var(--t-navy);
+.t-sheet-start {
+  border: 0;
+  background: linear-gradient(135deg, #d4af57, #b98e2f);
+  color: #0e2444;
   font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 11px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
-.t-page-tab.is-active {
-  background: var(--t-gold);
-  border-color: var(--t-gold);
-  color: #fff;
-}
+.t-sheet-start svg { width: 16px; height: 16px; }
 .t-pop-privacy {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--t-muted);
   margin: 0;
+  text-align: center;
   line-height: 1.5;
-  border-top: 1px solid #efe7d6;
-  padding-top: 8px;
 }
 
-/* Full-Viewport Open Mushaf Stage — Zero Scroll, Full Height */
+/* First-time gentle guide pill (auto-dismissed after first lesson start) */
+.t-welcome {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  background: rgba(14, 36, 68, 0.93);
+  color: #fff;
+  border: 1px solid rgba(201, 162, 77, 0.65);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  max-width: calc(100vw - 20px);
+}
+.t-welcome[hidden] { display: none; }
+.t-welcome strong { color: #f4d68c; }
+.t-welcome button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+/* Full-Viewport Authentic Madinah Mushaf Stage */
 .t-stage {
   flex: 1 1 auto;
   min-height: 0;
@@ -272,7 +360,7 @@ body.teacher-page {
   max-width: 100% !important;
   min-width: 0 !important;
   aspect-ratio: auto !important;
-  margin: 0 auto;
+  margin: 0 auto !important;
   padding: 12px 24px 10px !important;
   box-shadow: 0 6px 24px rgba(14, 36, 68, 0.12);
   overflow: hidden;
@@ -284,13 +372,13 @@ body.teacher-page {
 .t-stage .mushaf-strip {
   margin-bottom: 4px;
   padding-bottom: 4px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   flex: 0 0 auto;
 }
 .t-stage .mushaf-footer {
   margin-top: 4px;
   padding-top: 4px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   flex: 0 0 auto;
 }
 .t-stage .mushaf-body {
@@ -300,12 +388,7 @@ body.teacher-page {
   flex-direction: column;
   justify-content: space-evenly;
 }
-.t-stage .mline.t-line-hidden {
-  display: none !important;
-}
 .t-stage .mline--ayah {
-  font-size: 24px;
-  line-height: 1.65;
   white-space: nowrap;
   display: flex;
   justify-content: space-between;
@@ -314,13 +397,6 @@ body.teacher-page {
 .t-stage .mline--center {
   justify-content: center !important;
   gap: 0.25em;
-}
-.t-stage .surah-banner-asset {
-  max-height: 44px;
-  margin: 2px auto;
-}
-.t-stage .mline--basmala {
-  line-height: 1.5;
 }
 .t-stage .word {
   cursor: pointer;
@@ -345,10 +421,6 @@ body.teacher-page {
 .t-stage .end-mark.t-em-active {
   color: #9a6e17;
 }
-.t-stage .word.t-w-other-surah,
-.t-stage .end-mark.t-w-other-surah {
-  opacity: 0.2;
-}
 
 /* Compact Bottom Dock (RTL: Right = السابق ->, Left = <- التالي) */
 .t-dock {
@@ -361,7 +433,8 @@ body.teacher-page {
   box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.2);
 }
 .t-dock-inner {
-  max-width: 680px;
+  width: 100%;
+  max-width: 720px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -372,7 +445,7 @@ body.teacher-page {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
 }
 .t-dock-status {
   color: #f4d68c;
@@ -385,6 +458,21 @@ body.teacher-page {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.t-scope-chip {
+  border: 1px solid rgba(201, 162, 77, 0.45);
+  background: rgba(201, 162, 77, 0.14);
+  color: #f4d68c;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.t-scope-chip:hover { background: rgba(201, 162, 77, 0.26); }
+
 .t-wave {
   display: inline-flex;
   align-items: center;
@@ -440,7 +528,7 @@ body.teacher-page {
 .t-btn--rec {
   background: rgba(255, 255, 255, 0.14);
   color: #fff;
-  min-width: 105px;
+  min-width: 100px;
 }
 .t-btn--rec.is-recording {
   background: #16a34a;
@@ -452,36 +540,27 @@ body.teacher-page {
   padding: 7px 12px;
 }
 .t-btn--ghost:hover { background: rgba(255, 255, 255, 0.2); }
-.t-auto-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.75rem;
-  color: #d6e2f5;
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
 
 @media (max-width: 640px) {
   .t-header { padding: 6px 8px; gap: 5px; }
   .t-brand span { display: none; }
-  .t-top-sel { font-size: 0.78rem; padding: 4px 6px; max-width: 135px; }
-  .t-top-sel--ayah { max-width: 58px; }
-  .t-icon-btn { font-size: 0.75rem; padding: 4px 7px; }
+  .t-top-sel { font-size: 0.78rem; padding: 4px 6px; max-width: 132px; }
+  .t-top-sel--page { max-width: 68px; }
+  .t-icon-btn { font-size: 0.75rem; padding: 4px 8px; }
   .t-icon-btn .t-hide-sm { display: none; }
-  .t-stage { padding: 6px 6px; }
+  .t-stage { padding: 4px 6px; }
   .t-stage .mushaf-v1-page {
     padding: 8px 10px 7px !important;
     border-radius: 10px;
   }
   .t-dock { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
-  .t-dock-top { font-size: 0.73rem; }
+  .t-dock-top { font-size: 0.72rem; }
   .t-dock-actions { gap: 5px; }
   .t-btn { font-size: 0.78rem; padding: 7px 8px; gap: 4px; }
   .t-btn--lesson { min-width: 0; flex: 1.3; }
   .t-btn--rec { min-width: 0; flex: 0.9; }
   .t-btn--ghost { padding: 7px 8px; }
+  .t-welcome { font-size: 0.72rem; padding: 5px 11px; border-radius: 12px; }
 }
 </style>
 </head>
@@ -497,22 +576,69 @@ body.teacher-page {
 
   <div class="t-head-pickers">
     <select id="sel-surah" class="t-top-sel" aria-label="السورة"></select>
-    <select id="sel-ayah" class="t-top-sel t-top-sel--ayah" aria-label="الآية"></select>
+    <select id="sel-page" class="t-top-sel t-top-sel--page" aria-label="الصفحة"></select>
   </div>
 
   <div class="t-head-left">
-    <button type="button" class="t-icon-btn" id="btn-settings" aria-expanded="false" aria-controls="settings-pop">
-      <span>⚙️</span><span class="t-hide-sm">الإعدادات</span>
+    <button type="button" class="t-icon-btn" id="btn-settings" aria-expanded="false" aria-controls="settings-sheet">
+      <span>⚙️</span><span class="t-hide-sm">نطاق الحصة</span>
     </button>
     <a class="t-icon-btn" href="/read/" title="المصحف">المصحف</a>
   </div>
 </header>
 
-<!-- Floating Settings Popover -->
-<aside class="t-popover" id="settings-pop" aria-label="إعدادات الحصة">
-  <div class="t-pop-head">
+<!-- Easy Lesson Setup Sheet (accessible from Top Bar OR Bottom Scope Chip) -->
+<div class="t-backdrop" id="sheet-backdrop"></div>
+<aside class="t-sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-label="إعدادات حصة التعليم">
+  <div class="t-sheet-head">
     <span>إعدادات حصة التعليم</span>
-    <button type="button" class="t-pop-close" id="btn-close-pop" aria-label="إغلاق">×</button>
+    <button type="button" class="t-sheet-close" id="btn-close-sheet" aria-label="إغلاق">×</button>
+  </div>
+
+  <div class="t-field">
+    <label>اختر نطاق التسميع</label>
+    <div class="t-scope-grid" role="radiogroup" aria-label="نطاق التسميع">
+      <button type="button" class="t-scope-card is-active" data-lscope="page">
+        <strong>كل الصفحة</strong>
+        <span id="lbl-scope-page">آيات الصفحة الحالية</span>
+      </button>
+      <button type="button" class="t-scope-card" data-lscope="surah">
+        <strong>كل السورة</strong>
+        <span id="lbl-scope-surah">كامل السورة الحالية</span>
+      </button>
+      <button type="button" class="t-scope-card" data-lscope="ayahs">
+        <strong>نطاق آيات</strong>
+        <span>من آية إلى آية</span>
+      </button>
+      <button type="button" class="t-scope-card" data-lscope="pages">
+        <strong>نطاق صفحات</strong>
+        <span>من صفحة إلى صفحة</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Ayah Range Inputs -->
+  <div class="t-range-row" id="range-ayahs" hidden>
+    <div class="t-field">
+      <label for="sel-ayah-from">من الآية</label>
+      <select id="sel-ayah-from" class="t-select"></select>
+    </div>
+    <div class="t-field">
+      <label for="sel-ayah-to">إلى الآية</label>
+      <select id="sel-ayah-to" class="t-select"></select>
+    </div>
+  </div>
+
+  <!-- Page Range Inputs -->
+  <div class="t-range-row" id="range-pages" hidden>
+    <div class="t-field">
+      <label for="sel-page-from">من صفحة</label>
+      <select id="sel-page-from" class="t-select"></select>
+    </div>
+    <div class="t-field">
+      <label for="sel-page-to">إلى صفحة</label>
+      <select id="sel-page-to" class="t-select"></select>
+    </div>
   </div>
 
   <div class="t-field">
@@ -527,34 +653,42 @@ body.teacher-page {
     </select>
   </div>
 
-  <div class="t-field">
-    <label>نطاق الترديد</label>
-    <div class="t-pills" role="group" aria-label="نطاق الترديد">
-      <button type="button" class="t-pill is-active" data-scope="ayah">آية كاملة</button>
-      <button type="button" class="t-pill" data-scope="phrase" id="btn-scope-phrase">شطر الآية</button>
+  <div class="t-sheet-row2">
+    <div class="t-field">
+      <label>الترديد</label>
+      <div class="t-pills" role="group" aria-label="طريقة الترديد">
+        <button type="button" class="t-pill is-active" data-unit="ayah">آية كاملة</button>
+        <button type="button" class="t-pill" data-unit="phrase" id="btn-unit-phrase">شطر الآية</button>
+      </div>
+    </div>
+
+    <div class="t-field">
+      <label>التكرار لكل آية</label>
+      <div class="t-pills" role="group" aria-label="التكرار لكل آية">
+        <button type="button" class="t-pill is-active" data-repeat="1">×1</button>
+        <button type="button" class="t-pill" data-repeat="2">×2</button>
+        <button type="button" class="t-pill" data-repeat="3">×3</button>
+      </div>
     </div>
   </div>
 
-  <div class="t-field">
-    <label>تكرار الترديد لكل آية</label>
-    <div class="t-pills" role="group" aria-label="تكرار الترديد لكل آية">
-      <button type="button" class="t-pill is-active" data-repeat="1">×1</button>
-      <button type="button" class="t-pill" data-repeat="2">×2</button>
-      <button type="button" class="t-pill" data-repeat="3">×3</button>
-    </div>
-  </div>
-
-  <div class="t-field" id="pages-field" hidden>
-    <label>صفحات السورة</label>
-    <div class="t-page-tabs" id="page-tabs"></div>
-  </div>
+  <button type="button" class="t-sheet-start" id="btn-sheet-start">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,4 5,12 18,20"></polygon></svg>
+    <span>ابدأ الحصة بهذا النطاق</span>
+  </button>
 
   <p class="t-pop-privacy">
     🔒 الميكروفون اختياري ولا يعمل إلا أثناء الحصة — يُعالج الصوت لحظياً ولا يُحفظ أبداً.
   </p>
 </aside>
 
-<!-- Open Full-Page Authentic QCF4 Mushaf -->
+<!-- Gentle First-Time Guide -->
+<div class="t-welcome" id="welcome-tip" hidden>
+  <span>اضغط <strong>ابدأ الحصة</strong> ← استمع للقارئ ← ردّد بعد النغمة، أو انقر على أي آية</span>
+  <button type="button" id="btn-dismiss-tip" aria-label="إغلاق التلميح">×</button>
+</div>
+
+<!-- Authentic Full-Page Madinah Mushaf -->
 <main class="t-stage" id="mushaf-stage" aria-live="polite">
   <div style="padding: 40px; text-align: center; color: #5d6879;">جارٍ تحميل صفحة المصحف…</div>
 </main>
@@ -564,12 +698,11 @@ body.teacher-page {
   <div class="t-dock-inner">
     <div class="t-dock-top">
       <div class="t-dock-status" id="dock-status">
-        <span>جاهز — اضغط «ابدأ الحصة» للاستماع والترديد التلقائي</span>
+        <span>جاهز — اضغط «ابدأ الحصة»</span>
       </div>
-      <label class="t-auto-label">
-        <input type="checkbox" id="chk-auto-vad" checked>
-        <span>توقف تلقائي</span>
-      </label>
+      <button type="button" class="t-scope-chip" id="btn-dock-scope" title="تغيير نطاق الحصة والقارئ">
+        كل الصفحة ▾
+      </button>
     </div>
 
     <div class="t-dock-actions">
@@ -605,24 +738,35 @@ body.teacher-page {
 
   const params = new URLSearchParams(location.search);
   const API_BASE = (params.get("api") || "https://tts.fayezam.com").replace(/\/+$/, "");
-  const PREF_KEY = "tarteela-teacher-v1";
+  const PREF_KEY = "tarteela-teacher-v2";
+  const TIP_KEY  = "tarteela-teacher-tip-seen";
 
   const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,4 5,12 18,20"></polygon></svg>';
   const STOP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>';
 
   const els = {
     selSurah: document.getElementById("sel-surah"),
-    selAyah: document.getElementById("sel-ayah"),
+    selPage: document.getElementById("sel-page"),
     selReciter: document.getElementById("sel-reciter"),
-    btnScopePhrase: document.getElementById("btn-scope-phrase"),
+    selAyahFrom: document.getElementById("sel-ayah-from"),
+    selAyahTo: document.getElementById("sel-ayah-to"),
+    selPageFrom: document.getElementById("sel-page-from"),
+    selPageTo: document.getElementById("sel-page-to"),
+    rangeAyahs: document.getElementById("range-ayahs"),
+    rangePages: document.getElementById("range-pages"),
+    lblScopePage: document.getElementById("lbl-scope-page"),
+    lblScopeSurah: document.getElementById("lbl-scope-surah"),
+    btnUnitPhrase: document.getElementById("btn-unit-phrase"),
     btnSettings: document.getElementById("btn-settings"),
-    btnClosePop: document.getElementById("btn-close-pop"),
-    settingsPop: document.getElementById("settings-pop"),
-    pagesField: document.getElementById("pages-field"),
-    pageTabs: document.getElementById("page-tabs"),
+    btnDockScope: document.getElementById("btn-dock-scope"),
+    btnCloseSheet: document.getElementById("btn-close-sheet"),
+    btnSheetStart: document.getElementById("btn-sheet-start"),
+    backdrop: document.getElementById("sheet-backdrop"),
+    sheet: document.getElementById("settings-sheet"),
+    welcomeTip: document.getElementById("welcome-tip"),
+    btnDismissTip: document.getElementById("btn-dismiss-tip"),
     stage: document.getElementById("mushaf-stage"),
     dockStatus: document.getElementById("dock-status"),
-    chkAutoVad: document.getElementById("chk-auto-vad"),
     btnPrev: document.getElementById("btn-prev"),
     btnLesson: document.getElementById("btn-lesson"),
     btnRec: document.getElementById("btn-rec"),
@@ -631,18 +775,26 @@ body.teacher-page {
   };
 
   let SURAHS_INDEX = [];
+  let SURAHS_BY_ID = {};
+  let PAGES_MAP = {};        // "1".."604" -> [[s, a, wc], ...]
   const surahCache = {};
   const pageCache = {};
 
   const state = {
-    surahId: 93,
-    surahData: null,
-    ayahIdx: 0,
-    phraseIdx: 0,
-    scope: "ayah",
+    lessonScope: "page",     // 'page' | 'surah' | 'ayahs' | 'pages'
+    surahId: 1,
+    pageNo: 1,
+    ayahFrom: 1,
+    ayahTo: 7,
+    pageFrom: 1,
+    pageTo: 2,
+    unit: "ayah",            // 'ayah' | 'phrase'
     repeat: 1,
     completedRounds: 0,
-    currentPage: null,
+    queue: [],               // [{ s, a, p, wc }]
+    qIdx: 0,
+    phraseIdx: 0,
+    renderedPage: null,
     lessonActive: false,
     isPlaying: false,
     isRecording: false,
@@ -668,9 +820,11 @@ body.teacher-page {
   function savePrefs() {
     try {
       localStorage.setItem(PREF_KEY, JSON.stringify({
+        p: state.pageNo,
         s: state.surahId,
-        a: currentAyah() ? currentAyah().a : 1,
         r: els.selReciter.value,
+        sc: state.lessonScope,
+        rep: state.repeat,
       }));
     } catch (_) {}
   }
@@ -678,6 +832,11 @@ body.teacher-page {
   function loadPrefs() {
     try { return JSON.parse(localStorage.getItem(PREF_KEY) || "null"); }
     catch (_) { return null; }
+  }
+
+  function dismissWelcome() {
+    els.welcomeTip.hidden = true;
+    try { localStorage.setItem(TIP_KEY, "1"); } catch (_) {}
   }
 
   function playTone(freq, durMs = 115, delayMs = 0, vol = 0.07) {
@@ -697,8 +856,8 @@ body.teacher-page {
     } catch (_) {}
   }
 
-  function currentAyah() {
-    return state.surahData ? state.surahData.ayahs[state.ayahIdx] : null;
+  function currentItem() {
+    return state.queue[state.qIdx] || null;
   }
 
   function timingKey() {
@@ -706,18 +865,29 @@ body.teacher-page {
     return opt ? (opt.dataset.timing || "") : "";
   }
 
+  async function ensureSurahData(sid) {
+    if (!surahCache[sid]) {
+      const res = await fetch(`/read/teacher/surahs/${pad3(sid)}.json`);
+      if (!res.ok) return null;
+      surahCache[sid] = await res.json();
+    }
+    return surahCache[sid];
+  }
+
   function activeSegment() {
-    const ay = currentAyah();
-    if (!ay) return { isPhrase: false, phraseNo: 1, phraseCount: 1, wordStart: 1, wordEnd: 1, startMs: null, endMs: null };
+    const item = currentItem();
+    if (!item) return { isPhrase: false, phraseNo: 1, phraseCount: 1, wordStart: 1, wordEnd: 1, startMs: null, endMs: null };
     const tk = timingKey();
-    if (state.scope === "phrase" && tk && ay.phrases && ay.phrases.length > 1) {
-      const ph = ay.phrases[Math.min(state.phraseIdx, ay.phrases.length - 1)];
+    const sData = surahCache[item.s];
+    const ayData = sData ? sData.ayahs.find(x => x.a === item.a) : null;
+    if (state.unit === "phrase" && tk && ayData && ayData.phrases && ayData.phrases.length > 1) {
+      const ph = ayData.phrases[Math.min(state.phraseIdx, ayData.phrases.length - 1)];
       const times = ph[tk];
       if (times && times.length === 2) {
         return {
           isPhrase: true,
           phraseNo: ph.n,
-          phraseCount: ay.phrases.length,
+          phraseCount: ayData.phrases.length,
           wordStart: ph.ws,
           wordEnd: ph.we,
           startMs: times[0],
@@ -730,22 +900,104 @@ body.teacher-page {
       phraseNo: 1,
       phraseCount: 1,
       wordStart: 1,
-      wordEnd: ay.wc,
+      wordEnd: item.wc,
       startMs: null,
       endMs: null,
     };
   }
 
-  function updateScopeAvailability() {
+  function updateUnitAvailability() {
     const hasTiming = Boolean(timingKey());
-    els.btnScopePhrase.disabled = !hasTiming;
-    if (!hasTiming && state.scope === "phrase") {
-      state.scope = "ayah";
+    els.btnUnitPhrase.disabled = !hasTiming;
+    if (!hasTiming && state.unit === "phrase") {
+      state.unit = "ayah";
       state.phraseIdx = 0;
-      document.querySelectorAll("[data-scope]").forEach(b => {
-        b.classList.toggle("is-active", b.dataset.scope === "ayah");
+      document.querySelectorAll("[data-unit]").forEach(b => {
+        b.classList.toggle("is-active", b.dataset.unit === "ayah");
       });
     }
+  }
+
+  function populateAyahRangeSelectors(sid) {
+    const s = SURAHS_BY_ID[sid];
+    if (!s) return;
+    const opts = [];
+    for (let i = 1; i <= s.ayah_count; i++) {
+      opts.push(`<option value="${i}">آية ${toArNum(i)}</option>`);
+    }
+    const html = opts.join("");
+    els.selAyahFrom.innerHTML = html;
+    els.selAyahTo.innerHTML = html;
+    state.ayahFrom = Math.min(state.ayahFrom, s.ayah_count);
+    state.ayahTo = Math.min(Math.max(state.ayahFrom, state.ayahTo || s.ayah_count), s.ayah_count);
+    els.selAyahFrom.value = String(state.ayahFrom);
+    els.selAyahTo.value = String(state.ayahTo);
+  }
+
+  function buildQueue(keepTarget = null) {
+    let q = [];
+    if (state.lessonScope === "page") {
+      const rows = PAGES_MAP[String(state.pageNo)] || [];
+      q = rows.map(([s, a, wc]) => ({ s, a, p: state.pageNo, wc }));
+    } else if (state.lessonScope === "surah") {
+      const s = SURAHS_BY_ID[state.surahId];
+      if (s) {
+        s.pages.forEach(p => {
+          (PAGES_MAP[String(p)] || []).forEach(([sid, a, wc]) => {
+            if (sid === state.surahId) q.push({ s: sid, a, p, wc });
+          });
+        });
+      }
+    } else if (state.lessonScope === "ayahs") {
+      const s = SURAHS_BY_ID[state.surahId];
+      const lo = Math.min(state.ayahFrom, state.ayahTo);
+      const hi = Math.max(state.ayahFrom, state.ayahTo);
+      if (s) {
+        s.pages.forEach(p => {
+          (PAGES_MAP[String(p)] || []).forEach(([sid, a, wc]) => {
+            if (sid === state.surahId && a >= lo && a <= hi) q.push({ s: sid, a, p, wc });
+          });
+        });
+      }
+    } else if (state.lessonScope === "pages") {
+      const lo = Math.min(state.pageFrom, state.pageTo);
+      const hi = Math.max(state.pageFrom, state.pageTo);
+      for (let p = lo; p <= hi; p++) {
+        (PAGES_MAP[String(p)] || []).forEach(([sid, a, wc]) => {
+          q.push({ s: sid, a, p, wc });
+        });
+      }
+    }
+
+    state.queue = q;
+    state.qIdx = 0;
+    if (keepTarget) {
+      const found = q.findIndex(x => x.s === keepTarget.s && x.a === keepTarget.a);
+      if (found >= 0) state.qIdx = found;
+    }
+    state.phraseIdx = 0;
+    state.completedRounds = 0;
+    updateScopeLabels();
+  }
+
+  function updateScopeLabels() {
+    const s = SURAHS_BY_ID[state.surahId];
+    const sName = s ? s.name_ar : "";
+    els.lblScopePage.textContent = `صفحة ${toArNum(state.pageNo)}`;
+    els.lblScopeSurah.textContent = sName ? `سورة ${sName}` : "السورة الحالية";
+
+    let chip = "";
+    if (state.lessonScope === "page") chip = `كل الصفحة (ص ${toArNum(state.pageNo)})`;
+    else if (state.lessonScope === "surah") chip = `سورة ${sName}`;
+    else if (state.lessonScope === "ayahs") chip = `${sName} (${toArNum(state.ayahFrom)}–${toArNum(state.ayahTo)})`;
+    else if (state.lessonScope === "pages") chip = `ص ${toArNum(state.pageFrom)}–${toArNum(state.pageTo)}`;
+    els.btnDockScope.textContent = `${chip} ▾`;
+
+    document.querySelectorAll("[data-lscope]").forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.lscope === state.lessonScope);
+    });
+    els.rangeAyahs.hidden = (state.lessonScope !== "ayahs");
+    els.rangePages.hidden = (state.lessonScope !== "pages");
   }
 
   function setDockStatus(html) {
@@ -753,25 +1005,31 @@ body.teacher-page {
   }
 
   function updateStepUI() {
-    const s = state.surahData;
-    const ay = currentAyah();
-    if (!s || !ay) return;
+    const item = currentItem();
+    if (!item) return;
+    const s = SURAHS_BY_ID[item.s];
     const seg = activeSegment();
-    els.selAyah.value = String(ay.a);
+    state.surahId = item.s;
+    state.pageNo = item.p;
+    els.selSurah.value = String(item.s);
+    els.selPage.value = String(item.p);
+    updateScopeLabels();
+
     els.btnLesson.classList.toggle("is-active", state.lessonActive);
     els.btnLesson.innerHTML = state.lessonActive
       ? `${STOP_SVG}<span>إيقاف الحصة</span>`
       : `${PLAY_SVG}<span>ابدأ الحصة</span>`;
-    els.btnPrev.disabled = (state.ayahIdx === 0 && (!seg.isPhrase || state.phraseIdx === 0));
-    els.btnNext.disabled = (state.ayahIdx === s.ayahs.length - 1 && (!seg.isPhrase || state.phraseIdx >= seg.phraseCount - 1));
+    els.btnPrev.disabled = (state.qIdx === 0 && (!seg.isPhrase || state.phraseIdx === 0));
+    els.btnNext.disabled = (state.qIdx === state.queue.length - 1 && (!seg.isPhrase || state.phraseIdx >= seg.phraseCount - 1));
+
     if (!state.lessonActive && !state.isPlaying && !state.isRecording && !state.isAnalyzing) {
       const segTxt = seg.isPhrase ? ` · الشطر ${toArNum(seg.phraseNo)}/${toArNum(seg.phraseCount)}` : "";
-      setDockStatus(`سورة ${s.name_ar} · الآية ${toArNum(ay.a)} من ${toArNum(s.ayah_count)}${segTxt}`);
+      setDockStatus(`سورة ${s ? s.name_ar : ""} · آية ${toArNum(item.a)} (${toArNum(state.qIdx + 1)}/${toArNum(state.queue.length)})${segTxt}`);
     }
     savePrefs();
   }
 
-  /* Fill 100% of available viewport height, derive Mushaf width & font size from it */
+  /* Fill 100% of available viewport height with authentic Madinah Mushaf proportions */
   function fitMushafPage() {
     const page = els.stage.querySelector(".mushaf-v1-page");
     const body = els.stage.querySelector(".mushaf-body");
@@ -783,92 +1041,60 @@ body.teacher-page {
     const availW = Math.max(260, els.stage.clientWidth - padX);
     const availH = Math.max(280, els.stage.clientHeight - padY);
 
-    const visibleLines = Array.from(body.querySelectorAll(".mline:not(.t-line-hidden)"));
+    const visibleLines = Array.from(body.querySelectorAll(".mline"));
     const lineCount = Math.max(1, visibleLines.length);
 
-    // Full height Mushaf! Width follows authentic Madinah Mushaf proportion (~0.68 of height),
-    // capped only by available viewport width.
     const targetW = Math.min(availW, Math.round(availH * 0.68));
     page.style.width = targetW + "px";
     page.style.height = availH + "px";
 
-    const stripH = (page.querySelector(".mushaf-strip")?.offsetHeight || 28);
-    const footH  = (page.querySelector(".mushaf-footer")?.offsetHeight || 26);
+    const stripH = (page.querySelector(".mushaf-strip")?.offsetHeight || 26);
+    const footH  = (page.querySelector(".mushaf-footer")?.offsetHeight || 24);
     const pageStyle = getComputedStyle(page);
     const pagePadY = parseFloat(pageStyle.paddingTop) + parseFloat(pageStyle.paddingBottom);
-    const bodyAvailH = Math.max(180, availH - stripH - footH - pagePadY - 12);
+    const bodyAvailH = Math.max(180, availH - stripH - footH - pagePadY - 10);
     const bodyAvailW = body.clientWidth;
     if (!bodyAvailW) return;
 
-    // Derive font size directly from page height & width (no low 28px ceiling!)
-    const perLineH = bodyAvailH / Math.max(lineCount, 7);
-    let basePx = Math.min(44, Math.max(13, Math.min(perLineH * 0.64, bodyAvailW / 14.8)));
+    const perLineH = bodyAvailH / Math.max(lineCount, 8);
+    let basePx = Math.min(44, Math.max(12.5, Math.min(perLineH * 0.64, bodyAvailW / 14.6)));
 
-    const ayahLines = Array.from(body.querySelectorAll(".mline--ayah:not(.t-line-hidden)"));
-    const basmalaLines = Array.from(body.querySelectorAll(".mline--basmala:not(.t-line-hidden)"));
+    const ayahLines = Array.from(body.querySelectorAll(".mline--ayah"));
+    const basmalaLines = Array.from(body.querySelectorAll(".mline--basmala"));
     const banners = Array.from(body.querySelectorAll(".surah-banner-asset"));
     banners.forEach(b => {
-      b.style.maxHeight = Math.max(30, Math.min(58, perLineH * 1.15)) + "px";
+      b.style.maxHeight = Math.max(26, Math.min(54, perLineH * 1.15)) + "px";
     });
     basmalaLines.forEach(b => {
-      b.style.fontSize = Math.min(40, basePx * 1.06).toFixed(1) + "px";
+      b.style.fontSize = Math.min(38, basePx * 1.05).toFixed(1) + "px";
     });
 
-    // Fit each line horizontally to the full Mushaf width
     ayahLines.forEach(ln => {
-      ln.style.lineHeight = lineCount >= 12 ? "1.52" : "1.8";
+      ln.style.lineHeight = lineCount >= 12 ? "1.5" : "1.8";
       ln.style.fontSize = basePx.toFixed(2) + "px";
       const sw = ln.scrollWidth;
       if (sw > bodyAvailW + 1) {
-        const fitted = Math.max(11.5, (basePx * (bodyAvailW - 2)) / sw);
+        const fitted = Math.max(11, (basePx * (bodyAvailW - 2)) / sw);
         ln.style.fontSize = fitted.toFixed(2) + "px";
       }
     });
 
-    // Final vertical guard: keep total content strictly inside availH (zero clipping)
     if (body.scrollHeight > bodyAvailH + 2) {
       const ratio = (bodyAvailH - 4) / body.scrollHeight;
       ayahLines.forEach(ln => {
         const cur = parseFloat(ln.style.fontSize) || basePx;
-        ln.style.fontSize = Math.max(11, cur * ratio).toFixed(2) + "px";
-        ln.style.lineHeight = "1.4";
+        ln.style.fontSize = Math.max(10.5, cur * ratio).toFixed(2) + "px";
+        ln.style.lineHeight = "1.38";
       });
     }
   }
 
-  async function loadSurah(surahId, initialAyahNo = 1) {
-    stopAll(false);
-    state.surahId = surahId;
-    state.wordGrades = {};
-    if (!surahCache[surahId]) {
-      const res = await fetch(`/read/teacher/surahs/${pad3(surahId)}.json`);
-      if (!res.ok) throw new Error("تعذّر تحميل بيانات السورة");
-      surahCache[surahId] = await res.json();
-    }
-    state.surahData = surahCache[surahId];
-    els.selSurah.value = String(surahId);
-
-    els.selAyah.innerHTML = state.surahData.ayahs.map(a =>
-      `<option value="${a.a}">آية ${toArNum(a.a)}</option>`
-    ).join("");
-
-    const idx = Math.max(0, state.surahData.ayahs.findIndex(x => x.a === initialAyahNo));
-    state.ayahIdx = idx;
-    state.phraseIdx = 0;
-    state.completedRounds = 0;
-    state.currentPage = null;
-
-    updateStepUI();
-    await loadMushafPage(currentAyah().p);
-  }
-
   async function loadMushafPage(pageNo) {
-    if (state.currentPage === pageNo && els.stage.querySelector(".mushaf-v1-page")) {
+    if (state.renderedPage === pageNo && els.stage.querySelector(".mushaf-v1-page")) {
       applyHighlights();
       return;
     }
-    state.currentPage = pageNo;
-    renderPageTabs();
+    state.renderedPage = pageNo;
 
     if (!pageCache[pageNo]) {
       const res = await fetch(`/read/pages/${pad3(pageNo)}.html`);
@@ -877,66 +1103,37 @@ body.teacher-page {
     }
     els.stage.innerHTML = pageCache[pageNo];
 
+    // Tag 1-based word positions per ayah (preserving 100% authentic Madinah Mushaf page!)
     const counters = {};
-    const surahPrefix = state.surahId + ":";
-    let hasOtherSurahOnPage = false;
-
     els.stage.querySelectorAll(".word").forEach(sp => {
       const key = sp.dataset.ayah || "";
       counters[key] = (counters[key] || 0) + 1;
       sp.dataset.pos = String(counters[key]);
-      if (!key.startsWith(surahPrefix)) {
-        hasOtherSurahOnPage = true;
-        sp.classList.add("t-w-other-surah");
-      }
-    });
-    els.stage.querySelectorAll(".end-mark").forEach(em => {
-      const key = em.dataset.ayah || "";
-      if (!key.startsWith(surahPrefix)) {
-        em.classList.add("t-w-other-surah");
-      }
     });
 
-    if (hasOtherSurahOnPage) {
-      const lines = Array.from(els.stage.querySelectorAll(".mline"));
-      const targetName = state.surahData.name_ar;
-      let inTargetSurah = false;
-      lines.forEach((ln, idx) => {
-        const hasTargetWord = Boolean(ln.querySelector(`[data-ayah^="${surahPrefix}"]`));
-        const banner = ln.querySelector(".surah-banner-name");
-        if (banner) {
-          const bTxt = banner.textContent || "";
-          let nextHasTarget = false;
-          for (let k = idx + 1; k < Math.min(lines.length, idx + 4); k++) {
-            if (lines[k].querySelector(".surah-banner-name")) break;
-            if (lines[k].querySelector(`[data-ayah^="${surahPrefix}"]`)) {
-              nextHasTarget = true;
-              break;
-            }
-          }
-          inTargetSurah = nextHasTarget || bTxt.includes(targetName);
-        }
-        if (hasTargetWord) inTargetSurah = true;
-        if (!inTargetSurah && !hasTargetWord) {
-          ln.classList.add("t-line-hidden");
-        }
-      });
-      const stripSurah = els.stage.querySelector(".mushaf-strip-surah a");
-      if (stripSurah) stripSurah.textContent = `سُورَةُ ${state.surahData.name_ar}`;
-    }
-
+    // Clicking any ayah on the Mushaf jumps to it directly
     els.stage.querySelectorAll(".word, .end-mark").forEach(el => {
-      el.addEventListener("click", () => {
+      el.addEventListener("click", async () => {
         const ref = el.dataset.ayah || "";
         const [sStr, aStr] = ref.split(":");
-        if (Number(sStr) !== state.surahId) return;
-        const aNo = Number(aStr);
-        const idx = state.surahData.ayahs.findIndex(x => x.a === aNo);
-        if (idx < 0) return;
+        const sNo = Number(sStr), aNo = Number(aStr);
+        if (!sNo || !aNo) return;
         const wasMissed = el.classList.contains("t-w-missed");
+
+        let idx = state.queue.findIndex(x => x.s === sNo && x.a === aNo);
+        if (idx < 0) {
+          // Clicked an ayah outside current range -> switch cleanly to current page scope starting at that ayah
+          state.lessonScope = "page";
+          state.pageNo = pageNo;
+          state.surahId = sNo;
+          buildQueue({ s: sNo, a: aNo });
+          idx = state.qIdx;
+        }
         stopAll(state.lessonActive);
-        state.ayahIdx = idx;
+        state.qIdx = idx;
         state.phraseIdx = 0;
+        state.completedRounds = 0;
+        await ensureSurahData(sNo);
         updateStepUI();
         applyHighlights();
         if (wasMissed || state.lessonActive) {
@@ -952,38 +1149,11 @@ body.teacher-page {
     }
   }
 
-  function renderPageTabs() {
-    const s = state.surahData;
-    if (!s || s.pages.length <= 1) {
-      els.pagesField.hidden = true;
-      els.pageTabs.innerHTML = "";
-      return;
-    }
-    els.pagesField.hidden = false;
-    els.pageTabs.innerHTML = s.pages.map(p =>
-      `<button type="button" class="t-page-tab ${p === state.currentPage ? "is-active" : ""}" data-page="${p}">ص ${toArNum(p)}</button>`
-    ).join("");
-    els.pageTabs.querySelectorAll(".t-page-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const p = Number(btn.dataset.page);
-        const firstIdx = s.ayahs.findIndex(x => x.p === p);
-        if (firstIdx >= 0) {
-          stopAll(false);
-          state.ayahIdx = firstIdx;
-          state.phraseIdx = 0;
-          updateStepUI();
-          loadMushafPage(p);
-          togglePopover(false);
-        }
-      });
-    });
-  }
-
   function applyHighlights() {
-    const ay = currentAyah();
-    if (!ay) return;
+    const item = currentItem();
+    if (!item) return;
     const seg = activeSegment();
-    const targetRef = `${state.surahId}:${ay.a}`;
+    const targetRef = `${item.s}:${item.a}`;
 
     els.stage.querySelectorAll(".word").forEach(sp => {
       sp.classList.remove("t-w-active", "t-w-correct", "t-w-missed");
@@ -1005,11 +1175,18 @@ body.teacher-page {
     });
   }
 
-  function togglePopover(force) {
-    const open = typeof force === "boolean" ? force : !els.settingsPop.classList.contains("is-open");
-    els.settingsPop.classList.toggle("is-open", open);
+  function toggleSheet(force) {
+    const open = typeof force === "boolean" ? force : !els.sheet.classList.contains("is-open");
+    els.sheet.classList.toggle("is-open", open);
+    els.backdrop.classList.toggle("is-open", open);
     els.btnSettings.classList.toggle("is-open", open);
     els.btnSettings.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      populateAyahRangeSelectors(state.surahId);
+      els.selPageFrom.value = String(state.pageFrom);
+      els.selPageTo.value = String(state.pageTo);
+      updateScopeLabels();
+    }
   }
 
   function stopPlayback() {
@@ -1070,7 +1247,8 @@ body.teacher-page {
   }
 
   async function startLesson() {
-    togglePopover(false);
+    toggleSheet(false);
+    dismissWelcome();
     if (state.lessonActive) {
       stopAll(false);
       setDockStatus("تم إيقاف الحصة — اضغط «ابدأ الحصة» للمتابعة");
@@ -1085,12 +1263,15 @@ body.teacher-page {
 
   async function playCurrent(allowAutoRec = true) {
     stopAll(state.lessonActive);
-    const ay = currentAyah();
-    if (!ay) return;
-    await loadMushafPage(ay.p);
+    const item = currentItem();
+    if (!item) return;
+    await ensureSurahData(item.s);
+    await loadMushafPage(item.p);
+    updateStepUI();
+
     const seg = activeSegment();
     const folder = els.selReciter.value;
-    const url = `https://everyayah.com/data/${folder}/${pad3(state.surahId)}${pad3(ay.a)}.mp3`;
+    const url = `https://everyayah.com/data/${folder}/${pad3(item.s)}${pad3(item.a)}.mp3`;
     const runId = ++playRunId;
     state.isPlaying = true;
 
@@ -1141,7 +1322,8 @@ body.teacher-page {
 
   async function startRecording() {
     if (state.isAnalyzing) return;
-    togglePopover(false);
+    toggleSheet(false);
+    dismissWelcome();
     stopPlayback();
 
     const ok = await ensureMic();
@@ -1150,10 +1332,11 @@ body.teacher-page {
       return;
     }
 
-    const ay = currentAyah();
+    const item = currentItem();
+    if (!item) return;
     const seg = activeSegment();
     for (let p = seg.wordStart; p <= seg.wordEnd; p++) {
-      delete state.wordGrades[`${state.surahId}:${ay.a}:${p}`];
+      delete state.wordGrades[`${item.s}:${item.a}:${p}`];
     }
     applyHighlights();
 
@@ -1166,8 +1349,8 @@ body.teacher-page {
       if (e.data && e.data.size > 0) recordedChunks.push(e.data);
     };
 
-    const snapSurah = state.surahId;
-    const snapAyah = ay.a;
+    const snapSurah = item.s;
+    const snapAyah = item.a;
     const snapSeg = { ...seg };
     let vadTimedOutNoSpeech = false;
 
@@ -1243,7 +1426,7 @@ body.teacher-page {
         if (elapsed < 300) {
           noiseSamples++;
           noiseFloor = ((noiseFloor * (noiseSamples - 1)) + rms) / noiseSamples;
-        } else if (els.chkAutoVad.checked) {
+        } else {
           const speechThresh = Math.max(0.022, noiseFloor * 2.4);
           if (rms > speechThresh) {
             if (!speechStarted) {
@@ -1323,7 +1506,7 @@ body.teacher-page {
         if (state.lessonActive) {
           state.completedRounds++;
           if (state.completedRounds < state.repeat) {
-            setDockStatus(`🌟 أحسنت (${toArNum(state.completedRounds)} من ${toArNum(state.repeat)}) — نكررها مرة أخرى للتثبيت…`);
+            setDockStatus(`🌟 أحسنت (${toArNum(state.completedRounds)} من ${toArNum(state.repeat)}) — نكررها للتثبيت…`);
             nextStepTimer = setTimeout(() => {
               if (!state.lessonActive) return;
               playCurrent(true);
@@ -1338,7 +1521,7 @@ body.teacher-page {
             }, 800);
           } else {
             state.completedRounds = 0;
-            setDockStatus("🎉 ما شاء الله! أتممت السورة بنجاح!");
+            setDockStatus("🎉 ما شاء الله! أتممت نطاق الحصة بنجاح!");
             stopAll(false);
           }
         } else {
@@ -1365,18 +1548,14 @@ body.teacher-page {
   }
 
   function canStepNext() {
-    const s = state.surahData;
-    if (!s) return false;
     const seg = activeSegment();
     if (seg.isPhrase && state.phraseIdx + 1 < seg.phraseCount) return true;
-    return state.ayahIdx + 1 < s.ayahs.length;
+    return state.qIdx + 1 < state.queue.length;
   }
 
-  function stepNav(dir, keepLesson = false) {
+  async function stepNav(dir, keepLesson = false) {
     stopAll(keepLesson);
     state.completedRounds = 0;
-    const s = state.surahData;
-    if (!s) return;
     const seg = activeSegment();
     if (seg.isPhrase) {
       const nextPh = state.phraseIdx + dir;
@@ -1387,57 +1566,135 @@ body.teacher-page {
         return;
       }
     }
-    const nextAy = state.ayahIdx + dir;
-    if (nextAy < 0 || nextAy >= s.ayahs.length) return;
-    state.ayahIdx = nextAy;
+    const nextIdx = state.qIdx + dir;
+    if (nextIdx < 0 || nextIdx >= state.queue.length) return;
+    state.qIdx = nextIdx;
     state.phraseIdx = 0;
-    const ay = currentAyah();
-    if (dir < 0 && state.scope === "phrase" && timingKey() && ay.phrases && ay.phrases.length > 1) {
-      state.phraseIdx = ay.phrases.length - 1;
+    const item = currentItem();
+    await ensureSurahData(item.s);
+    if (dir < 0 && state.unit === "phrase" && timingKey()) {
+      const sData = surahCache[item.s];
+      const ayData = sData ? sData.ayahs.find(x => x.a === item.a) : null;
+      if (ayData && ayData.phrases && ayData.phrases.length > 1) {
+        state.phraseIdx = ayData.phrases.length - 1;
+      }
     }
     updateStepUI();
-    loadMushafPage(ay.p);
+    await loadMushafPage(item.p);
+  }
+
+  async function jumpToSurah(sid, startAyah = 1) {
+    stopAll(false);
+    const s = SURAHS_BY_ID[sid];
+    if (!s) return;
+    state.surahId = sid;
+    state.pageNo = s.pages[0];
+    state.ayahFrom = 1;
+    state.ayahTo = s.ayah_count;
+    state.pageFrom = s.pages[0];
+    state.pageTo = s.pages[s.pages.length - 1];
+    state.wordGrades = {};
+    if (state.lessonScope === "pages") state.lessonScope = "surah";
+    populateAyahRangeSelectors(sid);
+    buildQueue({ s: sid, a: startAyah });
+    await ensureSurahData(sid);
+    updateStepUI();
+    await loadMushafPage(currentItem().p);
+  }
+
+  async function jumpToPage(pNo) {
+    stopAll(false);
+    const rows = PAGES_MAP[String(pNo)];
+    if (!rows || !rows.length) return;
+    state.pageNo = pNo;
+    state.surahId = rows[0][0];
+    state.pageFrom = pNo;
+    state.pageTo = Math.min(604, pNo + 1);
+    state.wordGrades = {};
+    if (state.lessonScope !== "page" && state.lessonScope !== "pages") {
+      state.lessonScope = "page";
+    }
+    populateAyahRangeSelectors(state.surahId);
+    buildQueue();
+    await ensureSurahData(state.surahId);
+    updateStepUI();
+    await loadMushafPage(pNo);
   }
 
   // Events
-  els.btnSettings.addEventListener("click", (e) => {
-    e.stopPropagation();
-    togglePopover();
-  });
-  els.btnClosePop.addEventListener("click", () => togglePopover(false));
-  document.addEventListener("click", (e) => {
-    if (els.settingsPop.classList.contains("is-open") &&
-        !els.settingsPop.contains(e.target) &&
-        e.target !== els.btnSettings) {
-      togglePopover(false);
-    }
+  els.btnSettings.addEventListener("click", () => toggleSheet());
+  els.btnDockScope.addEventListener("click", () => toggleSheet(true));
+  els.btnCloseSheet.addEventListener("click", () => toggleSheet(false));
+  els.backdrop.addEventListener("click", () => toggleSheet(false));
+  els.btnDismissTip.addEventListener("click", dismissWelcome);
+
+  els.selSurah.addEventListener("change", () => jumpToSurah(Number(els.selSurah.value), 1));
+  els.selPage.addEventListener("change", () => jumpToPage(Number(els.selPage.value)));
+
+  document.querySelectorAll("[data-lscope]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      stopAll(false);
+      state.lessonScope = btn.dataset.lscope;
+      if (state.lessonScope === "ayahs") {
+        populateAyahRangeSelectors(state.surahId);
+      } else if (state.lessonScope === "pages") {
+        state.pageFrom = state.pageNo;
+        state.pageTo = Math.min(604, state.pageNo + 1);
+        els.selPageFrom.value = String(state.pageFrom);
+        els.selPageTo.value = String(state.pageTo);
+      }
+      buildQueue();
+      const item = currentItem();
+      if (item) {
+        await ensureSurahData(item.s);
+        updateStepUI();
+        await loadMushafPage(item.p);
+      }
+    });
   });
 
-  els.selSurah.addEventListener("change", () => loadSurah(Number(els.selSurah.value), 1));
-  els.selAyah.addEventListener("change", () => {
-    const aNo = Number(els.selAyah.value);
-    const idx = state.surahData.ayahs.findIndex(x => x.a === aNo);
-    if (idx < 0) return;
-    stopAll(false);
-    state.ayahIdx = idx;
-    state.phraseIdx = 0;
+  function onAyahRangeChange() {
+    state.ayahFrom = Number(els.selAyahFrom.value);
+    state.ayahTo = Number(els.selAyahTo.value);
+    if (state.ayahTo < state.ayahFrom) {
+      state.ayahTo = state.ayahFrom;
+      els.selAyahTo.value = String(state.ayahTo);
+    }
+    buildQueue();
     updateStepUI();
-    loadMushafPage(currentAyah().p);
-  });
+    if (currentItem()) loadMushafPage(currentItem().p);
+  }
+  els.selAyahFrom.addEventListener("change", onAyahRangeChange);
+  els.selAyahTo.addEventListener("change", onAyahRangeChange);
+
+  function onPageRangeChange() {
+    state.pageFrom = Number(els.selPageFrom.value);
+    state.pageTo = Number(els.selPageTo.value);
+    if (state.pageTo < state.pageFrom) {
+      state.pageTo = state.pageFrom;
+      els.selPageTo.value = String(state.pageTo);
+    }
+    buildQueue();
+    updateStepUI();
+    if (currentItem()) loadMushafPage(currentItem().p);
+  }
+  els.selPageFrom.addEventListener("change", onPageRangeChange);
+  els.selPageTo.addEventListener("change", onPageRangeChange);
+
   els.selReciter.addEventListener("change", () => {
     stopPlayback();
-    updateScopeAvailability();
+    updateUnitAvailability();
     updateStepUI();
     applyHighlights();
   });
 
-  document.querySelectorAll("[data-scope]").forEach(btn => {
+  document.querySelectorAll("[data-unit]").forEach(btn => {
     btn.addEventListener("click", () => {
       if (btn.disabled) return;
       stopPlayback();
-      state.scope = btn.dataset.scope;
+      state.unit = btn.dataset.unit;
       state.phraseIdx = 0;
-      document.querySelectorAll("[data-scope]").forEach(b => b.classList.toggle("is-active", b === btn));
+      document.querySelectorAll("[data-unit]").forEach(b => b.classList.toggle("is-active", b === btn));
       updateStepUI();
       applyHighlights();
     });
@@ -1448,9 +1705,14 @@ body.teacher-page {
       state.repeat = Number(btn.dataset.repeat);
       state.completedRounds = 0;
       document.querySelectorAll("[data-repeat]").forEach(b => b.classList.toggle("is-active", b === btn));
+      savePrefs();
     });
   });
 
+  els.btnSheetStart.addEventListener("click", () => {
+    if (!state.lessonActive) startLesson();
+    else toggleSheet(false);
+  });
   els.btnLesson.addEventListener("click", () => startLesson());
   els.btnRec.addEventListener("click", () => {
     if (state.isRecording) stopRecordingAndGrade();
@@ -1467,23 +1729,55 @@ body.teacher-page {
 
   (async function init() {
     try {
-      const res = await fetch("/read/teacher/surahs.json");
-      const idxData = await res.json();
-      SURAHS_INDEX = idxData.surahs || [];
+      const [sRes, pRes] = await Promise.all([
+        fetch("/read/teacher/surahs.json"),
+        fetch("/read/teacher/pages-map.json"),
+      ]);
+      SURAHS_INDEX = (await sRes.json()).surahs || [];
+      SURAHS_INDEX.forEach(s => { SURAHS_BY_ID[s.id] = s; });
+      PAGES_MAP = await pRes.json();
+
       els.selSurah.innerHTML = SURAHS_INDEX.map(s =>
         `<option value="${s.id}">${toArNum(s.id)}. ${s.name_ar}</option>`
       ).join("");
+
+      const pageOpts = [];
+      for (let p = 1; p <= 604; p++) {
+        pageOpts.push(`<option value="${p}">ص ${toArNum(p)}</option>`);
+      }
+      const pHtml = pageOpts.join("");
+      els.selPage.innerHTML = pHtml;
+      els.selPageFrom.innerHTML = pHtml;
+      els.selPageTo.innerHTML = pHtml;
 
       const saved = loadPrefs();
       if (saved && saved.r && els.selReciter.querySelector(`option[value="${saved.r}"]`)) {
         els.selReciter.value = saved.r;
       }
-      const qSurah = Number(params.get("s")) || (saved && saved.s) || 93;
-      const qAyah = Number(params.get("a")) || (saved && saved.s === qSurah ? saved.a : 1) || 1;
-      const validSurah = (qSurah >= 1 && qSurah <= 114) ? qSurah : 93;
+      if (saved && saved.rep && [1, 2, 3].includes(saved.rep)) {
+        state.repeat = saved.rep;
+        document.querySelectorAll("[data-repeat]").forEach(b => b.classList.toggle("is-active", Number(b.dataset.repeat) === state.repeat));
+      }
 
-      updateScopeAvailability();
-      await loadSurah(validSurah, qAyah);
+      const qSurah = Number(params.get("s"));
+      const qAyah  = Number(params.get("a")) || 1;
+      const qPage  = Number(params.get("p"));
+
+      updateUnitAvailability();
+
+      if (qPage >= 1 && qPage <= 604) {
+        await jumpToPage(qPage);
+      } else if (qSurah >= 1 && qSurah <= 114) {
+        await jumpToSurah(qSurah, qAyah);
+      } else if (saved && saved.p >= 1 && saved.p <= 604) {
+        await jumpToPage(saved.p);
+      } else {
+        await jumpToPage(596); // سورة الضحى وما حولها — صفحة خفيفة وواضحة لأول تجربة
+      }
+
+      try {
+        if (!localStorage.getItem(TIP_KEY)) els.welcomeTip.hidden = false;
+      } catch (_) {}
     } catch (err) {
       els.stage.innerHTML = `<div style="padding:32px;color:#b91c1c;">تعذّر تحميل المصحف المعلّم: ${err.message}</div>`;
     }
