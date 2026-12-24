@@ -104,8 +104,30 @@ body.teacher-page {
   background: #fff;
 }
 .t-top-sel--page {
-  max-width: 82px;
+  max-width: 78px;
 }
+.t-page-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.t-page-step {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s;
+}
+.t-page-step:hover { background: rgba(255, 255, 255, 0.24); }
+.t-page-step:disabled { opacity: 0.35; cursor: not-allowed; }
+.t-page-step svg { width: 14px; height: 14px; display: block; }
 
 .t-head-left {
   display: flex;
@@ -242,8 +264,8 @@ body.teacher-page {
 .t-scope-card.is-active span { color: #f4d68c; }
 
 .t-range-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
   background: #faf6eb;
   border: 1px solid #e7decb;
@@ -397,6 +419,15 @@ body.teacher-page {
 .t-stage .mline--center {
   justify-content: center !important;
   gap: 0.25em;
+}
+.t-stage .mushaf-v1-page .word.has-root {
+  text-decoration: none !important;
+}
+.t-stage .bismillah-v1 {
+  font-size: 1.5rem !important;
+  line-height: 1.35 !important;
+  margin: 0 auto !important;
+  white-space: nowrap;
 }
 .t-stage .word {
   cursor: pointer;
@@ -576,7 +607,15 @@ body.teacher-page {
 
   <div class="t-head-pickers">
     <select id="sel-surah" class="t-top-sel" aria-label="السورة"></select>
-    <select id="sel-page" class="t-top-sel t-top-sel--page" aria-label="الصفحة"></select>
+    <div class="t-page-nav">
+      <button type="button" class="t-page-step" id="btn-page-prev" title="الصفحة السابقة" aria-label="الصفحة السابقة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <select id="sel-page" class="t-top-sel t-top-sel--page" aria-label="الصفحة"></select>
+      <button type="button" class="t-page-step" id="btn-page-next" title="الصفحة التالية" aria-label="الصفحة التالية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
   </div>
 
   <div class="t-head-left">
@@ -747,6 +786,8 @@ body.teacher-page {
   const els = {
     selSurah: document.getElementById("sel-surah"),
     selPage: document.getElementById("sel-page"),
+    btnPagePrev: document.getElementById("btn-page-prev"),
+    btnPageNext: document.getElementById("btn-page-next"),
     selReciter: document.getElementById("sel-reciter"),
     selAyahFrom: document.getElementById("sel-ayah-from"),
     selAyahTo: document.getElementById("sel-ayah-to"),
@@ -777,6 +818,7 @@ body.teacher-page {
   let SURAHS_INDEX = [];
   let SURAHS_BY_ID = {};
   let PAGES_MAP = {};        // "1".."604" -> [[s, a, wc], ...]
+  let PAGES_META = {};       // "1".."604" -> [surahName, firstWords]
   const surahCache = {};
   const pageCache = {};
 
@@ -918,12 +960,18 @@ body.teacher-page {
     }
   }
 
-  function populateAyahRangeSelectors(sid) {
+  async function populateAyahRangeSelectors(sid) {
     const s = SURAHS_BY_ID[sid];
     if (!s) return;
+    const sData = await ensureSurahData(sid);
+    const snips = {};
+    if (sData && sData.ayahs) {
+      sData.ayahs.forEach(a => { snips[a.a] = a.t || ""; });
+    }
     const opts = [];
     for (let i = 1; i <= s.ayah_count; i++) {
-      opts.push(`<option value="${i}">آية ${toArNum(i)}</option>`);
+      const txt = snips[i] ? ` — ${snips[i]}` : "";
+      opts.push(`<option value="${i}">${toArNum(i)}.${txt}</option>`);
     }
     const html = opts.join("");
     els.selAyahFrom.innerHTML = html;
@@ -1013,6 +1061,8 @@ body.teacher-page {
     state.pageNo = item.p;
     els.selSurah.value = String(item.s);
     els.selPage.value = String(item.p);
+    els.btnPagePrev.disabled = (item.p <= 1);
+    els.btnPageNext.disabled = (item.p >= 604);
     updateScopeLabels();
 
     els.btnLesson.classList.toggle("is-active", state.lessonActive);
@@ -1060,13 +1110,18 @@ body.teacher-page {
     let basePx = Math.min(44, Math.max(12.5, Math.min(perLineH * 0.64, bodyAvailW / 14.6)));
 
     const ayahLines = Array.from(body.querySelectorAll(".mline--ayah"));
-    const basmalaLines = Array.from(body.querySelectorAll(".mline--basmala"));
+    const basmalaEls = Array.from(body.querySelectorAll(".bismillah-v1"));
     const banners = Array.from(body.querySelectorAll(".surah-banner-asset"));
     banners.forEach(b => {
-      b.style.maxHeight = Math.max(26, Math.min(54, perLineH * 1.15)) + "px";
+      b.style.maxHeight = Math.max(26, Math.min(50, perLineH * 1.12)) + "px";
     });
-    basmalaLines.forEach(b => {
-      b.style.fontSize = Math.min(38, basePx * 1.05).toFixed(1) + "px";
+    basmalaEls.forEach(b => {
+      const targetB = Math.min(28, Math.max(15, basePx * 0.92));
+      b.style.setProperty("font-size", targetB.toFixed(1) + "px", "important");
+      if (b.scrollWidth > bodyAvailW * 0.72) {
+        const fittedB = Math.max(13, (targetB * (bodyAvailW * 0.72)) / b.scrollWidth);
+        b.style.setProperty("font-size", fittedB.toFixed(1) + "px", "important");
+      }
     });
 
     ayahLines.forEach(ln => {
@@ -1630,6 +1685,12 @@ body.teacher-page {
 
   els.selSurah.addEventListener("change", () => jumpToSurah(Number(els.selSurah.value), 1));
   els.selPage.addEventListener("change", () => jumpToPage(Number(els.selPage.value)));
+  els.btnPagePrev.addEventListener("click", () => {
+    if (state.pageNo > 1) jumpToPage(state.pageNo - 1);
+  });
+  els.btnPageNext.addEventListener("click", () => {
+    if (state.pageNo < 604) jumpToPage(state.pageNo + 1);
+  });
 
   document.querySelectorAll("[data-lscope]").forEach(btn => {
     btn.addEventListener("click", async () => {
@@ -1735,20 +1796,26 @@ body.teacher-page {
       ]);
       SURAHS_INDEX = (await sRes.json()).surahs || [];
       SURAHS_INDEX.forEach(s => { SURAHS_BY_ID[s.id] = s; });
-      PAGES_MAP = await pRes.json();
+      const pPayload = await pRes.json();
+      PAGES_MAP = pPayload.pages || pPayload;
+      PAGES_META = pPayload.meta || {};
 
       els.selSurah.innerHTML = SURAHS_INDEX.map(s =>
         `<option value="${s.id}">${toArNum(s.id)}. ${s.name_ar}</option>`
       ).join("");
 
-      const pageOpts = [];
+      const topPageOpts = [];
+      const rangePageOpts = [];
       for (let p = 1; p <= 604; p++) {
-        pageOpts.push(`<option value="${p}">ص ${toArNum(p)}</option>`);
+        topPageOpts.push(`<option value="${p}">ص ${toArNum(p)}</option>`);
+        const m = PAGES_META[String(p)];
+        const desc = m ? ` · ${m[0]} — ${m[1]}` : "";
+        rangePageOpts.push(`<option value="${p}">ص ${toArNum(p)}${desc}</option>`);
       }
-      const pHtml = pageOpts.join("");
-      els.selPage.innerHTML = pHtml;
-      els.selPageFrom.innerHTML = pHtml;
-      els.selPageTo.innerHTML = pHtml;
+      els.selPage.innerHTML = topPageOpts.join("");
+      const rHtml = rangePageOpts.join("");
+      els.selPageFrom.innerHTML = rHtml;
+      els.selPageTo.innerHTML = rHtml;
 
       const saved = loadPrefs();
       if (saved && saved.r && els.selReciter.querySelector(`option[value="${saved.r}"]`)) {
